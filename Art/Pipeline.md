@@ -37,7 +37,11 @@ No animations existed yet, so v3 replaces the hand-built skeleton below. The new
 - **Control rig**: the same `vr_common.build_control_rig` as before (IK hands/feet plus poles; rest deviation 0.0001 cm).
 - **Gear**: armour and clothes are extracted from the body surface so they inherit MPFB weights and fit every body. Lorica hoops are lofted from body cross-sections. Rigid props are parented to the sockets.
 - **Mesh budget**: the body is 13.4k quads, about 27k tris after subdivision 1 in UE (LOD0). A dressed character is about 60-80k tris including the outline hull, and LOD1 drops the hull.
-- **Still to do**: re-export `SK_Varrum_Base.fbx` from a v3 character with the FBX settings above. The v1 idle/walk FBX files are on the old skeleton and are superseded.
+- **Still to do**: re-export `SK_Varrum_Base.fbx` from a v3 character with the FBX settings above.
+- **v4 (realism first)**:
+  - `build_characters_v4.py` adds the CC0 pack assets (skin, eyes, brows, lashes, hair, `shoes03` boots) through `vr_human.make_human(assets=...)` before the shape-key bake.
+  - It also uses PBR materials from `vr_pbr.py`.
+  - `export_teren_v4.py` writes `Art/Export/Characters/Teren/SK_Teren_v4.fbx` plus 2K BC/N/ORM textures. That export uses the settings above, with sockets kept and the CTRL_ bones deleted. It is the first export on the v3+ skeleton. The v1 idle/walk FBX files are on the old skeleton and are superseded.
 
 ## Skeleton SK_Varrum_Base v1 (superseded by v3 above)
 ```

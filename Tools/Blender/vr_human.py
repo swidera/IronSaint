@@ -28,7 +28,17 @@ def target_path(name):
     """name like 'head/head-square' -> full .target.gz path"""
     return os.path.join(data_dir(), 'targets', name + '.target.gz')
 
-def make_human(name, macro, targets=None, rig='game_engine'):
+def user_data():
+    """MPFB user data dir (asset packs are unpacked here)."""
+    return os.path.join(bpy.utils.resource_path('USER'), 'mpfb', 'data')
+
+def asset(kind, folder, fname=None):
+    d = os.path.join(user_data(), kind, folder)
+    if fname is None:
+        fname = [f for f in os.listdir(d) if f.endswith('.mhclo')][0]
+    return os.path.join(d, fname)
+
+def make_human(name, macro, targets=None, rig='game_engine', assets=None):
     """macro: dict with gender, age, muscle, weight, proportions, height (0..1)
     and race dict. targets: {'folder/target-name': weight}. Returns (mesh, armature)
     in cm (1 BU = 1 cm), facing -Y, feet on Z=0."""
@@ -53,6 +63,14 @@ def make_human(name, macro, targets=None, rig='game_engine'):
     arm.name = name + '_Rig'
     if 'Root' in arm.data.bones:
         arm.data.bones['Root'].name = 'root'
+    # pack assets (eyes, brows, lashes, hair) fitted + rigged before the bake
+    extra = {}
+    for key, (path, atype, sub) in (assets or {}).items():
+        bpy.ops.object.select_all(action='DESELECT')
+        ob = HumanService.add_mhclo_asset(path, body, asset_type=atype, subdiv_levels=sub, material_type='MAKESKIN')
+        ob.name = name + '_' + key
+        extra[key] = ob
+    bpy.context.view_layer.update()
     # bake shape keys into the mesh so modifiers/outlines are cheap and exact
     bpy.context.view_layer.objects.active = body
     if body.data.shape_keys:
@@ -81,17 +99,19 @@ def make_human(name, macro, targets=None, rig='game_engine'):
             bpy.context.view_layer.objects.active = body
             bpy.ops.object.modifier_apply(modifier=md_.name)
     # metres -> cm
-    for o in (arm, body):
-        o.select_set(True)
     bpy.ops.object.select_all(action='DESELECT')
     arm.select_set(True)
     body.select_set(True)
+    for o in extra.values():
+        o.select_set(True)
     bpy.context.view_layer.objects.active = arm
     arm.scale = (100, 100, 100)
     bpy.context.view_layer.update()
     bpy.ops.object.transform_apply(location=True, rotation=False, scale=True)
     arm['eyes'] = body['eyes']
     add_sockets(arm)
+    if assets is not None:
+        return body, arm, extra
     return body, arm
 
 def add_sockets(arm):

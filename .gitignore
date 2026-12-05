@@ -27,3 +27,9 @@ Plugins/*/Intermediate/
 # Python
 __pycache__/
 *.pyc
+
+# Downloaded third-party packs (re-downloadable, listed in Art/ThirdParty/*/SOURCES.md)
+Art/ThirdParty/MakeHuman/*.zip
+
+Art/ThirdParty/PolyHaven/*
+!Art/ThirdParty/PolyHaven/SOURCES.md
