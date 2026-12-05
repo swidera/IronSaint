@@ -1,0 +1,166 @@
+Name,SceneId,Speaker,Emotion,NonVerbal,AudioAsset,Next,Choices,SetFlag,RequireFlag,Camera,Direction
+M1_S01_010,M1_S01,NARRATOR,Neutral,,,M1_S01_020,,Q_M1_Started,,Wide,"Painted panel: grey-green hills in drizzle, a thin line of smoke from one forge chimney."
+M1_S01_020,M1_S01,NARRATOR,Neutral,,,,,,,Wide,Dissolve to the forge at dawn.
+M1_S02_010,M1_S02,WENNA,Neutral,,,M1_S02_020,,,,CloseA,"Wenna at the bellows, not looking up."
+M1_S02_020,M1_S02,TEREN,Neutral,Grunt,,M1_S02_030,,,,CloseA,Teren keeps hammering.
+M1_S02_030,M1_S02,WENNA,Neutral,Scoff,,M1_S02_040,,,,CloseA,
+M1_S02_040,M1_S02,WENNA,Neutral,Hmm,,M1_S02_060,,,,CloseA,Plays after Teren's next strike.
+M1_S02_060,M1_S02,WENNA,Neutral,,,M1_S02_090,,,,Two,She stops the bellows.
+M1_S02_090,M1_S02,TEREN,Neutral,Sigh,,M1_S02_100,,,,Hands,"Teren holds out both palms: blistered, two blisters split open and raw. PLANT: the hands motif."
+M1_S02_100,M1_S02,WENNA,Sad,,,M1_S02_110,,,,Hands,She takes a crock of goose fat from the shelf.
+M1_S02_110,M1_S02,WENNA,Tender,,,M1_S02_120,,,,Hands,"She works the grease into Teren's palms with her thumbs. Firm, not gentle, and careful all the same."
+M1_S02_120,M1_S02,TEREN,Neutral,Pain,,M1_S02_130,,,,CloseA,
+M1_S02_130,M1_S02,WENNA,Laugh,Chuckle,,M1_S02_140,,,,CloseA,
+M1_S02_140,M1_S02,WENNA,Neutral,,,M1_S02_150,,,,Hands,She breaks the last heel of bread in two and presses the larger half on Teren.
+M1_S02_150,M1_S02,TEREN,Neutral,Hmm,,M1_S02_160,,,,CloseA,
+M1_S02_160,M1_S02,WENNA,Neutral,,,M1_S02_170,,,,CloseA,
+M1_S02_170,M1_S02,TEREN,Neutral,,,M1_S02_180,,,,CloseA,
+M1_S02_180,M1_S02,WENNA,Neutral,,,M1_S02_190,,,,CloseA,
+M1_S02_190,M1_S02,TEREN,Laugh,Scoff,,M1_S02_200,,,,CloseA,
+M1_S02_200,M1_S02,WENNA,Angry,,,M1_S02_210,,,,CloseA,PLANT: the knot. She uses it again in M1_S06.
+M1_S02_210,M1_S02,TEREN,Determined,,,M1_S02_220,,,,Hands,Teren tears the big half in two and slaps one piece down on the anvil beside Wenna's hand.
+M1_S02_220,M1_S02,WENNA,Neutral,Sigh,,M1_S02_230,,,,CloseA,She stops dead. The word she nearly said hangs there.
+M1_S02_230,M1_S02,WENNA,Neutral,,,M1_S02_240,,,,CloseA,
+M1_S02_240,M1_S02,TEREN,Laugh,Laugh,,M1_S02_250,,,,CloseA,
+M1_S02_250,M1_S02,WENNA,Laugh,Chuckle,,M1_S02_260,,,,CloseA,She eats the bread. A small win; let it sit.
+M1_S02_260,M1_S02,TEREN,Sad,,,M1_S02_270,,,,CloseB,Close on Wenna. Her jaw tightens.
+M1_S02_270,M1_S02,WENNA,Neutral,,,M1_S02_280,,,,CloseA,
+M1_S02_280,M1_S02,TEREN,Angry,,,M1_S02_290,,,,CloseA,
+M1_S02_290,M1_S02,WENNA,Angry,,,M1_S02_300,,,,CloseA,Cold and final. She goes back to the bellows. Long silence: only rain and the fire breathing. Hold it.
+M1_S02_300,M1_S02,TEREN,Sad,,,M1_S02_310,,,,CloseA,"Quietly, to the fire, not to her."
+M1_S02_310,M1_S02,TEREN,Sad,,,M1_S02_320,,,,Hands,Teren looks at their own split palms. PAYOFF: the wave from P1.
+M1_S02_320,M1_S02,WENNA,Grief,,,M1_S02_330,,,,CloseA,Her hand stops on the bellows. She does not turn round. Her eyes are shut.
+M1_S02_330,M1_S02,WENNA,Neutral,Sigh,,M1_S02_340,,,,CloseA,"She starts the bellows again, harder than she needs to."
+M1_S02_340,M1_S02,WENNA,Neutral,Hmm,,M1_S02_350,,,,CloseA,Teren rushes the quench; the iron hisses and warps. PAYOFF: Halden's dying words were his everyday saying.
+M1_S02_350,M1_S02,TEREN,Surprise,,,M1_S02_360,,,,CloseB,Close on Wenna. She freezes.
+M1_S02_360,M1_S02,WENNA,Neutral,,,M1_S02_390,,,,CloseA,
+M1_S02_390,M1_S02,TEREN,Neutral,,,M1_S02_400,,,,CloseA,
+M1_S02_400,M1_S02,WENNA,Neutral,,,M1_S02_410,,,,CloseA,She doesn't look up.
+M1_S02_410,M1_S02,TEREN,Neutral,Hmm,,M1_S02_420,,,,Hands,"Teren rubs a thumb over the stamp on the anvil: a hammer through a ring, three sparks above it. Camera drifts to the flagstone under the tub, which carries the same mark. PLANT: M3's hidden yard."
+M1_S02_420,M1_S02,WENNA,Fear,,,M1_S02_430,,,,CloseA,Too quickly. She has seen where Teren's eyes went.
+M1_S02_430,M1_S02,TEREN,Neutral,Sigh,,,,,,CloseA,ON END: Teren walks to the shed and back (free movement). Triggers 450 on return.
+M1_S02_450,M1_S02,WENNA,Surprise,Hmm,,M1_S02_460,,,,CloseA,Trigger: Teren returns with charcoal. Wenna has tipped the tribute jar onto the anvil and counted the crowns twice.
+M1_S02_460,M1_S02,WENNA,Neutral,,,,M1_S02_470|M1_S02_480|M1_S02_490,,,CloseA,She looks up. PLAYER CHOICE. Flavor only; Wenna remembers it in M1_S06.
+M1_S02_470,M1_S02,TEREN,Determined,,,M1_S02_500,,Q_M1_ToldWennaTruth,,CloseA,Choice: tell the truth.
+M1_S02_480,M1_S02,TEREN,Neutral,,,M1_S02_600,,Q_M1_LiedToWenna,,CloseA,Choice: lie.
+M1_S02_490,M1_S02,TEREN,Angry,,,M1_S02_700,,Q_M1_DeflectedWenna,,CloseA,Choice: dodge the question.
+M1_S02_500,M1_S02,WENNA,Fury,Shout,,M1_S02_510,,,,CloseA,
+M1_S02_510,M1_S02,WENNA,Fear,,,M1_S02_520,,,,CloseA,
+M1_S02_520,M1_S02,TEREN,Determined,,,M1_S02_530,,,,CloseA,
+M1_S02_530,M1_S02,WENNA,Grief,,,M1_S02_540,,,,CloseA,She is not talking only about Teren.
+M1_S02_540,M1_S02,WENNA,Sad,,,M1_S02_800,,,,Hands,She takes one of Teren's hands again and looks at the palm.
+M1_S02_600,M1_S02,WENNA,Neutral,Hmm,,M1_S02_610,,,,CloseA,
+M1_S02_610,M1_S02,TEREN,Neutral,,,M1_S02_620,,,,CloseA,
+M1_S02_620,M1_S02,WENNA,Neutral,,,M1_S02_630,,,,CloseA,
+M1_S02_630,M1_S02,WENNA,Sad,Sigh,,M1_S02_800,,,,CloseA,She knows it's a lie and lets it go. She knows all about keeping things.
+M1_S02_700,M1_S02,WENNA,Angry,,,M1_S02_710,,,,CloseA,
+M1_S02_710,M1_S02,TEREN,Angry,,,M1_S02_720,,,,CloseA,
+M1_S02_720,M1_S02,WENNA,Sad,,,M1_S02_800,,,,CloseA,
+M1_S02_800,M1_S02,WENNA,Neutral,Sigh,,M1_S02_810,,,,Hands,She sweeps the crowns back into the jar.
+M1_S02_810,M1_S02,TEREN,Laugh,Chuckle,,M1_S02_820,,,,CloseA,
+M1_S02_820,M1_S02,WENNA,Laugh,Chuckle,,,,,,Two,"A shared, tired smile. ON END: free movement until Corran arrives (M1_S03 triggers after a short wait or when Teren goes to the yard gate)."
+M1_S02_900,M1_S02,TEREN,Neutral,,,M1_S02_910,,,,CloseA,"Optional examine: a scorched leather apron on a nail by the door, stiff with age."
+M1_S02_910,M1_S02,WENNA,Neutral,,,,,,,CloseB,"From across the forge, without turning."
+M1_S02_920,M1_S02,TEREN,Neutral,,,M1_S02_930,,,,CloseA,Optional examine: the grain bin. A spoonful of husks in the corner.
+M1_S02_930,M1_S02,WENNA,Neutral,Scoff,,,,,,CloseB,
+M1_S02_940,M1_S02,TEREN,Neutral,,,M1_S02_950,,,,CloseA,"Optional examine: an old round shield nailed above the forge entrance as the shop sign, the forge mark on its boss. PLANT: Teren fights with it in M1_S05."
+M1_S02_950,M1_S02,WENNA,Neutral,,,,,,,CloseB,
+M1_S02_960,M1_S02,TEREN,Sad,,,M1_S02_970,,,,CloseA,"Optional examine: a small standing stone in the yard, the forge mark cut into it, a bunch of heather at its foot."
+M1_S02_970,M1_S02,WENNA,Neutral,,,M1_S02_980,,,,CloseB,
+M1_S02_980,M1_S02,TEREN,Sad,,,M1_S02_990,,,,CloseA,
+M1_S02_990,M1_S02,WENNA,Sad,,,,,,,CloseB,PLANT: the empty grave. Paid off in M1_S06.
+M1_S03_010,M1_S03,CORRAN,Happy,Shout,,M1_S03_020,,,,Wide,Corran waves from the gate.
+M1_S03_020,M1_S03,WENNA,Neutral,,,M1_S03_030,,,,CloseA,
+M1_S03_030,M1_S03,CORRAN,Laugh,Laugh,,M1_S03_040,,,,CloseA,
+M1_S03_040,M1_S03,TEREN,Laugh,Chuckle,,M1_S03_050,,,,CloseA,
+M1_S03_050,M1_S03,CORRAN,Happy,,,M1_S03_060,,,,CloseA,
+M1_S03_060,M1_S03,WENNA,Neutral,Scoff,,M1_S03_080,,,,CloseA,
+M1_S03_080,M1_S03,CORRAN,Neutral,,,M1_S03_090,,,,CloseA,The joke drains out of him. He looks back down the lane.
+M1_S03_090,M1_S03,CORRAN,Fear,,,M1_S03_100,,,,CloseA,Music: the dread drum enters.
+M1_S03_100,M1_S03,WENNA,Neutral,,,M1_S03_110,,,,CloseA,
+M1_S03_110,M1_S03,CORRAN,Sad,,,M1_S03_120,,,,CloseA,
+M1_S03_120,M1_S03,WENNA,Fear,Gasp,,M1_S03_130,,,,CloseA,
+M1_S03_130,M1_S03,CORRAN,Angry,,,M1_S03_140,,,,CloseA,
+M1_S03_140,M1_S03,CORRAN,Sad,,,M1_S03_150,,,,CloseA,
+M1_S03_150,M1_S03,TEREN,Angry,,,M1_S03_160,,,,CloseA,
+M1_S03_160,M1_S03,TEREN,Fury,,,M1_S03_170,,,,CloseA,
+M1_S03_170,M1_S03,WENNA,Angry,,,M1_S03_180,,,,CloseB,"Sharp. A warning, and a plea."
+M1_S03_180,M1_S03,CORRAN,Sad,,,M1_S03_190,,,,CloseA,HINT ONLY: the village knows more about Halden than Teren does (S2).
+M1_S03_190,M1_S03,CORRAN,Neutral,,,M1_S03_200,,,,CloseA,He unloads the ploughshare and turns the mule round.
+M1_S03_200,M1_S03,CORRAN,Laugh,Chuckle,,,,,,Wide,"He goes. Shortly after, hooves and boots on the lane: M1_S04 triggers."
+M1_S04_010,M1_S04,COLLECTOR,Happy,Scoff,,M1_S04_020,,,,Wide,Fesk stays on his mule.
+M1_S04_020,M1_S04,WENNA,Neutral,,,M1_S04_030,,,,Hands,She holds out the coins and does not come one step closer.
+M1_S04_030,M1_S04,COLLECTOR,Laugh,Chuckle,,M1_S04_040,,,,CloseA,
+M1_S04_040,M1_S04,WENNA,Neutral,,,M1_S04_050,,,,CloseA,
+M1_S04_050,M1_S04,COLLECTOR,Neutral,,,M1_S04_060,,,,CloseA,
+M1_S04_060,M1_S04,TEREN,Angry,,,M1_S04_070,,,,CloseA,
+M1_S04_070,M1_S04,COLLECTOR,Happy,,,M1_S04_080,,,,CloseA,
+M1_S04_080,M1_S04,COLLECTOR,Neutral,,,M1_S04_090,,,,CloseA,
+M1_S04_090,M1_S04,GUARD,Laugh,Chuckle,,M1_S04_100,,,,CloseA,"Guard Duro, a big man with a pry bar."
+M1_S04_100,M1_S04,COLLECTOR,Neutral,Scoff,,M1_S04_110,,,,CloseA,
+M1_S04_110,M1_S04,GUARD,Angry,,,M1_S04_120,,,,CloseA,Teren steps forward; the guard shoves Teren back into the anvil.
+M1_S04_120,M1_S04,GUARD,Happy,,,M1_S04_130,,,,Wide,A second guard comes out of the house with a long oilcloth bundle. Wenna goes white.
+M1_S04_130,M1_S04,WENNA,Fear,,,M1_S04_140,,,,CloseA,
+M1_S04_140,M1_S04,GUARD,Surprise,,,M1_S04_150,,,,Hands,"He unwraps it: a gladius, oiled and perfect, the Kest forge mark on its pommel. A lumpy clay figure on a cord is wound around the hilt."
+M1_S04_150,M1_S04,COLLECTOR,Happy,,,M1_S04_160,,,,CloseA,
+M1_S04_160,M1_S04,TEREN,Surprise,Gasp,,M1_S04_170,,,,CloseA,
+M1_S04_170,M1_S04,TEREN,Angry,,,M1_S04_180,,,,CloseA,
+M1_S04_180,M1_S04,WENNA,Grief,,,M1_S04_190,,,,CloseA,She can't look at Teren.
+M1_S04_190,M1_S04,GUARD,Laugh,Laugh,,M1_S04_200,,,,Hands,He pulls the clay figure off the hilt by its cord and dangles it. Music cuts out.
+M1_S04_200,M1_S04,TEREN,Sad,,,M1_S04_210,,,,Hands,Quiet. Everyone hears it anyway.
+M1_S04_210,M1_S04,TEREN,Grief,,,M1_S04_220,,,,CloseA,
+M1_S04_220,M1_S04,GUARD,Laugh,Scoff,,M1_S04_230,,,,CloseA,"He flicks it over his shoulder. It hits the yard stones with a small, sharp crack in total silence."
+M1_S04_230,M1_S04,COLLECTOR,Neutral,,,M1_S04_240,,,,CloseA,
+M1_S04_240,M1_S04,TEREN,Fury,Shout,,M1_S04_250,,,,CloseA,Teren tears the old shield down off its nails above the door.
+M1_S04_250,M1_S04,GUARD,Laugh,Chuckle,,M1_S04_260,,,,CloseA,
+M1_S04_260,M1_S04,WENNA,Fury,Shout,,M1_S04_270,,,,Wide,Wenna brings a pair of red-hot tongs down across the guard's wrist. He drops the gladius; it lands at Teren's feet.
+M1_S04_270,M1_S04,GUARD,Fear,Pain,,M1_S04_280,,,,CloseA,
+M1_S04_280,M1_S04,WENNA,Determined,,,,,Q_M1_FathersGladius,,CloseA,The first thing of Halden's she has ever given Teren. Teren picks up the gladius. REWARD: Father's gladius (common). ON END: combat.
+M1_S05_010,M1_S05,TUTORIAL,Neutral,,,,,,,,Shows at fight start.
+M1_S05_020,M1_S05,TUTORIAL,Neutral,,,,,,,,"Shows on the first guard's shield-charge, which cannot be blocked."
+M1_S05_030,M1_S05,TUTORIAL,Neutral,,,,,,,,Shows when a guard first raises his shield.
+M1_S05_040,M1_S05,GUARD,Angry,Shout,,,,,,CloseA,BARK. Trigger: fight start.
+M1_S05_050,M1_S05,GUARD,Fear,Gasp,,,,,,CloseA,BARK. Trigger: first guard staggered.
+M1_S05_060,M1_S05,COLLECTOR,Fear,Shout,,,,,,CloseA,BARK. Trigger: any hit near the anvil.
+M1_S05_070,M1_S05,WENNA,Fury,Shout,,,,,,CloseA,BARK. Trigger: a guard steps under the forge roof. Wenna swings the bellows pole at him.
+M1_S05_080,M1_S05,WENNA,Laugh,Shout,,,,,,CloseA,BARK. Trigger: plays after 070 if the same guard is hit again.
+M1_S05_090,M1_S05,TEREN,Fury,Shout,,,,,,CloseA,BARK. Trigger: Teren's first heavy hit.
+M1_S05_110,M1_S05,GUARD,Fear,Pain,,,,,,CloseA,BARK. Trigger: the second guard goes down.
+M1_S05_120,M1_S05,GUARD,Fear,Shout,,,,,,Wide,BARK. Trigger: the last guard breaks and runs. Fight ends; cut to M1_S06.
+M1_S06_010,M1_S06,COLLECTOR,Fear,,,M1_S06_020,,,,CloseA,"Fesk backs his mule away, tablet clutched to his chest. Two guards groan in the mud."
+M1_S06_020,M1_S06,COLLECTOR,Fear,,,M1_S06_030,,,,CloseA,
+M1_S06_030,M1_S06,TEREN,Angry,,,M1_S06_040,,,,CloseA,
+M1_S06_040,M1_S06,COLLECTOR,Angry,Scoff,,M1_S06_050,,,,CloseA,
+M1_S06_050,M1_S06,COLLECTOR,Angry,,,M1_S06_060,,,,CloseA,PLANT: Warden Hask (M5).
+M1_S06_060,M1_S06,COLLECTOR,Determined,,,,,,,Wide,He kicks the mule into a trot. The guards limp after him. HOOK: M2.
+M1_S06_070,M1_S06,TEREN,Sad,,,M1_S06_080,,,,Hands,Teren kneels in the rain and picks up the clay horse. One leg has snapped clean away.
+M1_S06_080,M1_S06,WENNA,Sad,,,M1_S06_100,,,,Hands,She kneels beside Teren and takes the pieces gently.
+M1_S06_100,M1_S06,WENNA,Sad,,,M1_S06_110,,,,CloseA,
+M1_S06_110,M1_S06,WENNA,Neutral,,,M1_S06_120,,,,CloseA,PAYOFF: the Saint kept the horse safe in P1_S06. Do not name who sent it.
+M1_S06_120,M1_S06,TEREN,Surprise,,,M1_S06_130,,,,CloseA,
+M1_S06_130,M1_S06,WENNA,Fear,Hmm,,M1_S06_140,,,,CloseA,
+M1_S06_140,M1_S06,TEREN,Angry,,,M1_S06_150,,,,CloseA,
+M1_S06_150,M1_S06,WENNA,Grief,,,M1_S06_160,,,,CloseA,
+M1_S06_160,M1_S06,WENNA,Grief,Sob,,M1_S06_170,,,,CloseA,PAYOFF: the empty memorial stone. She looks at it across the yard.
+M1_S06_170,M1_S06,WENNA,Sad,Hmm,,M1_S06_180,,,Q_M1_ToldWennaTruth,CloseA,REQUIRES Q_M1_ToldWennaTruth.
+M1_S06_180,M1_S06,WENNA,Neutral,Hmm,,M1_S06_190,,,Q_M1_LiedToWenna,CloseA,REQUIRES Q_M1_LiedToWenna. She lets the lie stand; she just wants Teren to know she saw it.
+M1_S06_190,M1_S06,WENNA,Neutral,Hmm,,M1_S06_200,,,Q_M1_DeflectedWenna,CloseA,REQUIRES Q_M1_DeflectedWenna.
+M1_S06_200,M1_S06,WENNA,Tender,Chuckle,,M1_S06_210,,,,Hands,The first time she has spoken of him without flinching. She almost smiles.
+M1_S06_210,M1_S06,TEREN,Laugh,Sob,,M1_S06_220,,,,CloseA,Laughing and crying at once.
+M1_S06_220,M1_S06,WENNA,Tender,Sob,,M1_S06_230,,,,Two,"She pulls Teren's head against her shoulder, just for a moment, in the rain. The emotional peak of M1. Hold it."
+M1_S06_230,M1_S06,TEREN,Determined,,,M1_S06_240,,,,CloseA,They separate. Teren stands.
+M1_S06_240,M1_S06,WENNA,Neutral,,,M1_S06_250,,,,CloseA,
+M1_S06_250,M1_S06,TEREN,Angry,,,M1_S06_260,,,,CloseA,
+M1_S06_260,M1_S06,WENNA,Angry,,,M1_S06_270,,,,CloseA,
+M1_S06_270,M1_S06,WENNA,Grief,,,M1_S06_280,,,,CloseA,
+M1_S06_280,M1_S06,TEREN,Tender,,,M1_S06_290,,,,CloseA,
+M1_S06_290,M1_S06,WENNA,Sad,Sigh,,M1_S06_300,,,,Hands,Long silence first. Then she ties the horse back onto the gladius hilt with the same knot she ties on the bread crock. Close on her hands.
+M1_S06_300,M1_S06,WENNA,Neutral,,,M1_S06_310,,,,CloseA,HOOK: the M2 hunters.
+M1_S06_310,M1_S06,TEREN,Laugh,Chuckle,,M1_S06_320,,,,CloseA,
+M1_S06_320,M1_S06,WENNA,Laugh,Chuckle,,M1_S06_330,,,,CloseA,
+M1_S06_330,M1_S06,WENNA,Tender,,,M1_S06_340,,,,CloseA,
+M1_S06_340,M1_S06,TEREN,Tender,,,M1_S06_350,,,,CloseA,
+M1_S06_350,M1_S06,WENNA,Laugh,Scoff,,M1_S06_360,,,,CloseA,
+M1_S06_360,M1_S06,TEREN,Laugh,Laugh,,M1_S06_370,,,,Two,"Teren slings the shield, the gladius at the hip, the clay horse swinging. Teren walks out down the lane into the rain. Camera stays in the forge."
+M1_S06_370,M1_S06,WENNA,Grief,,,M1_S06_380,,,,CloseA,Alone in the forge. She lays her palm flat on the forge mark on the anvil: the same gesture Halden made on the hypogeum floor in P1. HINT ONLY (S2).
+M1_S06_380,M1_S06,WENNA,Determined,,,,,Q_M1_Complete,,CloseA,Hold on her face. Cut to black. ON END: the M2 objective appears (meet the hunters at the old mill).

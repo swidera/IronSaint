@@ -1,0 +1,166 @@
+Key,SourceString,Comment
+M1_S01_010,Brannoc. Twelve winters later.,NARRATOR (Neutral). Title-card narrator.
+M1_S01_020,"The Games still come round. The tribute still goes to the capital. And the Kest forge still burns, most days.",NARRATOR (Neutral). Context: Dissolve to the forge at dawn.
+M1_S02_010,You're hitting that like it owes you money.,"WENNA (Neutral). Dry, flat Brannoc voice. Never wastes a word. The love is all underneath."
+M1_S02_020,Everything in Brannoc owes somebody money.,"TEREN (Neutral, grunt). Young, blunt, quick-tempered, funny when not angry."
+M1_S02_030,Clever. Clever doesn't draw out iron. Again.,"WENNA (Neutral, scoff)."
+M1_S02_040,Better. Now you're hitting it like it owes me money.,"WENNA (Neutral, hmm). Context: Plays after Teren's next strike."
+M1_S02_060,Show me your hands.,WENNA (Neutral). Context: She stops the bellows.
+M1_S02_090,There. Happy?,"TEREN (Neutral, sigh). Context: Teren holds out both palms: blistered, two blisters split open and raw. PLANT: the hands motif."
+M1_S02_100,Gods below. You've split them again.,WENNA (Sad). Context: She takes a crock of goose fat from the shelf.
+M1_S02_110,Hold still.,"WENNA (Tender). Context: She works the grease into Teren's palms with her thumbs. Firm, not gentle, and careful all the same."
+M1_S02_120,Ah! That stings!,"TEREN (Neutral, pain)."
+M1_S02_130,Good. Means you're still alive. Some mornings I have to check.,"WENNA (Laugh, chuckle)."
+M1_S02_140,Eat.,WENNA (Neutral). Context: She breaks the last heel of bread in two and presses the larger half on Teren.
+M1_S02_150,That's the bigger half.,"TEREN (Neutral, hmm)."
+M1_S02_160,They're the same.,WENNA (Neutral).
+M1_S02_170,One's twice the size of the other. Have you eaten?,TEREN (Neutral).
+M1_S02_180,Before you were up.,WENNA (Neutral).
+M1_S02_190,Liar. The cloth's still on the crock. You tie it in that daft knot every night.,"TEREN (Laugh, scoff)."
+M1_S02_200,"It is not a daft knot. Eat the bread, Teren.",WENNA (Angry). Context: PLANT: the knot. She uses it again in M1_S06.
+M1_S02_210,There. Now they're the same.,TEREN (Determined). Context: Teren tears the big half in two and slaps one piece down on the anvil beside Wenna's hand.
+M1_S02_220,Stubborn as a split hoof. You get that from your...,"WENNA (Neutral, sigh). Context: She stops dead. The word she nearly said hangs there."
+M1_S02_230,...from the goats.,WENNA (Neutral).
+M1_S02_240,We haven't kept goats in six winters.,"TEREN (Laugh, laugh)."
+M1_S02_250,"Then it keeps, doesn't it.","WENNA (Laugh, chuckle). Context: She eats the bread. A small win; let it sit."
+M1_S02_260,You were going to say Da.,TEREN (Sad). Context: Close on Wenna. Her jaw tightens.
+M1_S02_270,Eat your bread.,WENNA (Neutral).
+M1_S02_280,"Twelve winters, Ma. You've never once said his name in this house.",TEREN (Angry).
+M1_S02_290,Then you know how it's said in this house.,WENNA (Angry). Context: Cold and final. She goes back to the bellows. Long silence: only rain and the fire breathing. Hold it.
+M1_S02_300,I can't remember his face any more. Did you know that?,TEREN (Sad). Not an accusation. A confession.
+M1_S02_310,"I remember his hands. Big, scarred, burns all over them like freckles. And him waving at me. That's all I've got left.",TEREN (Sad). Context: Teren looks at their own split palms. PAYOFF: the wave from P1.
+M1_S02_320,"Both arms. He waved with both arms, like a great fool.","WENNA (Grief). The first crack. Nearly a laugh, nearly a sob; she lets neither out."
+M1_S02_330,Work the iron. It's losing its heat.,"WENNA (Neutral, sigh). Context: She starts the bellows again, harder than she needs to."
+M1_S02_340,You rushed the heat. Do it again. The forge remembers a lazy blow.,"WENNA (Neutral, hmm). Context: Teren rushes the quench; the iron hisses and warps. PAYOFF: Halden's dying words were his everyday saying."
+M1_S02_350,He used to say that.,TEREN (Surprise). Context: Close on Wenna. She freezes.
+M1_S02_360,Every smith in Varrum says that.,WENNA (Neutral).
+M1_S02_390,What did he mean by it?,TEREN (Neutral).
+M1_S02_400,He meant fix your heat.,WENNA (Neutral). Context: She doesn't look up.
+M1_S02_410,"His mark's on everything here. The anvil, the tongs, the hinges. Even the floor stone under the quench tub.","TEREN (Neutral, hmm). Context: Teren rubs a thumb over the stamp on the anvil: a hammer through a ring, three sparks above it. Camera drifts to the flagstone under the tub, which carries the same mark. PLANT: M3's hidden yard."
+M1_S02_420,Charcoal's low. Fetch some from the shed.,WENNA (Fear). Context: Too quickly. She has seen where Teren's eyes went.
+M1_S02_430,Fine. Charcoal.,"TEREN (Neutral, sigh). Context: ON END: Teren walks to the shed and back (free movement). Triggers 450 on return."
+M1_S02_450,Thirteen. There are three more crowns in this jar than I ever put in it.,"WENNA (Surprise, hmm). Context: Trigger: Teren returns with charcoal. Wenna has tipped the tribute jar onto the anvil and counted the crowns twice."
+M1_S02_460,"Where did they come from, Teren?",WENNA (Neutral). Context: She looks up. PLAYER CHOICE. Flavor only; Wenna remembers it in M1_S06.
+M1_S02_470,The sawdust pits behind the tannery. I fought for them.,TEREN (Determined). Context: Choice: tell the truth.
+M1_S02_480,I sold the nails we put by for the spring.,TEREN (Neutral). Context: Choice: lie.
+M1_S02_490,Does it matter? It's three crowns we didn't have.,TEREN (Angry). Context: Choice: dodge the question.
+M1_S02_500,You fought. In the pits. For coin.,"WENNA (Fury, shout)."
+M1_S02_510,Do you know how many smiths' children end up on that sawdust with their teeth in their hands?,WENNA (Fear).
+M1_S02_520,Six bouts. I won all six.,TEREN (Determined).
+M1_S02_530,Everyone wins. Right up until the day they don't.,WENNA (Grief). Context: She is not talking only about Teren.
+M1_S02_540,So that's what split your hands. Not my anvil.,WENNA (Sad). Context: She takes one of Teren's hands again and looks at the palm.
+M1_S02_600,The nails.,"WENNA (Neutral, hmm)."
+M1_S02_610,The nails.,TEREN (Neutral).
+M1_S02_620,"The nails I counted last night, by the lamp. Every one of them.",WENNA (Neutral).
+M1_S02_630,"Fine. Nails, then. We'll say it was nails.","WENNA (Sad, sigh). Context: She knows it's a lie and lets it go. She knows all about keeping things."
+M1_S02_700,It matters to me.,WENNA (Angry).
+M1_S02_710,"It's bread, Ma. It's tribute. It's Mardoc's men off our step for one more season.",TEREN (Angry).
+M1_S02_720,Coin that comes from nowhere goes back there. And it takes something with it when it goes.,WENNA (Sad).
+M1_S02_800,"Ten for the collector, three for flour. We'll live on turnips till the thaw.","WENNA (Neutral, sigh). Context: She sweeps the crowns back into the jar."
+M1_S02_810,We've lived on turnips since the last thaw.,"TEREN (Laugh, chuckle)."
+M1_S02_820,Then we're good at it.,"WENNA (Laugh, chuckle). Context: A shared, tired smile. ON END: free movement until Corran arrives (M1_S03 triggers after a short wait or when Teren goes to the yard gate)."
+M1_S02_900,Da's apron's still on its nail.,"TEREN (Neutral). Context: Optional examine: a scorched leather apron on a nail by the door, stiff with age."
+M1_S02_910,Nail would fall out without it.,"WENNA (Neutral). Context: From across the forge, without turning."
+M1_S02_920,Grain bin's down to the boards.,TEREN (Neutral). Context: Optional examine: the grain bin. A spoonful of husks in the corner.
+M1_S02_930,Then sweep it. The mice are eating better than we are.,"WENNA (Neutral, scoff)."
+M1_S02_940,Shield over the door's rusting.,"TEREN (Neutral). Context: Optional examine: an old round shield nailed above the forge entrance as the shop sign, the forge mark on its boss. PLANT: Teren fights with it in M1_S05."
+M1_S02_950,"It's a sign, not a shield. Signs are allowed to rust.",WENNA (Neutral).
+M1_S02_960,Somebody's left fresh heather on Da's stone.,"TEREN (Sad). Context: Optional examine: a small standing stone in the yard, the forge mark cut into it, a bunch of heather at its foot."
+M1_S02_970,Corran's wife. She does it every winter.,WENNA (Neutral).
+M1_S02_980,There's nothing even under it.,TEREN (Sad).
+M1_S02_990,She knows. So do I. Leave it be.,WENNA (Sad). Context: PLANT: the empty grave. Paid off in M1_S06.
+M1_S03_010,"Morning, Kests! Anvil-Father bless the forge and everyone sweating in it!","CORRAN (Happy, shout). Old provincial farmer. Loud, cheerful, gossipy, brave in small ways."
+M1_S03_020,Corran. What have you broken now?,WENNA (Neutral).
+M1_S03_030,Ploughshare. Hit a stone the size of a senator's head. Didn't budge either. Just like a senator.,"CORRAN (Laugh, laugh)."
+M1_S03_040,What are you paying with this time?,"TEREN (Laugh, chuckle)."
+M1_S03_050,"Turnips! Or, if you'd rather, a larger number of turnips.",CORRAN (Happy).
+M1_S03_060,"We've got turnips coming out of our ears, Corran.","WENNA (Neutral, scoff)."
+M1_S03_080,But that's not why I came up the hill this early.,CORRAN (Neutral). Context: The joke drains out of him. He looks back down the lane.
+M1_S03_090,"Mardoc's collectors are on the north road. Fesk is riding with them, the pox-faced weasel.",CORRAN (Fear). Context: Music: the dread drum enters.
+M1_S03_100,It's tribute day. We knew. We've got the ten.,WENNA (Neutral).
+M1_S03_110,"Ten was last season. The Governor's doubled it. Twenty a hearth, or goods to match.",CORRAN (Sad).
+M1_S03_120,Twenty.,"WENNA (Fear, gasp)."
+M1_S03_130,"For the Games, they say. The capital wants more lions, more gold on the sand. And Brannoc pays for the show.",CORRAN (Angry).
+M1_S03_140,Marrowfield's eating bark. I saw the Tavin family boiling their belts for the leather.,CORRAN (Sad).
+M1_S03_150,So we starve to pay for the Games.,TEREN (Angry).
+M1_S03_160,The same Games that killed him.,TEREN (Fury).
+M1_S03_170,Teren.,"WENNA (Angry). Context: Sharp. A warning, and a plea."
+M1_S03_180,"I'm sorry, young Kest. Your da was the best of us. Everybody in Brannoc knows it.",CORRAN (Sad). Context: HINT ONLY: the village knows more about Halden than Teren does (S2).
+M1_S03_190,I'm off to hide my seed grain in the privy. Nobody searches a privy twice.,CORRAN (Neutral). Context: He unloads the ploughshare and turns the mule round.
+M1_S03_200,"If anyone asks, I've no seed and a bad back. Only one of those is a lie.","CORRAN (Laugh, chuckle). Context: He goes. Shortly after, hooves and boots on the lane: M1_S04 triggers."
+M1_S04_010,"Widow Kest! Tribute day again. Gods, how the seasons fly when you're bleeding a province.","COLLECTOR (Happy, scoff). Provincial clerk putting on capital airs. Nasal, sarcastic, cowardly, and frightened of his own master."
+M1_S04_020,Ten crowns.,WENNA (Neutral). Context: She holds out the coins and does not come one step closer.
+M1_S04_030,Ten. How quaint. The Governor's tribute this season is twenty.,"COLLECTOR (Laugh, chuckle)."
+M1_S04_040,We heard. We have ten.,WENNA (Neutral).
+M1_S04_050,"Then His Excellency will accept goods in place of coin. Tools. Iron. That anvil, for instance.",COLLECTOR (Neutral).
+M1_S04_060,That anvil feeds this house.,TEREN (Angry).
+M1_S04_070,And now it will feed the Games. Everyone does their part. That's what makes us an empire.,COLLECTOR (Happy).
+M1_S04_080,Search the house. Take anything that isn't nailed down.,COLLECTOR (Neutral).
+M1_S04_090,And the things that are nailed down?,"GUARD (Laugh, chuckle). Legion-trained thug. Short sentences."
+M1_S04_100,"Pry them up, Duro. That's what the pry bar is for.","COLLECTOR (Neutral, scoff)."
+M1_S04_110,"Back, smith. Unless you'd like to pay the rest in teeth.",GUARD (Angry). Context: Teren steps forward; the guard shoves Teren back into the anvil.
+M1_S04_120,Fesk! Look what was tucked up in the rafters.,GUARD (Happy). Context: A second guard comes out of the house with a long oilcloth bundle. Wenna goes white.
+M1_S04_130,Put that down.,WENNA (Fear).
+M1_S04_140,"Well, look at that. Arena steel.","GUARD (Surprise). Context: He unwraps it: a gladius, oiled and perfect, the Kest forge mark on its pommel. A lumpy clay figure on a cord is wound around the hilt."
+M1_S04_150,"A gladius. In a smithy that can't pay its tribute. Widow Kest, have we been keeping secrets?",COLLECTOR (Happy).
+M1_S04_160,That's Da's.,"TEREN (Surprise, gasp)."
+M1_S04_170,Ma. You told me it went to the Saint. You told me it was gone.,TEREN (Angry).
+M1_S04_180,I know what I told you.,WENNA (Grief). Context: She can't look at Teren.
+M1_S04_190,And what's this ugly thing? A dog?,"GUARD (Laugh, laugh). Context: He pulls the clay figure off the hilt by its cord and dangles it. Music cuts out."
+M1_S04_200,It's a horse.,TEREN (Sad). Very quiet. The anger has gone somewhere deeper.
+M1_S04_210,I made it.,TEREN (Grief).
+M1_S04_220,Looks like a dog.,"GUARD (Laugh, scoff). Context: He flicks it over his shoulder. It hits the yard stones with a small, sharp crack in total silence."
+M1_S04_230,"The sword and the anvil, then. And if the child objects, take the child's teeth as well.",COLLECTOR (Neutral).
+M1_S04_240,Give it back.,"TEREN (Fury, shout). Context: Teren tears the old shield down off its nails above the door."
+M1_S04_250,"Or what, smith?","GUARD (Laugh, chuckle)."
+M1_S04_260,Or this!,"WENNA (Fury, shout). Context: Wenna brings a pair of red-hot tongs down across the guard's wrist. He drops the gladius; it lands at Teren's feet."
+M1_S04_270,"AH! Gods below, my hand!","GUARD (Fear, pain)."
+M1_S04_280,Well? You've got it now. Use it.,WENNA (Determined). Hard and fast. Fear underneath it.
+M1_S05_010,Your father's gladius and shield. Hold {Block} to raise the shield. No timing needed.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+M1_S05_020,Press {Dodge} to roll clear of blows the shield can't stop.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+M1_S05_030,Mix {Light} and {Heavy}. A heavy blow breaks a raised shield.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+M1_S05_040,It's one smith! Surround the smith!,"GUARD (Angry, shout). Context: BARK. Trigger: fight start."
+M1_S05_050,"Gods, the smith can fight! Fesk, you said they'd pay quiet!","GUARD (Fear, gasp). Context: BARK. Trigger: first guard staggered."
+M1_S05_060,Mind the anvil! The anvil is TRIBUTE!,"COLLECTOR (Fear, shout). Context: BARK. Trigger: any hit near the anvil."
+M1_S05_070,"Not in my forge, you dog!","WENNA (Fury, shout). Context: BARK. Trigger: a guard steps under the forge roof. Wenna swings the bellows pole at him."
+M1_S05_080,And that one's for the turnips!,"WENNA (Laugh, shout). Context: BARK. Trigger: plays after 070 if the same guard is hit again."
+M1_S05_090,Get off our step!,"TEREN (Fury, shout). Context: BARK. Trigger: Teren's first heavy hit."
+M1_S05_110,My knee! My knee bends the wrong way now!,"GUARD (Fear, pain). Context: BARK. Trigger: the second guard goes down."
+M1_S05_120,"Not for a crown a week, I'm not!","GUARD (Fear, shout). Context: BARK. Trigger: the last guard breaks and runs. Fight ends; cut to M1_S06."
+M1_S06_010,You... you struck the Governor's men. In front of the Governor's collector.,"COLLECTOR (Fear). Context: Fesk backs his mule away, tablet clutched to his chest. Two guards groan in the mud."
+M1_S06_020,Do you know what Mardoc does to collectors who come back light? He hangs them off the bridge for the crows.,COLLECTOR (Fear).
+M1_S06_030,Then don't go back.,TEREN (Angry).
+M1_S06_040,Don't go back? Where would I go? This is Brannoc! There's nowhere to go but mud!,"COLLECTOR (Angry, scoff)."
+M1_S06_050,"He won't send me next time. He'll send Warden Hask and his stone-men, and they don't stop for tongs.",COLLECTOR (Angry). Context: PLANT: Warden Hask (M5).
+M1_S06_060,The tithe wagons leave Marrowfield at first light with every grain in this valley. Raise one hand to them and you'll hang beside me.,COLLECTOR (Determined). Context: He kicks the mule into a trot. The guards limp after him. HOOK: M2.
+M1_S06_070,Its leg's come off.,TEREN (Sad). Context: Teren kneels in the rain and picks up the clay horse. One leg has snapped clean away.
+M1_S06_080,It was always cracked. You fired it too fast. You never would wait.,WENNA (Sad). Context: She kneels beside Teren and takes the pieces gently.
+M1_S06_100,"It went to the Saint. And a month after, it came back. Wrapped in oilcloth, left on our step in the night.",WENNA (Sad).
+M1_S06_110,"No letter. No name. And that horse still tied round the hilt, just the way he tied it.",WENNA (Neutral). Context: PAYOFF: the Saint kept the horse safe in P1_S06. Do not name who sent it.
+M1_S06_120,Who sends a dead man's sword home?,TEREN (Surprise).
+M1_S06_130,Nobody in Caelestra. That's what frightened me.,"WENNA (Fear, hmm)."
+M1_S06_140,"Then why hide it? Twelve years, Ma.",TEREN (Angry).
+M1_S06_150,Because you'd have done exactly what you just did.,WENNA (Grief).
+M1_S06_160,And I'd have two stones in that yard with nothing under them.,"WENNA (Grief, sob). The one time her voice breaks. Let it."
+M1_S06_170,Six bouts in the pits. I should have known it from the way you held that shield.,"WENNA (Sad, hmm). Context: REQUIRES Q_M1_ToldWennaTruth."
+M1_S06_180,"Nails, you said. Selling nails doesn't teach anybody to fight like that.","WENNA (Neutral, hmm). Context: REQUIRES Q_M1_LiedToWenna. She lets the lie stand; she just wants Teren to know she saw it."
+M1_S06_190,Three crowns from nowhere. I think I know where nowhere is now.,"WENNA (Neutral, hmm). Context: REQUIRES Q_M1_DeflectedWenna."
+M1_S06_200,Your da said it looked like a dog.,"WENNA (Tender, chuckle). Context: The first time she has spoken of him without flinching. She almost smiles."
+M1_S06_210,It's a horse.,"TEREN (Laugh, sob). Context: Laughing and crying at once."
+M1_S06_220,"I know, love. I know it's a horse.","WENNA (Tender, sob). Very soft. The tenderness she has rationed for twelve years."
+M1_S06_230,The wagons leave Marrowfield at first light.,TEREN (Determined). Context: They separate. Teren stands.
+M1_S06_240,No.,WENNA (Neutral).
+M1_S06_250,"Every grain in the valley, Ma. Marrowfield's boiling belts. Corran's hiding seed in a privy.",TEREN (Angry).
+M1_S06_260,And the Governor will hang you off the bridge next to that weasel.,WENNA (Angry).
+M1_S06_270,Your father went off to fix the world with that sword. It came home in oilcloth.,WENNA (Grief).
+M1_S06_280,And the horse came home with it.,TEREN (Tender).
+M1_S06_290,Then it goes with you. He took it onto the sand. You take it to Marrowfield.,"WENNA (Sad, sigh). Context: Long silence first. Then she ties the horse back onto the gladius hilt with the same knot she ties on the bread crock. Close on her hands."
+M1_S06_300,The hunters meet at the old mill above Marrowfield. They hate Mardoc more than they hate me.,WENNA (Neutral). Context: HOOK: the M2 hunters.
+M1_S06_310,That's a lot of hate.,"TEREN (Laugh, chuckle)."
+M1_S06_320,It's the one crop Brannoc never runs short of.,"WENNA (Laugh, chuckle)."
+M1_S06_330,"Come back, Teren. That's the only tribute I'll take from you.",WENNA (Tender).
+M1_S06_340,I'll be back before the bread goes stale.,TEREN (Tender).
+M1_S06_350,We haven't got any bread.,"WENNA (Laugh, scoff)."
+M1_S06_360,Then I'd better be quick.,"TEREN (Laugh, laugh). Context: Teren slings the shield, the gladius at the hip, the clay horse swinging. Teren walks out down the lane into the rain. Camera stays in the forge."
+M1_S06_370,Anvil-Father. I gave you one already.,WENNA (Grief). Low and hard. A prayer that is also a threat.
+M1_S06_380,You don't get this one.,WENNA (Determined). Context: Hold on her face. Cut to black. ON END: the M2 objective appears (meet the hunters at the old mill).

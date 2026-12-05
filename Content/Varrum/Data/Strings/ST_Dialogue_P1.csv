@@ -1,0 +1,157 @@
+Key,SourceString,Comment
+P1_S01_010,"Every ten years, Varrum holds the Ascension Games.","NARRATOR (Neutral). Title-card narrator. Calm and weighty, like reading an inscription."
+P1_S01_020,Fighters bleed in every province for one chance to stand on the sand of the Grand Arena.,"NARRATOR (Neutral). Context: Panel 2: provincial arenas, sawdust, a body dragged away on a hook."
+P1_S01_030,The last one standing may ask the emperor for anything. Anything at all.,NARRATOR (Neutral). Context: Panel 3: a scarred hand reaching up toward a gilded imperial box.
+P1_S01_040,"For longer than most of the crowd has been alive, the last one standing has been the same man.","NARRATOR (Neutral). Context: Panel 4: a huge armored figure seen from behind, greatsword point-down in the sand."
+P1_S01_050,They call him the Iron Saint.,NARRATOR (Neutral). Context: Hold on panel 4. The hymn swells and cuts dead. Hard cut to the hypogeum.
+P1_S02_010,"Up you get, Brannoc. They're raking the sand. That's the last thing before you.","VASSO (Neutral). Old, dry, unhurried. Has said this line hundreds of times."
+P1_S02_020,They rake it before every bout?,"HALDEN (Neutral, grunt). Provincial, warm, easy. A big man's voice."
+P1_S02_030,Every one. Fresh blood shows better on clean sand. The crowd likes it fresh.,"VASSO (Neutral). Context: Matter-of-fact. Not cruel, just old."
+P1_S02_040,Thoughtful of them.,"HALDEN (Laugh, chuckle). Context: Dry. He ties off the wrap with his teeth."
+P1_S02_050,"What do they call you, old man?",HALDEN (Neutral). Context: He looks up for the first time. Friendly.
+P1_S02_060,"Vasso. Thirty years on this gate. Before that, I fought on the sand above it.",VASSO (Neutral). Context: He taps the low ceiling with his lamp.
+P1_S02_070,And?,"HALDEN (Neutral, hmm)."
+P1_S02_080,And I lived. Worst luck a man can have. Now I open doors for a living.,"VASSO (Laugh, chuckle). Context: Gallows humor; he enjoys the line."
+P1_S02_090,What's that you've got there? Some Brannoc god?,VASSO (Neutral). Context: He points his lamp at the clay figure on the bench.
+P1_S02_100,"A horse. My little one made it. Fired it in my own forge, too, while I wasn't looking.","HALDEN (Tender, chuckle). Pride he can't hide."
+P1_S02_110,Teren swears it's a horse. I've got eyes. That's a dog.,"HALDEN (Laugh, laugh)."
+P1_S02_120,That's a dog. A worried one.,"VASSO (Laugh, laugh). Context: Vasso leans in, squints, and laughs properly for the first time."
+P1_S02_130,Don't say that where it can hear you. There. Now it's a war horse.,HALDEN (Happy). Context: He knots the cord around the hilt of his gladius. The horse dangles from it.
+P1_S02_140,How old's the little one?,VASSO (Neutral).
+P1_S02_150,"Six. Already wants to work the bellows. Can't lift the handle, so Teren just hangs off it like a bat.",HALDEN (Tender). Context: He mimes it with one hand. His face is soft.
+P1_S02_160,"Ha. A smith in the making, then.","VASSO (Laugh, chuckle)."
+P1_S02_170,Come on. Warm your arms on the post first. Cold arms die first.,VASSO (Neutral). Context: Vasso shuffles off down the tunnel toward a scarred wooden post. ON END: player control.
+P1_S02_180,Use {Move} to walk. Push it further to run.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S02_190,Use {Look} to turn the camera.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S02_200,Press {Light} for quick strikes.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S02_210,Quick and light. Like tapping a rivet home.,"HALDEN (Happy, grunt). Context: BARK. Trigger: after three light hits on the post."
+P1_S02_220,"Press {Heavy} for a slow, heavy blow. Heavy blows break an enemy's guard.","UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S02_230,Slow and heavy. Like drawing out a bar.,"HALDEN (Determined, grunt). Context: BARK. Trigger: first heavy hit on the post."
+P1_S02_240,Mix light and heavy strikes into chains. The crowd tires of a fighter who repeats himself.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S02_250,That post has taken a beating from every finalist in thirty years. You're the first one who made it creak.,"VASSO (Laugh, chuckle). Context: Plays when the post tutorial ends. Vasso waves Halden on toward a wall covered in scratches."
+P1_S02_260,Finalists scratch their names on this wall before they go up. For luck.,"VASSO (Neutral). Context: Trigger: Halden reaches the wall of names. Hundreds of scratched names, some hundreds of years old, crowd the stone."
+P1_S02_270,Does it work?,"HALDEN (Neutral, hmm)."
+P1_S02_280,Look how full the wall is.,VASSO (Neutral). Context: He lifts the lamp so the light runs across all the names. Let it land.
+P1_S02_290,Ah.,"HALDEN (Laugh, chuckle)."
+P1_S02_300,I never learned to write much. I'll leave my mark instead.,HALDEN (Neutral). Context: He draws a nail from his belt pouch. ON END: interact prompt.
+P1_S02_310,Press {Interact} to scratch your mark into the wall.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S02_320,Hammer through a ring. Three sparks over it. Same mark as on every hinge in Brannoc.,HALDEN (Neutral). Context: Close on the wall: the Kest forge mark scratched among the names. PLANT: the forge mark. It must read clearly; S11 returns here.
+P1_S02_330,A smith's stamp. Well. Now the wall knows who you were.,VASSO (Neutral).
+P1_S02_340,"Who I am, old man. The wall can wait a bit for the other one.",HALDEN (Determined). Context: A small smile. He pockets the nail.
+P1_S02_350,What'll you ask for? If you win.,VASSO (Neutral). Context: They walk on together.
+P1_S02_360,If. You're the first one today who's said if.,"HALDEN (Surprise, hmm)."
+P1_S02_370,I'm the only one down here who's heard the Saint work.,VASSO (Neutral). Context: He glances up at the ceiling.
+P1_S02_380,Something that's owed. Has been for a long time.,"HALDEN (Neutral). Context: Quiet, careful. He chooses the words. HINT ONLY: Halden's boon."
+P1_S02_390,Owed to you?,"VASSO (Neutral, hmm)."
+P1_S02_400,To a lot of folk. Some of them even older than you.,"HALDEN (Laugh, chuckle). Context: He covers it with a joke."
+P1_S02_410,"Nothing's older than me, Brannoc. Not down here.","VASSO (Laugh, laugh)."
+P1_S02_420,Anvil-Father. Hold on. It won't be long now.,"HALDEN (Tender). Barely spoken. A private prayer, not for Vasso."
+P1_S02_430,Hold on? Who's holding on?,"VASSO (Surprise, hmm)."
+P1_S02_440,"Me, old man. I'm asking him to hold on to me.","HALDEN (Laugh, chuckle). Context: He gets up, dusting his knee. Easy cover."
+P1_S02_450,"You've opened that gate for a lot of fathers, I expect.",HALDEN (Sad). Context: They reach the foot of the ramp. Daylight leaks under the gate above. The jokes drain out of him.
+P1_S02_460,"Fathers, mothers, whole families. The sand doesn't ask.",VASSO (Neutral).
+P1_S02_470,"If it goes the other way, it's not the dying I mind. Six is young. Will Teren even remember my face?",HALDEN (Fear). Hold the voice steady; the fear is in the words.
+P1_S02_480,"They remember. Not the face, maybe. A voice. The smell of the smoke on you. Something always stays.",VASSO (Tender). Context: Vasso puts a hand on Halden's arm. The first time he touches him.
+P1_S02_490,Then I'd better give the little one something worth keeping.,HALDEN (Determined). Context: PLANT: this is why he waves the way he does in S03.
+P1_S02_500,"And if it does go wrong, the sword goes home? To Brannoc?",HALDEN (Neutral).
+P1_S02_510,"It goes to the winner. Spoils. The Saint's people sell it on, most times.","VASSO (Sad). Context: PLANT: the gladius should never have come home. In M1, it has."
+P1_S02_520,Ah. Pity. It's a good sword. I made it.,"HALDEN (Sad, sigh). Context: He turns the gladius once in his hand; the horse swings."
+P1_S02_530,"That's the sand raked. Up the ramp, Brannoc. Walk slow. Let them get a look at you.",VASSO (Neutral). Context: A huge roar above; dust pours. ON END: player walks up the ramp to the gate.
+P1_S02_540,Brannoc. I hope you carry that dog back down this ramp yourself.,VASSO (Tender). Context: Trigger: Halden reaches the gate. Vasso calls after him from the foot of the ramp.
+P1_S02_550,It's a horse.,"HALDEN (Laugh, laugh). Context: He doesn't turn round, just lifts the gladius so the horse swings. Gate chains begin to grind. Go straight into P1_S03."
+P1_S03_010,"CITIZENS OF VARRUM! Senators! Augurs! And you lot in the cheap seats, staring at the back of a column!","GALLO (Happy, shout). Big, theatrical, fast. A born showman who knows every joke will land."
+P1_S03_020,"I am Gallo the Golden-Voiced! And yes, it's real gold. I gargle it every morning.","GALLO (Laugh, laugh). Context: He taps his throat."
+P1_S03_030,"Ten years we've waited! Ten years of heats and beasts and bouts, and a truly upsetting number of funerals!",GALLO (Happy).
+P1_S03_040,And it all comes down to today! The final of the Ascension Games!,"GALLO (Happy, shout). Context: The crowd roars. Banners drop along the upper tiers."
+P1_S03_050,"From the grey, wet and deeply unfashionable province of Brannoc...",GALLO (Happy). Context: Big comic pause. Scattered boos and laughs.
+P1_S03_060,He shoes horses! He mends ploughs! This season he has killed nine men and fixed the hinges on their coffins after!,"GALLO (Laugh, laugh)."
+P1_S03_070,"The blacksmith they couldn't bend! HALDEN KEST, THE HAMMER OF BRANNOC!","GALLO (Happy, shout). Context: The roar peaks. Halden squints into the light."
+P1_S03_080,Anvil-Father. That's a lot of people.,"HALDEN (Surprise, hmm). Context: To himself. A small, honest laugh at the size of it. ON END: player control."
+P1_S03_090,Walk to the center of the arena. Use {Look} to search the stands.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S03_100,There. There you are.,"HALDEN (Happy, gasp). Context: Camera finds them, forty rows up: a small child standing on a bench, and beside the child a woman gripping the rail."
+P1_S03_110,DA! DA! UP HERE!,"TEREN_CHILD (Happy, shout). A small child shouting as loud as they possibly can."
+P1_S03_120,TEREN! I SEE YOU!,"HALDEN (Laugh, shout). Context: He waves with both arms, huge, like a fool. PLANT: Teren will remember this wave and not his face (M1)."
+P1_S03_130,"Oof! Knocked flat by a wave! Gods, you're strong!","HALDEN (Laugh, laugh). Context: He staggers back clutching his chest as if bowled over, and nearly falls. Up in the stands the child doubles over laughing."
+P1_S03_140,"Oh, look at this. Look at this, citizens! The Hammer of Brannoc is waving at someone!","GALLO (Laugh, laugh). Context: Gallo leans out over his rail, delighted."
+P1_S03_150,"Is that your little one up there, blacksmith?","GALLO (Tender). Context: Halden nods, grinning, and raises the gladius so the clay horse swings toward the stands."
+P1_S03_160,"He's holding up... a dog? A little dog on his sword, citizens! Eighty thousand people, and he's found the one that matters!",GALLO (Happy). Context: Close on the clay horse spinning on its cord in the sunlight.
+P1_S03_170,Ahhhhh!,"CROWD (Happy). A vast, warm, cooing sigh from the whole arena."
+P1_S03_180,Somebody hand me a cloth. I've got sand in both eyes.,"GALLO (Laugh, sob). Context: A fake sob, dabbing his eyes with his sleeve. Big laugh from the crowd."
+P1_S03_190,Wenna.,"HALDEN (Tender). Context: Quietly. His eyes move to the woman beside the child. WENNA does not wave. She grips the rail and nods once. He nods back. Her face: love, dread, and something like guilt. HINT ONLY: she knows what he came here to do."
+P1_S03_200,"And now. Now, citizens. You know him. Your fathers knew him.",GALLO (Neutral). Context: The comedy drops out of his voice. The crowd hushes.
+P1_S03_210,"Your grandfathers knew him too, if they were rich enough to get a seat.",GALLO (Neutral).
+P1_S03_220,"Two hundred and six bouts. Two hundred and six wins. Never beaten, never cut, and never once laughed at one of my jokes.","GALLO (Laugh, chuckle)."
+P1_S03_230,Champion of the Throne! THE IRON SAINT!,"GALLO (Happy, shout)."
+P1_S03_240,IRON! IRON! IRON!,"CROWD (Happy, shout). Context: The far gate rises. THE IRON SAINT walks out: huge, scarred armor, a greatsword dragged in a furrow behind him. Iron bracers on both wrists; a thin line of gold glows at the edge of each, like heat under a crust. He does not look at the crowd."
+P1_S03_250,"He doesn't wave. He's never waved. We asked him to, once. We don't ask any more.","GALLO (Laugh, chuckle)."
+P1_S03_260,"By tradition, the challenger names his boon before the eyes of His Radiance!","GALLO (Happy). Context: Camera on the imperial box: EMPEROR VAELIUS, younger than the player will meet him, lounging, eating figs. A faint gold shimmer in his eyes. He does not speak."
+P1_S03_270,"So, blacksmith! What will you ask for? Gold? Land? A nicer province?",GALLO (Happy).
+P1_S03_280,I'll ask for it when I've won it.,"HALDEN (Determined). Context: Shouted up to the tower. Plain, no show. HINT ONLY: he won't say it in front of the emperor."
+P1_S03_290,"Oh! Modesty! From a Brannoc man! Odds-men, scratch your tablets!","GALLO (Laugh, laugh). Context: The crowd laughs. In the box, Vaelius stops eating for a moment and looks at Halden."
+P1_S03_300,"And the Saint, as always, asks for nothing at all. Saves His Radiance a fortune.","GALLO (Laugh, chuckle)."
+P1_S03_310,His Radiance gives the sign! Let the final of the Ascension Games... BEGIN!,"GALLO (Happy, shout). Context: Vaelius lifts two fingers. Horns. The roar falls away in the mix as the two fighters close in."
+P1_S04_010,Brannoc.,"SAINT (Neutral). Frontier soldier. Few words, no warmth on the surface, very tired underneath."
+P1_S04_020,Saint.,HALDEN (Neutral).
+P1_S04_030,You waved at someone.,SAINT (Neutral).
+P1_S04_040,My little one.,HALDEN (Tender).
+P1_S04_050,Then don't look up there while we do this. It makes it worse.,SAINT (Sad). Context: He says it like advice from long experience. PLANT: he turns this around in S05.
+P1_S04_060,"Worse for me, or for you?","HALDEN (Determined, grunt). Context: Close on the Saint. For a moment, he has no answer."
+P1_S04_070,Raise your shield.,SAINT (Neutral). Context: He lifts the greatsword. The fight begins. ON END: combat.
+P1_S04_080,Press {LockOn} to lock on to the Saint.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_090,Hold {Block} to raise your shield. It stops blows from the front. No timing needed.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_100,"Each blocked blow costs stamina. If your stamina runs dry, your guard breaks.","UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_110,Hah! Like catching a hammer. Hurts about the same.,"HALDEN (Laugh, grunt). Context: BARK. Trigger: first blocked hit."
+P1_S04_120,Good. Again.,"SAINT (Neutral). Context: BARK. Trigger: third blocked hit. Like a trainer, not an enemy."
+P1_S04_130,Glowing blows can't be blocked. Press {Dodge} to roll clear.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_140,Dodge through an attack and the crowd will love you for it.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_150,Missed me! I've shod angrier mules than you.,"HALDEN (Laugh, laugh). Context: BARK. Trigger: first dodge through a gold blow."
+P1_S04_160,Press {Spell} to cast Stoneskin. Stone covers your body and soaks up blows for a few heartbeats.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_170,Spells cost Focus. Landing blows fills it again.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S04_180,Burning Eye's balls! Is that Earth-craft? On my sand?,"GALLO (Surprise, gasp). Context: Trigger: first Stoneskin cast. Gallo nearly drops off his tower."
+P1_S04_190,"Where does a man who shoes horses learn sanctum tricks? The augurs will want a word, blacksmith!","GALLO (Laugh, laugh). Context: In the box, an augur in white leans to whisper to the emperor."
+P1_S04_200,My grandmother was a very stubborn woman!,"HALDEN (Laugh, shout). Context: Shouted up mid-fight. Cover story. HINT ONLY: the Unchained keep sanctum lore alive."
+P1_S04_210,He holds! Like a barn door in a gale!,"GALLO (Happy, shout). Context: BARK. Trigger: blocked hit (pool A, first use)."
+P1_S04_220,That shield was made by a man who knows exactly what a hammer feels like!,"GALLO (Laugh, laugh). Context: BARK. Trigger: blocked hit (pool A, second use)."
+P1_S04_230,"Over the blade! Gods, the man has knees like a mountain goat!","GALLO (Happy, shout). Context: BARK. Trigger: dodge through an attack."
+P1_S04_240,Oof! I felt that one up here! Somebody count the blacksmith's teeth!,"GALLO (Laugh, gasp). Context: BARK. Trigger: Halden takes a heavy hit."
+P1_S04_250,The Saint is cut! The Saint is CUT! Somebody carve the date in marble!,"GALLO (Surprise, shout). Context: BARK. Trigger: first damage to the Saint."
+P1_S04_260,Harder.,SAINT (Determined). Not a taunt. Said like a man asking for something.
+P1_S04_270,"Anvil-Father, steady my hand.",HALDEN (Determined). Context: BARK. Trigger: Halden below half health.
+P1_S04_280,BRAN-NOC! BRAN-NOC! BRAN-NOC!,"CROWD (Happy, shout). Context: BARK. Trigger: Crowd Favor passes 50. The chant spreads around the bowl."
+P1_S04_290,Listen to them! They're singing for Brannoc! I didn't know half of you could find Brannoc on a map!,"GALLO (Laugh, laugh). Context: BARK. Trigger: plays after 280."
+P1_S04_300,The Hammer of Brannoc! The Anvil-Armed! The Bellows of the North! I'll have a better name for him by the next bell!,GALLO (Happy). Context: BARK. Trigger: Halden lands a long combo.
+P1_S04_310,"I don't believe it. The Saint is giving ground! Citizens, the Saint is giving GROUND!","GALLO (Surprise, shout). Context: BARK. Trigger: the Saint drops below a quarter health. Crowd on its feet."
+P1_S04_320,"Come on, Saint. You're not iron. Nobody's iron.","HALDEN (Determined, grunt). Context: BARK. Trigger: plays after 310."
+P1_S04_330,"Harder, Brannoc. Finish it.",SAINT (Sad). Quiet. Tired. Almost grateful.
+P1_S04_340,The Saint is open. Press {Heavy} to strike the killing blow.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."
+P1_S05_010,He's in. Gods below... the blacksmith is in.,"GALLO (Surprise, gasp). Context: Barely above a whisper, and still the whole arena hears it."
+P1_S05_020,"Rest now, Saint.",HALDEN (Sad). Context: He means it kindly. He lets go of the hilt and steps back. Hold two beats of silence.
+P1_S05_030,Not today.,"SAINT (Sad, sigh). Not triumph. Disappointment, very old and very tired."
+P1_S05_040,It's never today.,SAINT (Grief).
+P1_S05_050,"No. No, I felt it go in.","HALDEN (Fear, gasp)."
+P1_S05_060,Pick it up. They won't let you die on your knees.,"SAINT (Neutral). Context: He draws Halden's gladius out of his own chest and holds it out to Halden, hilt first. The clay horse swings on its cord between them."
+P1_S05_070,"HE RISES! Citizens, the Saint RISES! As he always rises!","GALLO (Happy, shout). Context: Sound slams back in. The crowd explodes."
+P1_S05_080,IRON! IRON! IRON!,"CROWD (Happy, shout). Context: ON END: combat resumes. Scripted loss, about a minute. Halden's blows do nothing now; his Stoneskin shatters; the Saint is patient and unstoppable."
+P1_S05_090,Come on. Come on!,"HALDEN (Fear, grunt). Context: BARK. Trigger: the Saint ignores Halden's first hit after rising."
+P1_S05_100,"Anvil's teeth, it's like hitting a mountain.","HALDEN (Fear, pain). Context: BARK. Trigger: Stoneskin shatters. Then the Saint disarms him; the gladius spins away across the sand and Halden falls."
+P1_S05_110,"Down goes the Hammer! The Saint stands, as the Saint will always stand!","GALLO (Happy, shout). Context: Trigger: Halden falls. Cinematic from here to the end of P1."
+P1_S05_120,Your Radiance! The blacksmith fought well! What says the throne?,GALLO (Happy). Context: All eyes on the box.
+P1_S05_130,The throne has spoken!,"GALLO (Neutral, shout). Context: Vaelius, bored, closes his fist. Gold flickers in his eyes. The crowd's roar doubles."
+P1_S05_140,IRON! IRON! IRON!,"CROWD (Happy, shout). Context: The Saint stands over Halden with the greatsword raised. His arms tremble. A thin seam of gold flares under his breastplate and at his bracers, as if something is pulling on him. His jaw is locked. He hesitates."
+P1_S05_150,Go on. It's all right.,"HALDEN (Tender, chuckle). Gentle. Comforting the man about to kill him."
+P1_S05_160,I know whose hand it is.,HALDEN (Tender). Context: Close on the Saint: shock. No one has ever said this to him. HINT ONLY: Halden knows the Saint is bound.
+P1_S05_170,Then don't look at me. Look at them.,SAINT (Sad). Almost a whisper. The kindest thing he has said in years.
+P1_S05_180,There you are.,"HALDEN (Tender). Context: Halden turns his head on the sand and finds the child in the stands. Slowly, he lifts one scarred hand and waves. The forge theme enters on a single instrument."
+P1_S05_190,Da!,TEREN_CHILD (Happy). Happy. The child does not understand. That is the point.
+P1_S05_200,The forge remembers.,HALDEN (Tender). A whisper. Not to anyone in the arena. To the child.
+P1_S05_210,So do I.,"SAINT (Grief). Context: The Saint kneels beside the body. Very quiet; only we hear it. He closes Halden's eyes with two fingers. HINT ONLY: he remembers every face (M14, S22)."
+P1_S06_010,THE IRON SAINT! Two hundred and seven bouts! Two hundred and seven wins!,"GALLO (Happy, laugh). Context: Wide on the cheering bowl. Flowers and coins rain onto the sand."
+P1_S06_020,"And give it up for the blacksmith from Brannoc, citizens! He came, he saw, he... well. He came!","GALLO (Laugh, laugh). Context: The crowd laughs and cheers. It must sound like a good time."
+P1_S06_030,"The boon goes unclaimed for another ten years! Bread and wine at the north gates, courtesy of His Radiance!","GALLO (Happy, shout)."
+P1_S06_040,VAELIUS! VAELIUS! VAELIUS!,"CROWD (Happy, shout). Context: The emperor rises in his box and lifts his hands. Gold light catches in his eyes. The chant moves from the Saint to the throne. PLANT: the crowd motif."
+P1_S06_050,"There's your trophy, Saint! Hold it up! Hold it up for them!","GALLO (Happy, shout). Context: The Saint picks up Halden's gladius. Close on his hands: the forge mark on the pommel, the clay horse on its cord. He winds the cord carefully around the hilt so the horse won't fall. He does not hold it up. PLANT: he keeps the sword (paid off in M1)."
+P1_S06_060,No? No. He never does. Saves his arm for the next poor fool.,"GALLO (Laugh, chuckle). Context: The Saint walks out through his gate with the gladius held low."
+P1_S06_070,Shame. I liked the blacksmith.,"GALLO (Sad, sigh). Unperformed. The real man, for one line."
+P1_S06_080,Ma? Why's Da lying down?,"TEREN_CHILD (Fear). Small, puzzled, not yet frightened. Do not play it as crying."
+P1_S06_090,"Look at me, little one. Don't look down there. Just look at me.","WENNA (Grief, sob). Context: She turns the child's face into her shoulder. Her grief is real; her surprise is not. Something in her face says she knew this could be the price. HINT ONLY (S2)."
+P1_S06_100,VARRUM: THE IRON SAINT,NARRATOR (Neutral). Title card; not voiced.

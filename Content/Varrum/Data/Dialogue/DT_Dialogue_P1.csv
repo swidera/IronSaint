@@ -1,0 +1,157 @@
+Name,SceneId,Speaker,Emotion,NonVerbal,AudioAsset,Next,Choices,SetFlag,RequireFlag,Camera,Direction
+P1_S01_010,P1_S01,NARRATOR,Neutral,,,P1_S01_020,,Q_P1_Started,,Wide,"Fresco panel 1: the Grand Arena from above, packed to the rim."
+P1_S01_020,P1_S01,NARRATOR,Neutral,,,P1_S01_030,,,,Wide,"Panel 2: provincial arenas, sawdust, a body dragged away on a hook."
+P1_S01_030,P1_S01,NARRATOR,Neutral,,,P1_S01_040,,,,Wide,Panel 3: a scarred hand reaching up toward a gilded imperial box.
+P1_S01_040,P1_S01,NARRATOR,Neutral,,,P1_S01_050,,,,Wide,"Panel 4: a huge armored figure seen from behind, greatsword point-down in the sand."
+P1_S01_050,P1_S01,NARRATOR,Neutral,,,,,,,Wide,Hold on panel 4. The hymn swells and cuts dead. Hard cut to the hypogeum.
+P1_S02_010,P1_S02,VASSO,Neutral,,,P1_S02_020,,,,Wide,"Vasso in the doorway, lamp raised. Dust falls on a crowd roar."
+P1_S02_020,P1_S02,HALDEN,Neutral,Grunt,,P1_S02_030,,,,CloseA,Halden keeps wrapping his hand and doesn't look up.
+P1_S02_030,P1_S02,VASSO,Neutral,,,P1_S02_040,,,,CloseA,"Matter-of-fact. Not cruel, just old."
+P1_S02_040,P1_S02,HALDEN,Laugh,Chuckle,,P1_S02_050,,,,CloseA,Dry. He ties off the wrap with his teeth.
+P1_S02_050,P1_S02,HALDEN,Neutral,,,P1_S02_060,,,,Two,He looks up for the first time. Friendly.
+P1_S02_060,P1_S02,VASSO,Neutral,,,P1_S02_070,,,,CloseA,He taps the low ceiling with his lamp.
+P1_S02_070,P1_S02,HALDEN,Neutral,Hmm,,P1_S02_080,,,,CloseB,
+P1_S02_080,P1_S02,VASSO,Laugh,Chuckle,,P1_S02_090,,,,CloseA,Gallows humor; he enjoys the line.
+P1_S02_090,P1_S02,VASSO,Neutral,,,P1_S02_100,,,,Hands,He points his lamp at the clay figure on the bench.
+P1_S02_100,P1_S02,HALDEN,Tender,Chuckle,,P1_S02_110,,,,Hands,"Halden picks up the figure: a lumpy, four-legged thing with a long neck. He holds it like it's made of glass."
+P1_S02_110,P1_S02,HALDEN,Laugh,Laugh,,P1_S02_120,,,,CloseA,
+P1_S02_120,P1_S02,VASSO,Laugh,Laugh,,P1_S02_130,,,,CloseA,"Vasso leans in, squints, and laughs properly for the first time."
+P1_S02_130,P1_S02,HALDEN,Happy,,,P1_S02_140,,,,Hands,He knots the cord around the hilt of his gladius. The horse dangles from it.
+P1_S02_140,P1_S02,VASSO,Neutral,,,P1_S02_150,,,,Two,
+P1_S02_150,P1_S02,HALDEN,Tender,,,P1_S02_160,,,,CloseA,He mimes it with one hand. His face is soft.
+P1_S02_160,P1_S02,VASSO,Laugh,Chuckle,,P1_S02_170,,,,CloseA,
+P1_S02_170,P1_S02,VASSO,Neutral,,,,,,,Wide,Vasso shuffles off down the tunnel toward a scarred wooden post. ON END: player control.
+P1_S02_180,P1_S02,TUTORIAL,Neutral,,,,,,,,Shows when control begins. Clears after the player moves for a short while.
+P1_S02_190,P1_S02,TUTORIAL,Neutral,,,,,,,,Shows after 180 clears.
+P1_S02_200,P1_S02,TUTORIAL,Neutral,,,,,,,,Shows at the warm-up post.
+P1_S02_210,P1_S02,HALDEN,Happy,Grunt,,,,,,CloseA,BARK. Trigger: after three light hits on the post.
+P1_S02_220,P1_S02,TUTORIAL,Neutral,,,,,,,,Shows after 210.
+P1_S02_230,P1_S02,HALDEN,Determined,Grunt,,,,,,CloseA,BARK. Trigger: first heavy hit on the post.
+P1_S02_240,P1_S02,TUTORIAL,Neutral,,,,,,,,Shows after 230. Clears after one mixed chain.
+P1_S02_250,P1_S02,VASSO,Laugh,Chuckle,,,,,,Two,Plays when the post tutorial ends. Vasso waves Halden on toward a wall covered in scratches.
+P1_S02_260,P1_S02,VASSO,Neutral,,,P1_S02_270,,,,Wide,"Trigger: Halden reaches the wall of names. Hundreds of scratched names, some hundreds of years old, crowd the stone."
+P1_S02_270,P1_S02,HALDEN,Neutral,Hmm,,P1_S02_280,,,,CloseA,
+P1_S02_280,P1_S02,VASSO,Neutral,,,P1_S02_290,,,,Wide,He lifts the lamp so the light runs across all the names. Let it land.
+P1_S02_290,P1_S02,HALDEN,Laugh,Chuckle,,P1_S02_300,,,,CloseA,
+P1_S02_300,P1_S02,HALDEN,Neutral,,,,,,,CloseA,He draws a nail from his belt pouch. ON END: interact prompt.
+P1_S02_310,P1_S02,TUTORIAL,Neutral,,,,,,,,Interact point on a clear patch of stone.
+P1_S02_320,P1_S02,HALDEN,Neutral,,,P1_S02_330,,Q_P1_ForgeMarkScratched,,Hands,Close on the wall: the Kest forge mark scratched among the names. PLANT: the forge mark. It must read clearly; S11 returns here.
+P1_S02_330,P1_S02,VASSO,Neutral,,,P1_S02_340,,,,CloseA,
+P1_S02_340,P1_S02,HALDEN,Determined,,,P1_S02_350,,,,CloseA,A small smile. He pockets the nail.
+P1_S02_350,P1_S02,VASSO,Neutral,,,P1_S02_360,,,,Two,They walk on together.
+P1_S02_360,P1_S02,HALDEN,Surprise,Hmm,,P1_S02_370,,,,CloseA,
+P1_S02_370,P1_S02,VASSO,Neutral,,,P1_S02_380,,,,CloseA,He glances up at the ceiling.
+P1_S02_380,P1_S02,HALDEN,Neutral,,,P1_S02_390,,,,CloseA,"Quiet, careful. He chooses the words. HINT ONLY: Halden's boon."
+P1_S02_390,P1_S02,VASSO,Neutral,Hmm,,P1_S02_400,,,,CloseA,
+P1_S02_400,P1_S02,HALDEN,Laugh,Chuckle,,P1_S02_410,,,,CloseA,He covers it with a joke.
+P1_S02_410,P1_S02,VASSO,Laugh,Laugh,,P1_S02_420,,,,CloseA,
+P1_S02_420,P1_S02,HALDEN,Tender,,,P1_S02_430,,,,Hands,"Halden kneels and lays his palm flat on the floor stones, like a man feeling for a heartbeat. One soft anvil note in the score, deep under the floor. HINT ONLY: the gods are chained under this arena."
+P1_S02_430,P1_S02,VASSO,Surprise,Hmm,,P1_S02_440,,,,CloseA,
+P1_S02_440,P1_S02,HALDEN,Laugh,Chuckle,,P1_S02_450,,,,CloseA,"He gets up, dusting his knee. Easy cover."
+P1_S02_450,P1_S02,HALDEN,Sad,,,P1_S02_460,,,,Two,They reach the foot of the ramp. Daylight leaks under the gate above. The jokes drain out of him.
+P1_S02_460,P1_S02,VASSO,Neutral,,,P1_S02_470,,,,CloseA,
+P1_S02_470,P1_S02,HALDEN,Fear,,,P1_S02_480,,,,CloseA,"The real fear, said plainly for the only time. He looks at the clay horse."
+P1_S02_480,P1_S02,VASSO,Tender,,,P1_S02_490,,,,CloseA,Vasso puts a hand on Halden's arm. The first time he touches him.
+P1_S02_490,P1_S02,HALDEN,Determined,,,P1_S02_500,,,,CloseA,PLANT: this is why he waves the way he does in S03.
+P1_S02_500,P1_S02,HALDEN,Neutral,,,P1_S02_510,,,,Two,
+P1_S02_510,P1_S02,VASSO,Sad,,,P1_S02_520,,,,CloseA,"PLANT: the gladius should never have come home. In M1, it has."
+P1_S02_520,P1_S02,HALDEN,Sad,Sigh,,P1_S02_530,,,,Hands,He turns the gladius once in his hand; the horse swings.
+P1_S02_530,P1_S02,VASSO,Neutral,,,,,,,Wide,A huge roar above; dust pours. ON END: player walks up the ramp to the gate.
+P1_S02_540,P1_S02,VASSO,Tender,,,P1_S02_550,,,,CloseA,Trigger: Halden reaches the gate. Vasso calls after him from the foot of the ramp.
+P1_S02_550,P1_S02,HALDEN,Laugh,Laugh,,P1_S03_010,,,,CloseA,"He doesn't turn round, just lifts the gladius so the horse swings. Gate chains begin to grind. Go straight into P1_S03."
+P1_S03_010,P1_S03,GALLO,Happy,Shout,,P1_S03_020,,,,Crowd,Arms wide. A showman at the top of his game.
+P1_S03_020,P1_S03,GALLO,Laugh,Laugh,,P1_S03_030,,,,CloseA,He taps his throat.
+P1_S03_030,P1_S03,GALLO,Happy,,,P1_S03_040,,,,CloseA,
+P1_S03_040,P1_S03,GALLO,Happy,Shout,,P1_S03_050,,,,Crowd,The crowd roars. Banners drop along the upper tiers.
+P1_S03_050,P1_S03,GALLO,Happy,,,P1_S03_060,,,,CloseA,Big comic pause. Scattered boos and laughs.
+P1_S03_060,P1_S03,GALLO,Laugh,Laugh,,P1_S03_070,,,,CloseA,
+P1_S03_070,P1_S03,GALLO,Happy,Shout,,P1_S03_080,,,,Crowd,The roar peaks. Halden squints into the light.
+P1_S03_080,P1_S03,HALDEN,Surprise,Hmm,,,,,,CloseA,"To himself. A small, honest laugh at the size of it. ON END: player control."
+P1_S03_090,P1_S03,TUTORIAL,Neutral,,,,,,,,"Player walks to the center mark. The wave scene triggers when the camera finds the marked section of stands, or on reaching the center."
+P1_S03_100,P1_S03,HALDEN,Happy,Gasp,,P1_S03_110,,,,Crowd,"Camera finds them, forty rows up: a small child standing on a bench, and beside the child a woman gripping the rail."
+P1_S03_110,P1_S03,TEREN_CHILD,Happy,Shout,,P1_S03_120,,,,Crowd,"Teren, age six, on tiptoe on the bench, both arms windmilling. Halden can't hear this over the roar; the player can."
+P1_S03_120,P1_S03,HALDEN,Laugh,Shout,,P1_S03_130,,,,CloseA,"He waves with both arms, huge, like a fool. PLANT: Teren will remember this wave and not his face (M1)."
+P1_S03_130,P1_S03,HALDEN,Laugh,Laugh,,P1_S03_140,,,,Wide,"He staggers back clutching his chest as if bowled over, and nearly falls. Up in the stands the child doubles over laughing."
+P1_S03_140,P1_S03,GALLO,Laugh,Laugh,,P1_S03_150,,,,CloseA,"Gallo leans out over his rail, delighted."
+P1_S03_150,P1_S03,GALLO,Tender,,,P1_S03_160,,,,CloseA,"Halden nods, grinning, and raises the gladius so the clay horse swings toward the stands."
+P1_S03_160,P1_S03,GALLO,Happy,,,P1_S03_170,,,,Hands,Close on the clay horse spinning on its cord in the sunlight.
+P1_S03_170,P1_S03,CROWD,Happy,,,P1_S03_180,,,,Crowd,"Eighty thousand people sigh fondly at once. The child, stunned, hides behind the woman's skirts, then peeks out."
+P1_S03_180,P1_S03,GALLO,Laugh,Sob,,P1_S03_190,,,,CloseA,"A fake sob, dabbing his eyes with his sleeve. Big laugh from the crowd."
+P1_S03_190,P1_S03,HALDEN,Tender,,,P1_S03_200,,,,CloseB,"Quietly. His eyes move to the woman beside the child. WENNA does not wave. She grips the rail and nods once. He nods back. Her face: love, dread, and something like guilt. HINT ONLY: she knows what he came here to do."
+P1_S03_200,P1_S03,GALLO,Neutral,,,P1_S03_210,,,,CloseA,The comedy drops out of his voice. The crowd hushes.
+P1_S03_210,P1_S03,GALLO,Neutral,,,P1_S03_220,,,,CloseA,
+P1_S03_220,P1_S03,GALLO,Laugh,Chuckle,,P1_S03_230,,,,CloseA,
+P1_S03_230,P1_S03,GALLO,Happy,Shout,,P1_S03_240,,,,Crowd,
+P1_S03_240,P1_S03,CROWD,Happy,Shout,,P1_S03_250,,,,Crowd,"The far gate rises. THE IRON SAINT walks out: huge, scarred armor, a greatsword dragged in a furrow behind him. Iron bracers on both wrists; a thin line of gold glows at the edge of each, like heat under a crust. He does not look at the crowd."
+P1_S03_250,P1_S03,GALLO,Laugh,Chuckle,,P1_S03_260,,,,CloseA,
+P1_S03_260,P1_S03,GALLO,Happy,,,P1_S03_270,,,,Wide,"Camera on the imperial box: EMPEROR VAELIUS, younger than the player will meet him, lounging, eating figs. A faint gold shimmer in his eyes. He does not speak."
+P1_S03_270,P1_S03,GALLO,Happy,,,P1_S03_280,,,,CloseA,
+P1_S03_280,P1_S03,HALDEN,Determined,,,P1_S03_290,,,,CloseA,"Shouted up to the tower. Plain, no show. HINT ONLY: he won't say it in front of the emperor."
+P1_S03_290,P1_S03,GALLO,Laugh,Laugh,,P1_S03_300,,,,CloseA,"The crowd laughs. In the box, Vaelius stops eating for a moment and looks at Halden."
+P1_S03_300,P1_S03,GALLO,Laugh,Chuckle,,P1_S03_310,,,,CloseA,
+P1_S03_310,P1_S03,GALLO,Happy,Shout,,P1_S04_010,,,,Crowd,Vaelius lifts two fingers. Horns. The roar falls away in the mix as the two fighters close in.
+P1_S04_010,P1_S04,SAINT,Neutral,,,P1_S04_020,,,,CloseA,"Low, flat, tired. He does not raise his sword yet."
+P1_S04_020,P1_S04,HALDEN,Neutral,,,P1_S04_030,,,,CloseA,
+P1_S04_030,P1_S04,SAINT,Neutral,,,P1_S04_040,,,,CloseA,
+P1_S04_040,P1_S04,HALDEN,Tender,,,P1_S04_050,,,,CloseA,
+P1_S04_050,P1_S04,SAINT,Sad,,,P1_S04_060,,,,CloseA,He says it like advice from long experience. PLANT: he turns this around in S05.
+P1_S04_060,P1_S04,HALDEN,Determined,Grunt,,P1_S04_070,,,,CloseB,"Close on the Saint. For a moment, he has no answer."
+P1_S04_070,P1_S04,SAINT,Neutral,,,,,,,CloseA,He lifts the greatsword. The fight begins. ON END: combat.
+P1_S04_080,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows at fight start.
+P1_S04_090,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows as the Saint winds up his first overhead blow. Brief slow-down until the player holds block.
+P1_S04_100,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows after the first blocked hit.
+P1_S04_110,P1_S04,HALDEN,Laugh,Grunt,,,,,,CloseA,BARK. Trigger: first blocked hit.
+P1_S04_120,P1_S04,SAINT,Neutral,,,,,,,CloseA,"BARK. Trigger: third blocked hit. Like a trainer, not an enemy."
+P1_S04_130,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows on the Saint's first sweeping blow: the greatsword's edge shimmers gold on the wind-up. That gold is the only saturated gold on screen.
+P1_S04_140,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows after the first successful dodge.
+P1_S04_150,P1_S04,HALDEN,Laugh,Laugh,,,,,,CloseA,BARK. Trigger: first dodge through a gold blow.
+P1_S04_160,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows as the Saint begins his first flurry.
+P1_S04_170,P1_S04,TUTORIAL,Neutral,,,,,,,,Shows after the first Stoneskin.
+P1_S04_180,P1_S04,GALLO,Surprise,Gasp,,P1_S04_190,,,,CloseA,Trigger: first Stoneskin cast. Gallo nearly drops off his tower.
+P1_S04_190,P1_S04,GALLO,Laugh,Laugh,,P1_S04_200,,,,CloseA,"In the box, an augur in white leans to whisper to the emperor."
+P1_S04_200,P1_S04,HALDEN,Laugh,Shout,,,,,,CloseA,Shouted up mid-fight. Cover story. HINT ONLY: the Unchained keep sanctum lore alive.
+P1_S04_210,P1_S04,GALLO,Happy,Shout,,,,,,Crowd,"BARK. Trigger: blocked hit (pool A, first use)."
+P1_S04_220,P1_S04,GALLO,Laugh,Laugh,,,,,,Crowd,"BARK. Trigger: blocked hit (pool A, second use)."
+P1_S04_230,P1_S04,GALLO,Happy,Shout,,,,,,Crowd,BARK. Trigger: dodge through an attack.
+P1_S04_240,P1_S04,GALLO,Laugh,Gasp,,,,,,Crowd,BARK. Trigger: Halden takes a heavy hit.
+P1_S04_250,P1_S04,GALLO,Surprise,Shout,,,,,,Crowd,BARK. Trigger: first damage to the Saint.
+P1_S04_260,P1_S04,SAINT,Determined,,,,,,,CloseA,"BARK. Trigger: Halden's first heavy hit lands. Quiet, almost pleading; only Halden can hear. HINT ONLY: the Saint wants it to end."
+P1_S04_270,P1_S04,HALDEN,Determined,,,,,,,CloseA,BARK. Trigger: Halden below half health.
+P1_S04_280,P1_S04,CROWD,Happy,Shout,,,,,,Crowd,BARK. Trigger: Crowd Favor passes 50. The chant spreads around the bowl.
+P1_S04_290,P1_S04,GALLO,Laugh,Laugh,,,,,,Crowd,BARK. Trigger: plays after 280.
+P1_S04_300,P1_S04,GALLO,Happy,,,,,,,Crowd,BARK. Trigger: Halden lands a long combo.
+P1_S04_310,P1_S04,GALLO,Surprise,Shout,,,,,,Crowd,BARK. Trigger: the Saint drops below a quarter health. Crowd on its feet.
+P1_S04_320,P1_S04,HALDEN,Determined,Grunt,,,,,,CloseA,BARK. Trigger: plays after 310.
+P1_S04_330,P1_S04,SAINT,Sad,,,P1_S04_340,,,,CloseA,"The Saint is staggered and on one knee, guard open. He looks straight at Halden. On replay this should be unbearable."
+P1_S04_340,P1_S04,TUTORIAL,Neutral,,,,,,,,Slow-down until the player presses Heavy. The finisher plays into P1_S05.
+P1_S05_010,P1_S05,GALLO,Surprise,Gasp,,P1_S05_020,,,,CloseA,"Barely above a whisper, and still the whole arena hears it."
+P1_S05_020,P1_S05,HALDEN,Sad,,,P1_S05_030,,,,Two,He means it kindly. He lets go of the hilt and steps back. Hold two beats of silence.
+P1_S05_030,P1_S05,SAINT,Sad,Sigh,,P1_S05_040,,,,CloseA,"Gold light pours from the wound; threads of it knit the flesh shut. In the imperial box, Vaelius flinches and presses a hand to his own chest, and the gold in his eyes flares. The Saint does not look at Halden. He looks up at the box. HINT ONLY: the bond (M14)."
+P1_S05_040,P1_S05,SAINT,Grief,,,P1_S05_050,,,,CloseA,
+P1_S05_050,P1_S05,HALDEN,Fear,Gasp,,P1_S05_060,,,,CloseA,
+P1_S05_060,P1_S05,SAINT,Neutral,,,P1_S05_070,,,,Hands,"He draws Halden's gladius out of his own chest and holds it out to Halden, hilt first. The clay horse swings on its cord between them."
+P1_S05_070,P1_S05,GALLO,Happy,Shout,,P1_S05_080,,,,Crowd,Sound slams back in. The crowd explodes.
+P1_S05_080,P1_S05,CROWD,Happy,Shout,,,,,,Crowd,"ON END: combat resumes. Scripted loss, about a minute. Halden's blows do nothing now; his Stoneskin shatters; the Saint is patient and unstoppable."
+P1_S05_090,P1_S05,HALDEN,Fear,Grunt,,,,,,CloseA,BARK. Trigger: the Saint ignores Halden's first hit after rising.
+P1_S05_100,P1_S05,HALDEN,Fear,Pain,,,,,,CloseA,BARK. Trigger: Stoneskin shatters. Then the Saint disarms him; the gladius spins away across the sand and Halden falls.
+P1_S05_110,P1_S05,GALLO,Happy,Shout,,P1_S05_120,,,,Crowd,Trigger: Halden falls. Cinematic from here to the end of P1.
+P1_S05_120,P1_S05,GALLO,Happy,,,P1_S05_130,,,,Wide,All eyes on the box.
+P1_S05_130,P1_S05,GALLO,Neutral,Shout,,P1_S05_140,,,,Crowd,"Vaelius, bored, closes his fist. Gold flickers in his eyes. The crowd's roar doubles."
+P1_S05_140,P1_S05,CROWD,Happy,Shout,,P1_S05_150,,,,Crowd,"The Saint stands over Halden with the greatsword raised. His arms tremble. A thin seam of gold flares under his breastplate and at his bracers, as if something is pulling on him. His jaw is locked. He hesitates."
+P1_S05_150,P1_S05,HALDEN,Tender,Chuckle,,P1_S05_160,,,,CloseA,"Blood on his teeth. He is looking at the Saint, not afraid of him."
+P1_S05_160,P1_S05,HALDEN,Tender,,,P1_S05_170,,,,CloseB,Close on the Saint: shock. No one has ever said this to him. HINT ONLY: Halden knows the Saint is bound.
+P1_S05_170,P1_S05,SAINT,Sad,,,P1_S05_180,,,,CloseA,The Saint tips his head toward the stands. The turn on his line in S04: now he is giving Halden the only thing he can.
+P1_S05_180,P1_S05,HALDEN,Tender,,,P1_S05_190,,,,Crowd,"Halden turns his head on the sand and finds the child in the stands. Slowly, he lifts one scarred hand and waves. The forge theme enters on a single instrument."
+P1_S05_190,P1_S05,TEREN_CHILD,Happy,,,P1_S05_200,,,,Crowd,"Teren waves back, small and uncertain, smiling because Da is waving. Beside the child, Wenna has both hands over her mouth."
+P1_S05_200,P1_S05,HALDEN,Tender,,,P1_S05_210,,,,Hands,"A breath, not a voice. Close on his raised hand, fingers open. Then: Wenna's hand covers the child's eyes. Cut to black on the blow. One anvil strike in the score. Then the crowd erupts."
+P1_S05_210,P1_S05,SAINT,Grief,,,,,,,CloseA,"The Saint kneels beside the body. Very quiet; only we hear it. He closes Halden's eyes with two fingers. HINT ONLY: he remembers every face (M14, S22)."
+P1_S06_010,P1_S06,GALLO,Happy,Laugh,,P1_S06_020,,,,Crowd,Wide on the cheering bowl. Flowers and coins rain onto the sand.
+P1_S06_020,P1_S06,GALLO,Laugh,Laugh,,P1_S06_030,,,,CloseA,The crowd laughs and cheers. It must sound like a good time.
+P1_S06_030,P1_S06,GALLO,Happy,Shout,,P1_S06_040,,,,Crowd,
+P1_S06_040,P1_S06,CROWD,Happy,Shout,,P1_S06_050,,,,Crowd,The emperor rises in his box and lifts his hands. Gold light catches in his eyes. The chant moves from the Saint to the throne. PLANT: the crowd motif.
+P1_S06_050,P1_S06,GALLO,Happy,Shout,,P1_S06_060,,,,CloseA,"The Saint picks up Halden's gladius. Close on his hands: the forge mark on the pommel, the clay horse on its cord. He winds the cord carefully around the hilt so the horse won't fall. He does not hold it up. PLANT: he keeps the sword (paid off in M1)."
+P1_S06_060,P1_S06,GALLO,Laugh,Chuckle,,P1_S06_070,,,,CloseA,The Saint walks out through his gate with the gladius held low.
+P1_S06_070,P1_S06,GALLO,Sad,Sigh,,P1_S06_080,,,,CloseA,"Off the speaking-horn, to nobody, as Gallo turns from the crowd for a moment. The only quiet voice in the arena. Then he spins back, arms wide, golden again."
+P1_S06_080,P1_S06,TEREN_CHILD,Fear,,,P1_S06_090,,,,Crowd,"In the stands, the child has pulled Wenna's hand away and is looking down at the sand."
+P1_S06_090,P1_S06,WENNA,Grief,Sob,,P1_S06_100,,,,CloseA,She turns the child's face into her shoulder. Her grief is real; her surprise is not. Something in her face says she knew this could be the price. HINT ONLY (S2).
+P1_S06_100,P1_S06,NARRATOR,Neutral,,,,,Q_P1_Complete,,Wide,Cut to black on the forge theme's last note. Title card. Then load M1.
