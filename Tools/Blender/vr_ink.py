@@ -33,7 +33,10 @@ def _line(g, width, tri, soft=0.06):
     return g.maprange(g.math('SUBTRACT', width, tri), -soft, soft)
 
 def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=0.45, grime_scale=1.0,
-            base=None, t1=0.36, t2=0.62, hatch=1.0, mid=(0.66, 0.63, 0.66), glow=False, aspect=0.667, freq=230.0):
+            base=None, t1=0.36, t2=0.62, hatch=1.0, mid=(0.66, 0.63, 0.66), glow=False, aspect=0.667, freq=230.0,
+            core=None, shade=(0.42, 0.42, 0.48)):
+    """core=None: v2 look (shadow band = solid ink). core=value: v3 'lit panel' look:
+    shadow band = base * shade (cool) with hatching, solid ink only below L<core."""
     m = V.new_mat(name)
     g = V.NT(m)
     tc = g.node('ShaderNodeTexCoord')
@@ -72,7 +75,11 @@ def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=
     L = g.math('ADD', bw.outputs[0], g.math('MULTIPLY', wob, 0.16))
     f_lit = g.maprange(L, t2 - 0.012, t2 + 0.012)
     f_mid = g.maprange(L, t1 - 0.012, t1 + 0.012)
-    dark = g.mix('MIX', 0.995, col, g.rgb(V.srgb(INK)))
+    if core is None:
+        dark = g.mix('MIX', 0.995, col, g.rgb(V.srgb(INK)))
+    else:
+        f_core = g.maprange(L, core - 0.01, core + 0.01)
+        dark = g.mix('MIX', f_core, g.rgb(V.srgb(INK)), g.mix('MULTIPLY', 1.0, col, g.rgb(V.srgb(shade))))
     midc = g.mix('MULTIPLY', 1.0, col, g.rgb(V.srgb(mid)))
     c = g.mix('MIX', f_mid, dark, midc)
     c = g.mix('MIX', f_lit, c, col)
@@ -87,13 +94,14 @@ def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=
         jit = g.math('MULTIPLY', wob, 0.6)
         u = g.math('ADD', g.math('MULTIPLY', g.math('ADD', x, y), fq.outputs[0]), jit)
         v = g.math('ADD', g.math('MULTIPLY', g.math('SUBTRACT', x, y), g.math('MULTIPLY', fq.outputs[0], 0.8)), jit)
-        w1 = g.math('MULTIPLY', g.maprange(L, t2 + 0.02, t1, 0.0, 0.42, smooth=False), hatch)
+        lo = t1 if core is None else core
+        w1 = g.math('MULTIPLY', g.maprange(L, t2 + 0.02, lo, 0.0, 0.42 if core is None else 0.34, smooth=False), hatch)
         c = g.mix('MIX', _line(g, w1, _tri(g, u)), c, g.rgb(V.srgb(INK)))
-        w2 = g.math('MULTIPLY', g.maprange(L, t1 + 0.05, t1, 0.0, 0.3, smooth=False), hatch)
+        w2 = g.math('MULTIPLY', g.maprange(L, lo + 0.05, lo, 0.0, 0.3, smooth=False), hatch)
         c = g.mix('MIX', _line(g, w2, _tri(g, v)), c, g.rgb(V.srgb(INK)))
     # inked terminator
     term = g.maprange(g.math('ABSOLUTE', g.math('SUBTRACT', L, t1)), 0.03, 0.0, smooth=False)
-    c = g.mix('MIX', g.math('MULTIPLY', term, 0.9), c, g.rgb(V.srgb(INK)))
+    c = g.mix('MIX', g.math('MULTIPLY', term, 0.9 if core is None else 0.55), c, g.rgb(V.srgb(INK)))
     if metal:
         gl = None
         for t in ('ShaderNodeBsdfGlossy', 'ShaderNodeBsdfAnisotropic'):
@@ -114,7 +122,7 @@ def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=
         g.link(tc.outputs['Object'], vo.inputs['Vector'])
         vo.inputs['Scale'].default_value = 0.17 * grime_scale
         fac = g.math('ADD', vo.outputs['Distance'], g.math('MULTIPLY', wob, 0.03))
-        scr = g.math('MULTIPLY', g.maprange(fac, 0.022, 0.01), 0.7)
+        scr = g.math('MULTIPLY', g.maprange(fac, 0.016, 0.006), 0.4)
         c = g.mix('MIX', scr, c, g.rgb(V.srgb(INK)))
     # hard accent rim from behind
     if rim > 0:

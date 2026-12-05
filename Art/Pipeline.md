@@ -27,7 +27,19 @@ For animations, also set: `object_types={'ARMATURE'}`, `bake_anim=True`, active 
 
 The armature object is named `Armature`, so UE does not add an extra root bone. In UE, import animations onto the `SK_Varrum_Base` skeleton, with Import Uniform Scale 1.0 and Convert Scene off.
 
-## Skeleton SK_Varrum_Base (shared by player, Halden, the Saint, Wenna, enemies)
+## v3 (current): realistic MPFB bodies on MPFB's game_engine rig
+No animations existed yet, so v3 replaces the hand-built skeleton below. The new one is built by `Tools/Blender/vr_human.py` and `build_characters_v3.py`.
+- **Body**: MPFB 2.0.18 (MakeHuman for Blender) base mesh with macro settings (gender/age/muscle/weight/height) and detail and expression targets. The shape keys are baked, the helper geometry is removed, and the result is converted to cm (1 BU = 1 cm, -Y forward, feet at Z=0). The base mesh, targets and weights are CC0 (see `Art/ThirdParty/MakeHuman/SOURCES.md`).
+- **Rig**: MPFB built-in `game_engine` with MPFB's own CC0 skin weights. That gives 53 bones with UE mannequin names: `root` (MPFB's `Root` is renamed to `root`), `pelvis`, `spine_01..03`, `neck_01`, `head`, `clavicle/upperarm/lowerarm/hand_l|r`, all five fingers with three segments each (`thumb/index/middle/ring/pinky_01..03_l|r`), and `thigh/calf/foot/ball_l|r`.
+- **Sockets**: three non-deform bones, exported as bones with no weights. Mirror them as UE skeleton sockets.
+  - `weapon_r` (parent `hand_r`) and `weapon_l` (parent `hand_l`): placed at the palm centre, with the hand's roll.
+  - `shield_l` (parent `lowerarm_l`): placed at 70% along the forearm.
+- **Control rig**: the same `vr_common.build_control_rig` as before (IK hands/feet plus poles; rest deviation 0.0001 cm).
+- **Gear**: armour and clothes are extracted from the body surface so they inherit MPFB weights and fit every body. Lorica hoops are lofted from body cross-sections. Rigid props are parented to the sockets.
+- **Mesh budget**: the body is 13.4k quads, about 27k tris after subdivision 1 in UE (LOD0). A dressed character is about 60-80k tris including the outline hull, and LOD1 drops the hull.
+- **Still to do**: re-export `SK_Varrum_Base.fbx` from a v3 character with the FBX settings above. The v1 idle/walk FBX files are on the old skeleton and are superseded.
+
+## Skeleton SK_Varrum_Base v1 (superseded by v3 above)
 ```
 root
   pelvis
