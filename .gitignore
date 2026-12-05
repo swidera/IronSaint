@@ -1,0 +1,29 @@
+# Unreal generated
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+Packaged/
+.vs/
+*.sln
+*.VC.db
+*.opendb
+*.suo
+*.user
+
+# Plugins generated
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Local MCP / editor settings
+.mcp.json
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
