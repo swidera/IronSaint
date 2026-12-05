@@ -33,7 +33,7 @@ def _line(g, width, tri, soft=0.06):
     return g.maprange(g.math('SUBTRACT', width, tri), -soft, soft)
 
 def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=0.45, grime_scale=1.0,
-            base=None, t1=0.27, t2=0.6, hatch=1.0, mid=(0.58, 0.56, 0.60), glow=False, aspect=0.667, freq=230.0):
+            base=None, t1=0.36, t2=0.62, hatch=1.0, mid=(0.66, 0.63, 0.66), glow=False, aspect=0.667, freq=230.0):
     m = V.new_mat(name)
     g = V.NT(m)
     tc = g.node('ShaderNodeTexCoord')
@@ -72,7 +72,7 @@ def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=
     L = g.math('ADD', bw.outputs[0], g.math('MULTIPLY', wob, 0.16))
     f_lit = g.maprange(L, t2 - 0.012, t2 + 0.012)
     f_mid = g.maprange(L, t1 - 0.012, t1 + 0.012)
-    dark = g.mix('MIX', 0.86, col, g.rgb(V.srgb(INK)))
+    dark = g.mix('MIX', 0.995, col, g.rgb(V.srgb(INK)))
     midc = g.mix('MULTIPLY', 1.0, col, g.rgb(V.srgb(mid)))
     c = g.mix('MIX', f_mid, dark, midc)
     c = g.mix('MIX', f_lit, c, col)
@@ -84,12 +84,12 @@ def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=
         fq = g.node('ShaderNodeValue'); fq.outputs[0].default_value = freq; STATE['freq'].append(fq)
         x = g.math('MULTIPLY', sep.outputs['X'], an.outputs[0])
         y = sep.outputs['Y']
-        jit = g.math('MULTIPLY', wob, 1.4)
+        jit = g.math('MULTIPLY', wob, 0.6)
         u = g.math('ADD', g.math('MULTIPLY', g.math('ADD', x, y), fq.outputs[0]), jit)
         v = g.math('ADD', g.math('MULTIPLY', g.math('SUBTRACT', x, y), g.math('MULTIPLY', fq.outputs[0], 0.8)), jit)
-        w1 = g.math('MULTIPLY', g.maprange(L, t2 + 0.03, t1, 0.0, 0.5, smooth=False), hatch)
+        w1 = g.math('MULTIPLY', g.maprange(L, t2 + 0.02, t1, 0.0, 0.42, smooth=False), hatch)
         c = g.mix('MIX', _line(g, w1, _tri(g, u)), c, g.rgb(V.srgb(INK)))
-        w2 = g.math('MULTIPLY', g.maprange(L, t1 + 0.14, t1, 0.0, 0.4, smooth=False), hatch)
+        w2 = g.math('MULTIPLY', g.maprange(L, t1 + 0.05, t1, 0.0, 0.3, smooth=False), hatch)
         c = g.mix('MIX', _line(g, w2, _tri(g, v)), c, g.rgb(V.srgb(INK)))
     # inked terminator
     term = g.maprange(g.math('ABSOLUTE', g.math('SUBTRACT', L, t1)), 0.03, 0.0, smooth=False)
@@ -109,24 +109,24 @@ def ink_mat(name, color, accent=(0.85, 0.07, 0.05), rim=1.0, metal=False, grime=
         g.link(s2.outputs['Color'], b2.inputs[0])
         glint = g.maprange(g.math('ADD', b2.outputs[0], g.math('MULTIPLY', wob, 1.2)), 0.55, 0.58)
         c = g.mix('MIX', glint, c, g.rgb(V.srgb((0.93, 0.92, 0.88))))
-        wv = g.node('ShaderNodeTexWave', wave_type='BANDS')
-        g.link(tc.outputs['Object'], wv.inputs['Vector'])
-        wv.inputs['Scale'].default_value = 0.35 * grime_scale
-        wv.inputs['Distortion'].default_value = 22.0
-        wv.inputs['Detail'].default_value = 6.0
-        scr = g.math('MULTIPLY', g.maprange(wv.outputs['Fac'], 0.93, 0.97), 0.55)
-        c = g.mix('MIX', scr, c, g.rgb(V.srgb((0.72, 0.72, 0.70))))
+        # hammered facets: thin dark Voronoi edges (smith-worked iron), not marble
+        vo = g.node('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE')
+        g.link(tc.outputs['Object'], vo.inputs['Vector'])
+        vo.inputs['Scale'].default_value = 0.17 * grime_scale
+        fac = g.math('ADD', vo.outputs['Distance'], g.math('MULTIPLY', wob, 0.03))
+        scr = g.math('MULTIPLY', g.maprange(fac, 0.022, 0.01), 0.7)
+        c = g.mix('MIX', scr, c, g.rgb(V.srgb(INK)))
     # hard accent rim from behind
     if rim > 0:
         lw = g.node('ShaderNodeLayerWeight')
-        lw.inputs['Blend'].default_value = 0.45
+        lw.inputs['Blend'].default_value = 0.35
         geo = g.node('ShaderNodeNewGeometry')
         dt = g.node('ShaderNodeVectorMath', operation='DOT_PRODUCT')
         g.link(geo.outputs['Normal'], dt.inputs[0])
         dt.inputs[1].default_value = RIM_DIR
         STATE['rim'].append(dt)
         rf = g.math('MULTIPLY', lw.outputs['Facing'], g.maprange(dt.outputs['Value'], 0.05, 0.45, smooth=False))
-        rmask = g.math('MULTIPLY', g.maprange(rf, 0.3, 0.33), rim)
+        rmask = g.math('MULTIPLY', g.maprange(rf, 0.57, 0.60), rim)
         c = g.mix('MIX', rmask, c, g.rgb(V.srgb(accent)))
     em = g.node('ShaderNodeEmission')
     g.link(c, em.inputs['Color'])
