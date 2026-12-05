@@ -1,0 +1,16 @@
+{
+  "_comment": "DRAFT quest graph for P1 (W4 code agent). Imported into DA_Quest_P1 by Tools/Editor/import_dialogue.py. Completion flags ending in _Done are set automatically when the conversation starting at that line finishes. Level triggers may replace them.",
+  "QuestId": "P1",
+  "TitleKey": "P1_Title",
+  "JournalStringTable": "/Game/Varrum/Data/Strings/ST_Quests.ST_Quests",
+  "AutoStartRequirement": "",
+  "StartSteps": [],
+  "Steps": [
+    { "StepId": "P1_010_ColdOpen",   "JournalKey": "P1_J010", "CompletionFlag": "Q_P1_S01_010_Done", "NextSteps": ["P1_020_Hypogeum"], "StartDialogueLine": "P1_S01_010", "bCheckpointOnEnter": false },
+    { "StepId": "P1_020_Hypogeum",   "JournalKey": "P1_J020", "CompletionFlag": "Q_P1_ForgeMarkScratched", "NextSteps": ["P1_030_TheGate"], "StartDialogueLine": "P1_S02_010", "bCheckpointOnEnter": true },
+    { "StepId": "P1_030_TheGate",    "JournalKey": "P1_J030", "CompletionFlag": "Q_P1_S03_100_Done", "NextSteps": ["P1_040_LastBout"], "StartDialogueLine": "", "bCheckpointOnEnter": true },
+    { "StepId": "P1_040_LastBout",   "JournalKey": "P1_J040", "CompletionFlag": "Q_P1_S04_330_Done", "NextSteps": ["P1_050_NotToday"], "StartDialogueLine": "", "bCheckpointOnEnter": true },
+    { "StepId": "P1_050_NotToday",   "JournalKey": "P1_J050", "CompletionFlag": "Q_P1_S05_110_Done", "NextSteps": ["P1_060_CrowdCheers"], "StartDialogueLine": "", "bCheckpointOnEnter": false },
+    { "StepId": "P1_060_CrowdCheers","JournalKey": "P1_J060", "CompletionFlag": "Q_P1_Complete", "NextSteps": [], "StartDialogueLine": "P1_S06_010", "bCheckpointOnEnter": false }
+  ]
+}

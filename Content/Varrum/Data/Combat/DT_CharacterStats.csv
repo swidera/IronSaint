@@ -1,0 +1,6 @@
+---,MaxHealth,MaxStamina,MaxFocus,StartingFocus,MaxPoise,WalkSpeed
+Teren,200,100,100,50,60,500
+Halden,260,120,100,60,80,480
+Legionary,120,80,0,0,50,420
+Thraex,100,90,0,0,35,480
+TrainingDummy,100000,100,0,0,1000000,0

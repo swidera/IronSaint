@@ -1,0 +1,14 @@
+Name,DisplayNameKey,Portraits,NonVerbalSounds,AccentColor,bIsPlayer,Style
+HALDEN,SPEAKER_HALDEN,(),(),"(R=0.85,G=0.45,B=0.15,A=1.0)",True,Bubble
+SAINT,SPEAKER_SAINT,(),(),"(R=0.90,G=0.72,B=0.25,A=1.0)",False,Bubble
+GALLO,SPEAKER_GALLO,(),(),"(R=0.62,G=0.32,B=0.80,A=1.0)",False,Bubble
+VASSO,SPEAKER_VASSO,(),(),"(R=0.58,G=0.52,B=0.42,A=1.0)",False,Bubble
+TEREN_CHILD,SPEAKER_TEREN_CHILD,(),(),"(R=0.25,G=0.62,B=0.66,A=1.0)",False,Bubble
+TEREN,SPEAKER_TEREN,(),(),"(R=0.25,G=0.62,B=0.66,A=1.0)",True,Bubble
+WENNA,SPEAKER_WENNA,(),(),"(R=0.72,G=0.36,B=0.52,A=1.0)",False,Bubble
+CORRAN,SPEAKER_CORRAN,(),(),"(R=0.46,G=0.60,B=0.30,A=1.0)",False,Bubble
+COLLECTOR,SPEAKER_COLLECTOR,(),(),"(R=0.32,G=0.56,B=0.26,A=1.0)",False,Bubble
+GUARD,SPEAKER_GUARD,(),(),"(R=0.26,G=0.44,B=0.22,A=1.0)",False,Bubble
+CROWD,SPEAKER_CROWD,(),(),"(R=0.92,G=0.86,B=0.70,A=1.0)",False,Banner
+NARRATOR,,(),(),"(R=1.0,G=1.0,B=1.0,A=1.0)",False,TitleCard
+TUTORIAL,,(),(),"(R=0.80,G=0.80,B=0.80,A=1.0)",False,Prompt

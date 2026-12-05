@@ -1,0 +1,5 @@
+---,Family,Tier,DisplayNameKey,DamageIndex,BaseDamage,LightComboSteps,HeavySteps,LightStaminaCost,HeavyStaminaCost,BlockCostMultiplier,MainHandMesh,OffHandMesh,MainHandSocket,OffHandSocket,SwapInMontage,TraceStartSocket,TraceEndSocket,TraceRadius,FallbackTraceLength
+Gladius_Common,GladiusShield,Common,Weapon_Gladius_Common,100,20,"(GladiusShield_L1,GladiusShield_L2,GladiusShield_L3)","(GladiusShield_H1,GladiusShield_H2)",8,18,0.7,,,weapon_r,shield_l,,trace_start,trace_end,12,110
+Gladius_Forged,GladiusShield,Forged,Weapon_Gladius_Forged,130,20,"(GladiusShield_L1,GladiusShield_L2,GladiusShield_L3)","(GladiusShield_H1,GladiusShield_H2)",8,18,0.7,,,weapon_r,shield_l,,trace_start,trace_end,12,110
+Sicae_Common,TwinSicae,Common,Weapon_Sicae_Common,100,14,"(TwinSicae_L1,TwinSicae_L2,TwinSicae_L3)","(TwinSicae_H1,TwinSicae_H2)",6,15,1.3,,,weapon_r,weapon_l,,trace_start,trace_end,10,90
+Sicae_Forged,TwinSicae,Forged,Weapon_Sicae_Forged,130,14,"(TwinSicae_L1,TwinSicae_L2,TwinSicae_L3)","(TwinSicae_H1,TwinSicae_H2)",6,15,1.3,,,weapon_r,weapon_l,,trace_start,trace_end,10,90

@@ -1,0 +1,11 @@
+---,Montage,DamageMultiplier,PoiseDamage,BlockCostMultiplier,bHyperArmor,bUseFallbackWindow,HitWindowStart,HitWindowEnd,InputBufferStart,ComboOpenTime,StepDuration
+GladiusShield_L1,,1.0,10,1.0,False,True,0.18,0.30,0.10,0.38,0.65
+GladiusShield_L2,,1.1,12,1.0,False,True,0.18,0.32,0.10,0.40,0.70
+GladiusShield_L3,,1.6,25,1.5,True,True,0.28,0.45,0.15,0.55,0.95
+GladiusShield_H1,,2.0,30,2.0,True,True,0.45,0.62,0.20,0.75,1.10
+GladiusShield_H2,,2.6,40,2.5,True,True,0.50,0.70,0.25,0.90,1.30
+TwinSicae_L1,,0.8,6,0.8,False,True,0.12,0.22,0.08,0.28,0.48
+TwinSicae_L2,,0.85,6,0.8,False,True,0.12,0.24,0.08,0.30,0.50
+TwinSicae_L3,,1.3,14,1.2,False,True,0.18,0.40,0.10,0.48,0.80
+TwinSicae_H1,,1.6,20,1.6,True,True,0.35,0.55,0.15,0.65,0.95
+TwinSicae_H2,,2.0,28,2.0,True,True,0.40,0.65,0.20,0.80,1.15

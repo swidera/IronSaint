@@ -1,0 +1,5 @@
+---,School,Tier,DisplayNameKey,FocusCost,Cooldown,Duration,Magnitude,Range,TargetConeHalfAngle,MaxTargets,PullStrength,PullUpward,DashDistance,DashDuration,StatusDuration,StatusDamagePerTick,CastTime,CastMontage
+Stoneskin_T1,Earth,1,Spell_Stoneskin,30,12,4,60,0,0,1,0,0,0,0,0,0,0.15,
+TidalLash_T1,Water,1,Spell_TidalLash,25,6,0,15,1200,35,1,1400,250,0,0,8,0,0.2,
+GaleStep_T1,Wind,1,Spell_GaleStep,20,4,0,0,0,0,1,0,0,700,0.3,0,0,0,
+EmberEdge_T1,Fire,1,Spell_EmberEdge,30,15,10,0,0,0,1,0,0,0,0,4,5,0.25,

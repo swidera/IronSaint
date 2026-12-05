@@ -1,0 +1,16 @@
+{
+  "_comment": "DRAFT quest graph for M1 (W4 code agent). Imported into DA_Quest_M1 by Tools/Editor/import_dialogue.py. Completion flags ending in _Done are set automatically when the conversation starting at that line finishes. Level triggers may replace them.",
+  "QuestId": "M1",
+  "TitleKey": "M1_Title",
+  "JournalStringTable": "/Game/Varrum/Data/Strings/ST_Quests.ST_Quests",
+  "AutoStartRequirement": "",
+  "StartSteps": [],
+  "Steps": [
+    { "StepId": "M1_010_TitleCard",   "JournalKey": "M1_J010", "CompletionFlag": "Q_M1_S01_010_Done", "NextSteps": ["M1_020_Forge"], "StartDialogueLine": "M1_S01_010", "bCheckpointOnEnter": false },
+    { "StepId": "M1_020_Forge",       "JournalKey": "M1_J020", "CompletionFlag": "Q_M1_S02_450_Done", "NextSteps": ["M1_030_Corran"], "StartDialogueLine": "M1_S02_010", "bCheckpointOnEnter": true },
+    { "StepId": "M1_030_Corran",      "JournalKey": "M1_J030", "CompletionFlag": "Q_M1_S03_010_Done", "NextSteps": ["M1_040_Collectors"], "StartDialogueLine": "", "bCheckpointOnEnter": false },
+    { "StepId": "M1_040_Collectors",  "JournalKey": "M1_J040", "CompletionFlag": "Q_M1_FathersGladius", "NextSteps": ["M1_050_FirstBlood"], "StartDialogueLine": "", "bCheckpointOnEnter": true },
+    { "StepId": "M1_050_FirstBlood",  "JournalKey": "M1_J050", "CompletionFlag": "Q_M1_S05_120_Done", "NextSteps": ["M1_060_AshAndOilcloth"], "StartDialogueLine": "", "bCheckpointOnEnter": true },
+    { "StepId": "M1_060_AshAndOilcloth", "JournalKey": "M1_J060", "CompletionFlag": "Q_M1_Complete", "NextSteps": [], "StartDialogueLine": "M1_S06_010", "bCheckpointOnEnter": false }
+  ]
+}
