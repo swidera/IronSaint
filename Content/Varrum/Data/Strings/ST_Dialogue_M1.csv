@@ -1,5 +1,5 @@
 Key,SourceString,Comment
-M1_S01_010,Brannoc. Twelve winters later.,NARRATOR (Neutral). Title-card narrator.
+M1_S01_010,Brannoc. Ten winters later.,NARRATOR (Neutral). Title-card narrator.
 M1_S01_020,"The Games still come round. The tribute still goes to the capital. And the Kest forge still burns, most days.",NARRATOR (Neutral). Context: Dissolve to the forge at dawn.
 M1_S02_010,You're hitting that like it owes you money.,"WENNA (Neutral). Dry, flat Brannoc voice. Never wastes a word. The love is all underneath."
 M1_S02_020,Everything in Brannoc owes somebody money.,"TEREN (Neutral, grunt). Young, blunt, quick-tempered, funny when not angry."
@@ -25,7 +25,7 @@ M1_S02_240,We haven't kept goats in six winters.,"TEREN (Laugh, laugh)."
 M1_S02_250,"Then it keeps, doesn't it.","WENNA (Laugh, chuckle). Context: She eats the bread. A small win; let it sit."
 M1_S02_260,You were going to say Da.,TEREN (Sad). Context: Close on Wenna. Her jaw tightens.
 M1_S02_270,Eat your bread.,WENNA (Neutral).
-M1_S02_280,"Twelve winters, Ma. You've never once said his name in this house.",TEREN (Angry).
+M1_S02_280,"Ten winters, Ma. You've never once said his name in this house.",TEREN (Angry).
 M1_S02_290,Then you know how it's said in this house.,WENNA (Angry). Context: Cold and final. She goes back to the bellows. Long silence: only rain and the fire breathing. Hold it.
 M1_S02_300,I can't remember his face any more. Did you know that?,TEREN (Sad). Not an accusation. A confession.
 M1_S02_310,"I remember his hands. Big, scarred, burns all over them like freckles. And him waving at me. That's all I've got left.",TEREN (Sad). Context: Teren looks at their own split palms. PAYOFF: the wave from P1.
@@ -139,7 +139,7 @@ M1_S06_100,"It went to the Saint. And a month after, it came back. Wrapped in oi
 M1_S06_110,"No letter. No name. And that horse still tied round the hilt, just the way he tied it.",WENNA (Neutral). Context: PAYOFF: the Saint kept the horse safe in P1_S06. Do not name who sent it.
 M1_S06_120,Who sends a dead man's sword home?,TEREN (Surprise).
 M1_S06_130,Nobody in Caelestra. That's what frightened me.,"WENNA (Fear, hmm)."
-M1_S06_140,"Then why hide it? Twelve years, Ma.",TEREN (Angry).
+M1_S06_140,"Then why hide it? Ten years, Ma.",TEREN (Angry).
 M1_S06_150,Because you'd have done exactly what you just did.,WENNA (Grief).
 M1_S06_160,And I'd have two stones in that yard with nothing under them.,"WENNA (Grief, sob). The one time her voice breaks. Let it."
 M1_S06_170,Six bouts in the pits. I should have known it from the way you held that shield.,"WENNA (Sad, hmm). Context: REQUIRES Q_M1_ToldWennaTruth."
@@ -147,7 +147,7 @@ M1_S06_180,"Nails, you said. Selling nails doesn't teach anybody to fight like t
 M1_S06_190,Three crowns from nowhere. I think I know where nowhere is now.,"WENNA (Neutral, hmm). Context: REQUIRES Q_M1_DeflectedWenna."
 M1_S06_200,Your da said it looked like a dog.,"WENNA (Tender, chuckle). Context: The first time she has spoken of him without flinching. She almost smiles."
 M1_S06_210,It's a horse.,"TEREN (Laugh, sob). Context: Laughing and crying at once."
-M1_S06_220,"I know, love. I know it's a horse.","WENNA (Tender, sob). Very soft. The tenderness she has rationed for twelve years."
+M1_S06_220,"I know, love. I know it's a horse.","WENNA (Tender, sob). Very soft. The tenderness she has rationed for ten years."
 M1_S06_230,The wagons leave Marrowfield at first light.,TEREN (Determined). Context: They separate. Teren stands.
 M1_S06_240,No.,WENNA (Neutral).
 M1_S06_250,"Every grain in the valley, Ma. Marrowfield's boiling belts. Corran's hiding seed in a privy.",TEREN (Angry).

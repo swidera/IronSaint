@@ -51,7 +51,7 @@ An old ex-gladiator who has opened the finalists' gate under the Grand Arena for
 
 - **Must have:** Neutral, Laugh, Tender, Sad, Surprise.
 
-## TEREN_CHILD - Teren, age six
+## TEREN_CHILD - Teren, age eight
 
 Only seen in the stands in P1 and only heard by the player, never by Halden. Three lines: a shout of pure joy, a happy "Da!" while Halden is dying, and a puzzled "Why's Da lying down?" Play them as a happy child who does not understand; never as crying. Gender-neutral in look and line, to match whichever preset the player picks later (Cycle 0 ships one preset).
 

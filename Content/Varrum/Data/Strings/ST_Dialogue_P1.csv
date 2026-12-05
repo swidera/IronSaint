@@ -18,7 +18,7 @@ P1_S02_110,Teren swears it's a horse. I've got eyes. That's a dog.,"HALDEN (Laug
 P1_S02_120,That's a dog. A worried one.,"VASSO (Laugh, laugh). Context: Vasso leans in, squints, and laughs properly for the first time."
 P1_S02_130,Don't say that where it can hear you. There. Now it's a war horse.,HALDEN (Happy). Context: He knots the cord around the hilt of his gladius. The horse dangles from it.
 P1_S02_140,How old's the little one?,VASSO (Neutral).
-P1_S02_150,"Six. Already wants to work the bellows. Can't lift the handle, so Teren just hangs off it like a bat.",HALDEN (Tender). Context: He mimes it with one hand. His face is soft.
+P1_S02_150,"Eight. Already wants to work the bellows. Can't lift the handle, so Teren just hangs off it like a bat.",HALDEN (Tender). Context: He mimes it with one hand. His face is soft.
 P1_S02_160,"Ha. A smith in the making, then.","VASSO (Laugh, chuckle)."
 P1_S02_170,Come on. Warm your arms on the post first. Cold arms die first.,VASSO (Neutral). Context: Vasso shuffles off down the tunnel toward a scarred wooden post. ON END: player control.
 P1_S02_180,Use {Move} to walk. Push it further to run.,"UI prompt, not voiced. {Tokens} are replaced by input glyphs."

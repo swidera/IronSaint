@@ -120,7 +120,7 @@ Don't say that where it can hear you. There. Now it's a war horse.
 How old's the little one?  
 
 `P1_S02_150` **HALDEN** _(Tender, CloseA)_  
-Six. Already wants to work the bellows. Can't lift the handle, so Teren just hangs off it like a bat.  
+Eight. Already wants to work the bellows. Can't lift the handle, so Teren just hangs off it like a bat.  
 <sub>[He mimes it with one hand. His face is soft.]</sub>
 
 `P1_S02_160` **VASSO** _(Laugh, chuckle, CloseA)_  
@@ -328,7 +328,7 @@ There. There you are.
 
 `P1_S03_110` **TEREN_CHILD** _(Happy, shout, Crowd)_  
 DA! DA! UP HERE!  
-<sub>[Teren, age six, on tiptoe on the bench, both arms windmilling. Halden can't hear this over the roar; the player can.]</sub>
+<sub>[Teren, age eight, on tiptoe on the bench, both arms windmilling. Halden can't hear this over the roar; the player can.]</sub>
 
 `P1_S03_120` **HALDEN** _(Laugh, shout, CloseA)_  
 TEREN! I SEE YOU!  

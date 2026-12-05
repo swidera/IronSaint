@@ -1,4 +1,4 @@
-# M1 - Twelve Winters
+# M1 - Ten Winters
 
 **Final draft, Cycle 0 (W5).** First Act 1 quest, about 20 minutes of play. Played as Teren Kest, now an adult.
 
@@ -19,7 +19,7 @@
 
 ---
 
-## M1_S01 - Twelve Winters
+## M1_S01 - Ten Winters
 
 | | |
 |---|---|
@@ -30,7 +30,7 @@
 | Play time | about 0.5 min |
 
 `M1_S01_010` **NARRATOR** _(Neutral, Wide)_  
-Brannoc. Twelve winters later.  
+Brannoc. Ten winters later.  
 <sub>[Painted panel: grey-green hills in drizzle, a thin line of smoke from one forge chimney.] **SETS** `Q_M1_Started`</sub>
 
 `M1_S01_020` **NARRATOR** _(Neutral, Wide)_  
@@ -50,7 +50,7 @@ The Games still come round. The tribute still goes to the capital. And the Kest 
 | Music cue | MUS_M1_ForgeQuiet (the forge theme, sparse, under rain and real hammer strikes) |
 | Play time | about 8 min |
 
-_Dawn and drizzle. TEREN KEST, now an adult, hammers a ploughshare at the anvil. WENNA KEST, in her fifties, grey-streaked and lean as a nail, works the bellows without looking. They move around each other like two people who have shared one small room for twelve years._
+_Dawn and drizzle. TEREN KEST, now an adult, hammers a ploughshare at the anvil. WENNA KEST, in her fifties, grey-streaked and lean as a nail, works the bellows without looking. They move around each other like two people who have shared one small room for ten years._
 
 _**Gameplay:** Teren is free to work and wander the forge and yard. Pressing {Light} at the anvil strikes the iron (no score, no objective marker). The conversation runs on its own as the player works. Four optional objects play short exchanges when examined (lines 900 to 990)._
 
@@ -140,7 +140,7 @@ You were going to say Da.
 Eat your bread.  
 
 `M1_S02_280` **TEREN** _(Angry, CloseA)_  
-Twelve winters, Ma. You've never once said his name in this house.  
+Ten winters, Ma. You've never once said his name in this house.  
 
 `M1_S02_290` **WENNA** _(Angry, CloseA)_  
 Then you know how it's said in this house.  
@@ -607,7 +607,7 @@ Who sends a dead man's sword home?
 Nobody in Caelestra. That's what frightened me.  
 
 `M1_S06_140` **TEREN** _(Angry, CloseA)_  
-Then why hide it? Twelve years, Ma.  
+Then why hide it? Ten years, Ma.  
 
 `M1_S06_150` **WENNA** _(Grief, CloseA)_  
 Because you'd have done exactly what you just did.  
