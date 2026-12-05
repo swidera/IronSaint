@@ -1,0 +1,10 @@
+{"variants": [
+ {"asset": "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren",
+  "face": {"Victor": 0.5, "Kelvin": 0.3, "Mateo": 0.2},
+  "sculpt": {"eye_scale": [1.3, 1.35], "jaw_in": 0.55, "jaw_up": 0.2, "chin": [0.45, -0.25], "nose_narrow": 0.2, "mouth_narrow": 0.15, "cheek_out": 0.15, "cheek_fwd": 0.2},
+  "body": {"masc": 0.12, "fat": 0.25, "muscle": 0.66, "height": 178, "measure": {"Inseam": 82, "Waist": 77, "Chest": 99, "Hip": 92, "Across Shoulder": 39}},
+  "skin": {"u": 0.45, "v": 0.40, "from": "Mateo", "lips": [0.45, 0.35, 0.3]},
+  "eyes": {"u": 0.8, "v": 0.07, "u2": 0.7, "v2": 0.2},
+  "grooms": {"Hair": "WI_Hair_S_Messy", "Eyebrows": "WI_Eyebrows_M_Dense", "Eyelashes": "WI_Eyelashes_S_Fine", "Peachfuzz": ""},
+  "melanin": 0.92, "redness": 0.25}
+]}

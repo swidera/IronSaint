@@ -33,3 +33,7 @@ Art/ThirdParty/MakeHuman/*.zip
 
 Art/ThirdParty/PolyHaven/*
 !Art/ThirdParty/PolyHaven/SOURCES.md
+
+# MetaHuman test characters (local only)
+Content/Varrum/Characters/Teren/MetaHuman/_Scratch/
+Art/LookTest/Shots/v*_*.png

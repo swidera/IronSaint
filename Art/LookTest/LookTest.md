@@ -88,39 +88,85 @@ They are in `Art/ThirdParty/PolyHaven/`, which is git-ignored except `SOURCES.md
    Use `-Only real|jrpg` to run one variant, or `-SkipAssets` to skip the asset steps.
 3. `Tools/Editor/looktest_game.ps1 -Tag final -Map L_LookTest_Brannoc_JRPG` runs `-game` at 1080p, records memory and grabs the window.
 
-## MetaHuman Teren (2026-12-05): blocked on a download and an Epic sign-in
-Alex chose MetaHuman for Teren ("Go meta human"). The plugin is now enabled. However, the character **cannot be assembled** on this install yet, so there are no `mh_*` shots. The JRPG map still uses the MPFB Teren.
+## MetaHuman Teren (2026-12-05): in the JRPG map, body shape still stale (needs one re-rig)
+Alex chose MetaHuman for Teren ("Go meta human"). Core Data is installed (`Content/Optional`, about 5.8 GB; list it in the uninstall notes). MHC_Teren is rigged, has its textures, and is assembled. It now stands in `L_LookTest_Brannoc_JRPG` in place of the MPFB stand-in.
 
-### Done
-- **Plugins.** `Varrum.uproject` now enables `MetaHumanCharacter` (MetaHuman Creator, beta) and `MetaHumanGenerator` (experimental, editor only). The project compiles clean, and the editor opens headless with both.
-- **Teren asset.** `/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren` was created by `Tools/Editor/mh_teren_create.py`. The script is idempotent and runs through `run_editor_script.ps1 -Render`. It sets:
-  - body: masculine 0.12, fat 0.22, muscularity 0.68, height 178 cm, with the neck reset to the body;
-  - eyes: warm brown with a hazel secondary colour (u 0.85 / 0.70, v 0.30 / 0.45), not red.
-- **Script log.** `Saved/Logs/mh_teren_create.txt`.
+**Open problem: the built body is the old default body.** The rig (Epic cloud auto-rig, joints and blend shapes) was made before the final body settings, and assembly uses the rigged body. So the built Teren has the face, skin, eyes and hair below, but the earlier soft default body (about 170 cm, soft chest). It shows through the tunic in Cam 5.
+- `MHC_Teren` itself holds the correct body: 178 cm, lean athletic.
+- **Fix (needs Alex, about 2 minutes):** open MHC_Teren in MetaHuman Creator, re-run **Rig > Create Full Rig** (or Joints Only), save and close Unreal.
+- Then run `powershell -File Tools\Editor\mh_teren_rebuild_all.ps1`. It re-assembles, refits the gear, swaps the level, re-shoots and re-measures.
+- The agent's own re-rig call was refused by its permission check (the call uses Alex's Epic session), so it was not retried.
 
-### What blocks the rest (needs Alex)
-1. **MetaHuman Creator Core Data is not installed.** `IsOptionalContentInstalled()` returns False, and the plugin's `Content/Optional` folder is missing.
-   - Without it, there are no face presets, no hair or brow grooms (wardrobe), no skin texture synthesis and no body textures.
-   - Setting the skin tone crashes the editor (assert `BodyTexture`, `MetaHumanCharacterBodyTextureUtils.cpp:109`). The script now skips skin until Core Data is present.
-   - **Fix:** Epic Games Launcher > Library > UE 5.8 > Options > tick **MetaHuman Creator Core Data** > Apply. Close all projects first.
-   - Epic's docs do not give the download size, so check the Options dialog.
-2. **Assembly needs two cloud services that sign in with an Epic account.** Epic's assembly docs say "a character must be rigged and the high-resolution textures downloaded."
-   - **Auto-rig** ("Create Full Rig" / "Joints Only Rig") goes to Epic's auto-rig service.
-   - **Download Texture Sources** (2K/4K/8K) goes to the texture-synthesis service.
-   - Both use EOS Epic Account login (`MetaHumanCloudAuthentication.cpp`: persisted login or the account-portal browser sign-in). There is no offline path.
-   - `CanBuildMetaHuman` on MHC_Teren currently fails with "Character is not rigged".
-   - **Fix:** Alex signs in when the editor asks, and allows the auto-rig and texture domains if a firewall prompts.
+### Character (MHC_Teren, recipe `Tools/Editor/mh_teren_recipe.json`, applied by `mh_teren_setup.py`)
+- **Face.** A blend of the Victor 0.5, Kelvin 0.3 and Mateo 0.2 presets. Landmark sculpt: eyes 1.3x larger, narrower V-jaw, chin forward and down, narrower nose and mouth, fuller cheekbones.
+  - This was picked from about 30 variants rendered in a studio (`mh_studio_shots.py`).
+- **Skin.** Warm olive (u 0.45, v 0.40), texture set from the Mateo preset, no freckles, soft lip tint.
+- **Eyes.** Brown with a hazel secondary colour (u 0.8 / 0.7, v 0.07 / 0.2), not red and not amber.
+- **Grooms.** Hair `Hair_S_Messy`, brows `Eyebrows_M_Dense`, lashes `Eyelashes_S_Fine`, melanin 0.92 with redness 0.25. No peach fuzz and no stubble: both read as dirt on the jaw.
+- **Body (in MHC_Teren; not yet in the build).** 178 cm, chest 99, waist 77, hip 92, inseam 82, across-shoulder 39, muscularity 0.7.
 
-### Plan once 1 and 2 are done (all scriptable; no further agent download)
-1. **Face.** Blend two or three presets toward an idealised young face: strong jaw and cheekbones, straight nose, slightly larger eyes. Then sculpt with `TranslateFaceLandmarks` / `SetFaceModelCoefficients`.
-2. **Skin, hair and makeup.** Olive skin (u 0.47, v 0.42), with the skin smoothed and roughness raised for the JRPG look. A short, voluminous dark-brown groom with the matching brows, no beard, light stubble.
-3. **Rig and textures.** Joints Only rig (smaller footprint), then Download Texture Sources at 2K.
-4. **Assembly.** **UE Optimized, Low or Medium.**
-   - Low gives hair cards only, no correctives and no RBAN.
-   - Epic quotes "under 100 MB" for Optimized, against 1-2 GB for Cine.
-   - Textures capped at 2K for skin and 1K for eyes, per StyleSheet_v4.
-5. **Clothing.** Refit the v4 tunic, belt, bracers and shoulder guard to the MetaHuman body in Blender, then delete the covered body skin so nothing clips. Gear stays `M_Varrum_PBR`.
-6. **Level and shots.** Swap Teren into `L_LookTest_Brannoc_JRPG`, cool and darken the Cam 5 portrait grade, re-bake, and shoot `mh_Cam_<n>_<name>_jrpg.png` plus `mh_Teren_face.png`. Measure in `-game`.
+### Game asset (`/Game/Varrum/Characters/Teren/MetaHuman/Built/Teren`, shared parts in `/Game/Varrum/Characters/MetaHumanCommon`)
+- **Assembly.** UE Optimized, **Medium** (`mh_teren_build_full.py`). It needs the full editor, because the TextureGraph is not available in a commandlet.
+- **Meshes.**
+  - Body: 3 LODs, 8568 / 3974 / 1239 verts.
+  - Face: 3 LODs, 4067 / 903 / 243 verts. Medium drops the dense face LODs.
+- **Hair and brows.** Forced to **cards on every LOD** (no strands at runtime) by `mh_teren_post.py`.
+- **Textures.** Capped at 2048.
+- **Animation.** `A_Teren_MH_Stand`: the arms lowered from the A-pose to a relaxed stand.
+- **Gear.** `Gear/SK_Teren_MH_Gear`, on `metahuman_base_skel` with `MI_LT_TerenJ_Gear`, the same v4 atlas.
+  - It is refit in Blender by `Tools/Blender/mh_fit_gear.py`: the MPFB rig is posed to the MetaHuman, each gear vertex keeps its offset outside the body with a 1 cm minimum, and weights are transferred from the MetaHuman body.
+  - Previews: `Art/Export/Characters/Teren/MH/gear_fit_*.png`.
+- **Level** (`mh_teren_level.py`):
+  - `StandIn_Human` is hidden; the asset is kept.
+  - `Teren_MH` (BP_Teren) and `Teren_MH_Gear` stand on the same spot, on lighting channels 0+1.
+  - Everything changed is movable, so **no re-bake** was needed.
+- **Cam 5 grade fix.** The camera now has its own post-process: exposure -0.45, white balance 6350 K, bloom 0.4 (threshold 1.4), neutral highlights, contrast 1.08. `Teren_SoftKey` went from 5.0 to 3.2 and is less orange.
+- **New camera.** `Cam_6_TerenFace`, a 3/4 face close-up.
+
+### Shots
+`Art/LookTest/Shots/`:
+- `mh_Cam_1_OverShoulder_jrpg.png`
+- `mh_Cam_2_Forge_jrpg.png`
+- `mh_Cam_3_Reverse_jrpg.png`
+- `mh_Cam_4_Cart_jrpg.png`
+- `mh_Cam_5_Teren_jrpg.png`
+- `mh_Teren_face.png` (same as `mh_Cam_6_TerenFace_jrpg.png`)
+- `mh_L_LookTest_Brannoc_JRPG_game.png` (`-game` grab)
+
+### Performance (`-game`, 1920x1080, same setup as the table above)
+| | JRPG, MPFB Teren | JRPG, MetaHuman Teren |
+|---|---|---|
+| FPS | 170 | 155 |
+| Frame | 5.88 ms | 6.44 ms |
+| GPU | 5.54 ms | 6.00 ms |
+| Game thread | 1.44 ms | 2.56 ms |
+| Draw / RHI thread | 5.87 / 1.01 ms | 6.43 / 1.34 ms |
+| Draw calls | 278 | 287 |
+| Process working set (avg / peak) | 3023 / 3163 MB | 3429 / 3597 MB |
+| Private bytes | 4004 MB | 4556 MB |
+| VRAM (`stat unit`) | 910 MB | 1.06 GB |
+
+One MetaHuman costs about +0.6 ms of frame time, +1.1 ms of game thread (the face and body post-process AnimBPs and the groom updates), about +0.4 GB of RAM and +0.15 GB of VRAM. That is fine for the hero character. A crowd of them is not.
+
+**Editor memory.** An Optimized assembly peaks at about **9.7-10 GB** of editor working set. On 16 GB, close everything else first. Other MetaHuman editor jobs peak at about 4.4-4.7 GB.
+
+### Against the reference (`Art/StyleSheet/Reference_Alex_03_jrpg.png`), honestly
+- **Better than MPFB.** The face, eyes and skin are in a different league: real PBR skin, believable eyes, a clean young face with brown eyes.
+  - The Cam 5 grade is now neutral instead of orange and over-bright.
+- **Gaps.**
+  1. **Body.** Stale, as above: soft chest and belly under the tunic, and a few cm too short. This is the biggest visible problem, and it is fixed by the re-rig.
+  2. **Face style.** It is still a realistic MetaHuman young man, not the idealised JRPG face of the reference. The eyes are only modestly larger, and the jaw and cheek planes are not as clean.
+     - MetaHuman's face model resists stronger stylisation. Pushing the landmarks further gave uncanny results.
+  3. **Hair.** At Medium, the card groom reads as flat and painted at close range, with a hard hairline. It has nothing of the reference's voluminous, glossy, layered hair.
+     - Options:
+       - (a) build at **High** for the hero, which gives denser cards and a fuller face LOD0, at the cost of more memory;
+       - (b) a custom card groom;
+       - (c) a stylised hair mesh.
+  4. **Tunic fit.** It follows the (stale) body closely. Folds from the v4 mesh survive, but it reads tighter than a worn tunic should. Re-check after the re-rig, and raise `GEAR_CLEAR` if needed.
+  5. **Body skin under the gear** is not deleted yet. A gear-only mask on the body material, or hiding sections, is the next memory and clipping saving.
+
+### Scratch assets
+`/Game/Varrum/Characters/Teren/MetaHuman/_Scratch/` holds the face and body test variants (MHC_T_*) and an unrigged copy, MHC_T_Unrig. They are big (each MHC is tens of MB). Delete the folder once the face is approved. Renders are in `Saved/MH/r1..r7`.
 
 ### MetaHuman skeleton vs our MPFB game_engine rig (for retargeting)
 Both rigs use UE mannequin bone names, but they follow different generations.
