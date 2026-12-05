@@ -1,6 +1,6 @@
-"""Varrum: put the MetaHuman Teren into L_LookTest_Brannoc_JRPG (idempotent). Full editor: run_editor_full.ps1 + run_py_then_quit.py.
-1. import Art/Export/Characters/Teren/MH/SK_Teren_MH_Gear.fbx on the built body skeleton -> .../MetaHuman/Built/Teren/Gear/SK_Teren_MH_Gear
-   (material MI_LT_TerenJ_Gear: same v4 gear atlas)
+﻿"""Varrum: put the MetaHuman Teren into L_LookTest_Brannoc_JRPG (idempotent). Full editor: run_editor_full.ps1 + run_py_then_quit.py.
+1. import Art/Export/Characters/Teren/MH/SK_Teren_MH_Clothes.fbx (Tools/Blender/mh_clothes.py) on the body skeleton -> Built/Teren/Clothes
+   with MI_Teren_MH_Tunic / _Leather / _Metal (M_Varrum_PBR, CC0 hessian and iron maps)
 2. level: hide StandIn_Human (asset kept), spawn BP_Teren as Teren_MH at the stand-in spot + gear actor (same stand anim),
    lighting channels 0+1 so the character-only rim/fill lights still hit him
 3. Cam 5 grade: camera post-process overrides (cooler, darker, less bloom); softer warm key; Cam_6_TerenFace (3/4 face close-up)
@@ -11,8 +11,8 @@ import unreal
 ROOT = "C:/Users/alext/IronSaint"
 MAP = "/Game/Varrum/Maps/LookTest/L_LookTest_Brannoc_JRPG"
 BUILT = "/Game/Varrum/Characters/Teren/MetaHuman/Built/Teren"
-GEAR_FBX = f"{ROOT}/Art/Export/Characters/Teren/MH/SK_Teren_MH_Gear.fbx"
-GEAR_DIR = f"{BUILT}/Gear"
+GEAR_FBX = f"{ROOT}/Art/Export/Characters/Teren/MH/SK_Teren_MH_Clothes.fbx"
+GEAR_DIR = f"{BUILT}/Clothes"
 LOG = f"{ROOT}/Saved/Logs/mh_teren_level.txt"
 open(LOG, "w").close()
 eal = unreal.EditorAssetLibrary
@@ -31,7 +31,7 @@ body = unreal.load_asset(f"{BUILT}/Body/SKM_MHC_Teren_BodyMesh")
 skel = body.skeleton
 anim = unreal.load_asset(f"{BUILT}/Anim/A_Teren_MH_Stand")
 
-# ---------------------------------------------------------------- 1. gear import
+# ---------------------------------------------------------------- 1. clothes import (built on the MetaHuman body in Blender: Tools/Blender/mh_clothes.py)
 unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
 ui = unreal.FbxImportUI()
 ui.set_editor_property("import_mesh", True)
@@ -42,29 +42,64 @@ ui.set_editor_property("import_materials", False)
 ui.set_editor_property("import_textures", False)
 ui.set_editor_property("import_animations", False)
 ui.set_editor_property("create_physics_asset", False)
-if eal.does_asset_exist(f"{GEAR_DIR}/SK_Teren_MH_Gear"):
-    eal.delete_asset(f"{GEAR_DIR}/SK_Teren_MH_Gear")
+if eal.does_asset_exist(f"{GEAR_DIR}/SK_Teren_MH_Clothes"):
+    eal.delete_asset(f"{GEAR_DIR}/SK_Teren_MH_Clothes")
 t = unreal.AssetImportTask()
-t.filename, t.destination_path, t.destination_name = GEAR_FBX, GEAR_DIR, "SK_Teren_MH_Gear"
+t.filename, t.destination_path, t.destination_name = GEAR_FBX, GEAR_DIR, "SK_Teren_MH_Clothes"
 t.automated, t.replace_existing, t.save = True, True, False
 t.options = ui
 tools.import_asset_tasks([t])
-gear = unreal.load_asset(f"{GEAR_DIR}/SK_Teren_MH_Gear")
+gear = unreal.load_asset(f"{GEAR_DIR}/SK_Teren_MH_Clothes")
 if not gear:
-    raise RuntimeError("gear import failed")
-gmat = unreal.load_asset("/Game/Varrum/LookTest/StandIn/Teren/MI_LT_TerenJ_Gear")
-mats = gear.get_editor_property("materials")
-for m in mats:
-    m.set_editor_property("material_interface", gmat)
-gear.set_editor_property("materials", mats)
-eal.save_loaded_asset(gear)
-b = gear.get_bounds()
-log(f"gear skel={gear.skeleton.get_path_name()} slots={len(mats)} bounds origin={b.origin} extent={b.box_extent}")
+    raise RuntimeError("clothes import failed")
 
+# PBR instances of M_Varrum_PBR in the Varrum palette (CC0 Poly Haven maps already in the project)
+mel = unreal.MaterialEditingLibrary
+TX = "/Game/Varrum/LookTest/Textures"
+
+
+def mi(name, p):
+    path = f"{GEAR_DIR}/{name}"
+    inst = unreal.load_asset(path) if eal.does_asset_exist(path) else tools.create_asset(name, GEAR_DIR, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    inst.set_editor_property("parent", unreal.load_asset("/Game/Varrum/Materials/Master/M_Varrum_PBR"))
+    mel.clear_all_material_instance_parameters(inst)
+    for k, v in p.items():
+        if isinstance(v, str):
+            mel.set_material_instance_texture_parameter_value(inst, k, unreal.load_asset(v))
+        elif isinstance(v, tuple):
+            mel.set_material_instance_vector_parameter_value(inst, k, unreal.LinearColor(*v))
+        else:
+            mel.set_material_instance_scalar_parameter_value(inst, k, float(v))
+    mel.update_material_instance(inst)
+    eal.save_loaded_asset(inst)
+    return inst
+
+
+HES = {"BaseColorMap": f"{TX}/hessian_230/T_hessian_230_diff", "NormalMap": f"{TX}/hessian_230/T_hessian_230_nor_dx", "ARMMap": f"{TX}/hessian_230/T_hessian_230_arm"}
+MET = {"BaseColorMap": f"{TX}/rusty_metal_02/T_rusty_metal_02_diff", "NormalMap": f"{TX}/rusty_metal_02/T_rusty_metal_02_nor_dx", "ARMMap": f"{TX}/rusty_metal_02/T_rusty_metal_02_arm"}
+MATS = {
+    # undyed linen/wool: warm oatmeal, fine weave
+    "Tunic": mi("MI_Teren_MH_Tunic", dict(HES, Tint=(1.05, 0.93, 0.78, 1), Desaturation=0.35, UVScale=2.5, NormalStrength=0.5, RoughnessScale=1.0, MetallicScale=0.0, GrimeAmount=0.0)),
+    # dark oiled leather: weave colour removed, low normal, a little sheen
+    "Leather": mi("MI_Teren_MH_Leather", dict(HES, Tint=(0.30, 0.17, 0.09, 1), Desaturation=0.3, UVScale=5.0, NormalStrength=0.2, RoughnessScale=0.6, MetallicScale=0.0, GrimeAmount=0.0)),
+    # dark iron, rust mostly desaturated away
+    "Metal": mi("MI_Teren_MH_Metal", dict(MET, Tint=(0.16, 0.15, 0.14, 1), Desaturation=0.7, UVScale=1.5, NormalStrength=0.6, RoughnessScale=0.9, MetallicScale=0.7, GrimeAmount=0.0)),
+}
+for i, m in enumerate(gear.get_editor_property("materials")):   # new SkeletalMaterial structs (editing the copies did not stick)
+    n = str(m.get_editor_property("material_slot_name"))
+    key = next((k for k in MATS if k.lower() in n.lower()), "Tunic")
+    arr = gear.get_editor_property("materials")
+    arr[i] = unreal.SkeletalMaterial(material_interface=MATS[key], material_slot_name=m.get_editor_property("material_slot_name"))
+    gear.set_editor_property("materials", arr)
+eal.save_loaded_asset(gear, only_if_is_dirty=False)
+mats = gear.get_editor_property("materials")
+log("slot materials: " + ", ".join(f"{m.get_editor_property('material_slot_name')}={m.get_editor_property('material_interface').get_name() if m.get_editor_property('material_interface') else None}" for m in mats))
+b = gear.get_bounds()
+log(f"clothes skel={gear.skeleton.get_path_name()} slots={[str(m.get_editor_property('material_slot_name')) for m in mats]} bounds origin={b.origin} extent={b.box_extent}")
 # ---------------------------------------------------------------- 2. level swap
 les.load_level(MAP)
 actors = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
-for lbl in ("Teren_MH", "Teren_MH_Gear", "Cam_6_TerenFace"):
+for lbl in ("Teren_MH", "Teren_MH_Gear", "Cam_6_TerenFace", "Cam_7_TerenFull"):
     if lbl in actors:
         eas.destroy_actor(actors.pop(lbl))
 stand = actors.get("StandIn_Human")
@@ -130,7 +165,6 @@ try:
     gc.set_skeletal_mesh_asset(gear)
 except Exception:
     gc.set_editor_property("skeletal_mesh", gear)
-gc.set_material(0, gmat)
 chan(gc)
 pose(gc)
 ga.attach_to_actor(mh, "", unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD, False)
@@ -186,6 +220,19 @@ fc.camera_component.set_editor_property("constrain_aspect_ratio", False)
 fc.set_actor_label("Cam_6_TerenFace"); fc.set_folder_path("Cameras")
 cam_pp(fc, PORTRAIT)
 log(f"Cam_6_TerenFace at {cpos} rot {crot} (character facing yaw {yaw_f:.1f})")
+
+# full-body front view (mh_Teren_full.png): straight on, slightly off-axis to his left, whole figure in frame
+a7 = math.radians(yaw_f + 8.0)
+d7 = 370.0
+cp7 = unreal.Vector(loc.x + d7 * math.cos(a7), loc.y + d7 * math.sin(a7), 100.0)
+lk7 = unreal.Vector(loc.x - cp7.x, loc.y - cp7.y, 92.0 - cp7.z)
+cr7 = unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(lk7.z, math.hypot(lk7.x, lk7.y))), yaw=math.degrees(math.atan2(lk7.y, lk7.x)))
+c7 = eas.spawn_actor_from_class(unreal.CameraActor, cp7, cr7)
+c7.camera_component.set_editor_property("field_of_view", 50.0)
+c7.camera_component.set_editor_property("constrain_aspect_ratio", False)
+c7.set_actor_label("Cam_7_TerenFull"); c7.set_folder_path("Cameras")
+cam_pp(c7, PORTRAIT)
+log(f"Cam_7_TerenFull at {cp7} rot {cr7}")
 
 les.save_current_level()
 log("DONE")

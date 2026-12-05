@@ -87,6 +87,37 @@ for path in eal.list_assets(f"{BUILT}/Grooms", recursive=False, include_folder=F
     except Exception as ex:
         log(f"groom {path}: {ex}; props {[p for p in dir(g) if 'lod' in p.lower() or 'card' in p.lower()]}")
 
+
+# ---------------------------------------------------------------- skin materials: smoother JRPG skin (less micro/pore/cavity detail)
+mel = unreal.MaterialEditingLibrary
+SOFT = (("micro", 0.35), ("pore", 0.35), ("cavity", 0.5), ("detail", 0.5))
+for path in eal.list_assets(BUILT, recursive=True, include_folder=False):
+    a = eal.find_asset_data(path)
+    if str(a.asset_class_path.asset_name) not in ("MaterialInstanceConstant",):
+        continue
+    mi = unreal.load_asset(path)
+    try:
+        sn = [str(n) for n in mel.get_scalar_parameter_names(mi)]
+        tn = [str(n) for n in mel.get_texture_parameter_names(mi)]
+    except Exception as ex:
+        log(f"mi {path}: {ex}"); continue
+    log(f"mi {path}: scalars {sn} textures {tn}")
+    if "Skin" not in path and "MI_Body" not in path:   # face/body skin only (not eyes or teeth); NOT idempotent: run once per build
+        continue
+    changed = []
+    for n in sn:
+        low = n.lower()
+        for key, k in SOFT:
+            if key in low and "til" not in low and ("normal" in low or "strength" in low or "intensity" in low or "amount" in low or "scale" in low):
+                v = mel.get_material_instance_scalar_parameter_value(mi, n)
+                if v:
+                    mel.set_material_instance_scalar_parameter_value(mi, n, v * k)
+                    changed.append(f"{n} {v:.3f}->{v * k:.3f}")
+                break
+    if changed:
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi)
+        log(f"  softened: {changed}")
 # ---------------------------------------------------------------- FBX export of the body
 os.makedirs(os.path.dirname(FBX), exist_ok=True)
 body = unreal.load_asset(BODY)
@@ -104,6 +135,9 @@ for k, v in (("ascii", False), ("level_of_detail", False), ("collision", False),
         pass
 task.options = opt
 log(f"fbx export: {unreal.Exporter.run_asset_export_task(task)} -> {FBX}")
+import runpy as _rp
+_rp.run_path("C:/Users/alext/IronSaint/Tools/Editor/mh_export_fbx.py")   # body again + face (neck) for Tools/Blender/mh_clothes.py
+log("face fbx exported")
 
 # ---------------------------------------------------------------- relaxed stand pose
 skel = body.skeleton
@@ -171,7 +205,7 @@ def lower(bone, child, target_deg):
 
 
 for s in ("l", "r"):
-    lower(f"upperarm_{s}", f"lowerarm_{s}", 10.0)
+    lower(f"upperarm_{s}", f"lowerarm_{s}", float(os.environ.get("MH_ARM_DEG", "13")))
 ctrl.close_bracket(False)
 eal.save_loaded_asset(seq)
 log("DONE")

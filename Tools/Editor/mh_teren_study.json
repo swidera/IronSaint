@@ -1,0 +1,14 @@
+{"variants": [
+ {"asset": "/Game/Varrum/Characters/Teren/MetaHuman/_Scratch/MHC_T_N1", "base": "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren",
+  "sculpt": {"eye_scale": [1.08, 1.08], "jaw_in": 0.15, "brow": [-0.25, 0.25, 0.1]},
+  "grooms": {"Hair": "WI_Hair_M_Layered", "Eyebrows": "WI_Eyebrows_M_Natural"}, "melanin": 0.92, "redness": 0.25},
+ {"asset": "/Game/Varrum/Characters/Teren/MetaHuman/_Scratch/MHC_T_N2", "base": "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren",
+  "sculpt": {"eye_scale": [1.08, 1.08], "jaw_in": 0.15, "brow": [-0.25, 0.25, 0.1]},
+  "grooms": {"Hair": "WI_Hair_M_SideSweptFringe", "Eyebrows": "WI_Eyebrows_M_Natural"}, "melanin": 0.92, "redness": 0.25},
+ {"asset": "/Game/Varrum/Characters/Teren/MetaHuman/_Scratch/MHC_T_N3", "base": "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren",
+  "sculpt": {"eye_scale": [1.08, 1.08], "jaw_in": 0.15, "brow": [-0.25, 0.25, 0.1]},
+  "grooms": {"Hair": "WI_Hair_S_SideSweptFringe", "Eyebrows": "WI_Eyebrows_M_Natural"}, "melanin": 0.92, "redness": 0.25},
+ {"asset": "/Game/Varrum/Characters/Teren/MetaHuman/_Scratch/MHC_T_N4", "base": "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren",
+  "sculpt": {"eye_scale": [1.08, 1.08], "jaw_in": 0.15, "brow": [-0.25, 0.25, 0.1]},
+  "grooms": {"Hair": "WI_Hair_S_Casual", "Eyebrows": "WI_Eyebrows_M_Natural"}, "melanin": 0.92, "redness": 0.25}
+]}

@@ -95,6 +95,14 @@ def sculpt(ch, sc):
     if "mouth_narrow" in sc:
         for i, s in MOUTH_CORNERS:
             add(i, -s * sc["mouth_narrow"], 0, 0)
+    if "brow" in sc:  # [dy back(-)/forward(+), dz inner brow, dz outer brow]: negative dy softens the brow ridge
+        dy, dzi, dzo = sc["brow"]
+        for i in (24, 77):
+            add(i, 0, dy, dzi)
+        for i in (10, 26):
+            add(i, 0, dy, (dzi + dzo) / 2)
+        for i in (78, 25, 71, 75):
+            add(i, 0, dy * 0.5, dzo)
     if d:
         idx = sorted(d)
         sub.translate_face_landmarks(character=ch, landmark_indices=idx, deltas=[unreal.Vector(*d[i]) for i in idx])
@@ -153,6 +161,7 @@ def set_skin(ch, s):
         ps = p.skin_settings.skin
         sk.face_texture_index, sk.body_texture_index = ps.face_texture_index, ps.body_texture_index
         log(f"skin texture indices from {s['from']}: face {ps.face_texture_index} body {ps.body_texture_index} rough {ps.roughness}")
+    log("skin attrs: " + " ".join(a for a in dir(ss) if not a.startswith("_") and not callable(getattr(ss, a, None))) + " | " + " ".join(a for a in dir(sk) if not a.startswith("_") and not callable(getattr(sk, a, None))))
     sk.u, sk.v = s.get("u", sk.u), s.get("v", sk.v)
     for k, attr in (("roughness", "roughness"), ("face_tex", "face_texture_index"), ("body_tex", "body_texture_index")):
         if k in s:
