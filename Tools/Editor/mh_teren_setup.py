@@ -103,6 +103,36 @@ def sculpt(ch, sc):
             add(i, 0, dy, (dzi + dzo) / 2)
         for i in (78, 25, 71, 75):
             add(i, 0, dy * 0.5, dzo)
+    if "almond" in sc:  # [outer corner up (cm), outer corner out (cm), inner corner down (cm)]
+        up, out, dn = sc["almond"]
+        for o, i in ((22, 33), (18, 19)):
+            s = 1 if lm[o].x > 0 else -1
+            add(o, s * out, 0, up)
+            add(i, 0, 0, -dn)
+    if "lids" in sc:  # [upper lid up, lower lid down] (cm): opens the eye without moving the corners
+        uu, ld = sc["lids"]
+        for i in (51, 44, 52, 35, 20, 36):
+            add(i, 0, 0, uu)
+        for i in (53, 37):
+            add(i, 0, 0, -ld)
+    if "cheekbone" in sc:  # [up, out, forward] (cm) on the zygomatic / upper cheek landmarks
+        up, out, fw = sc["cheekbone"]
+        for i in (55, 21):
+            add(i, out * (1 if lm[i].x > 0 else -1), fw, up)
+        for i in (66, 23):
+            add(i, out * 0.5 * (1 if lm[i].x > 0 else -1), fw * 0.5, up * 0.7)
+    if "nose" in sc:  # [bridge forward, tip up, bridge narrow] (cm): straighter, slimmer nose
+        fw, tip_up, nar = sc["nose"]
+        add(6, 0, fw, 0)
+        add(59, 0, fw * 0.5, 0)
+        add(64, 0, 0, tip_up)
+        for i in (70, 74):
+            add(i, -nar * (1 if lm[i].x > 0 else -1), 0, 0)
+    if "lower_lip" in sc:  # [forward, down] (cm): fuller lower lip
+        fw, dn = sc["lower_lip"]
+        add(4, 0, fw, -dn)
+        for i in (9, 16):
+            add(i, 0, fw * 0.6, -dn * 0.6)
     if d:
         idx = sorted(d)
         sub.translate_face_landmarks(character=ch, landmark_indices=idx, deltas=[unreal.Vector(*d[i]) for i in idx])

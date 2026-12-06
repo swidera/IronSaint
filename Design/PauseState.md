@@ -22,3 +22,7 @@
 
 ## Audio
 - Shortlist in Design\AudioSources.md (~146 MB, OpenGameArt, CC0 except CC-BY crowd pack). Not downloaded; waiting on Alex's OK.
+
+# Shelved (Alex, 2026-12-06 17:05 UTC)
+Alex: "we're going to save the story concept and idea and revisit later. This doesn't seem possible presently". The build toolchain on Alex's PC (Unreal 5.8 + MetaHuman Core Data, Epic Launcher, Visual Studio, Windows SDKs, Blender + MPFB, MakeHuman and Poly Haven downloads, Git and Git LFS) was uninstalled at Alex's request. This repository (story, script, design docs, data, code, art, Unreal content) is the saved copy. Plan docs: Full Game Plan and Early Playtest breakdown (Claude Docs, links in Design/Reference/).
+Art state at shelving: semi-realistic JRPG target (Art/StyleSheet/Reference_Alex_03_jrpg.png); MetaHuman Teren (lean, tunic, bracers, shoulder guard) in L_LookTest_Brannoc_JRPG, about 155 fps / 3.5 GB RAM; next steps were blue eyes (Alex's call), a stronger hero face, fuller hair, sandals. Face-shape changes need a cloud re-rig in MetaHuman Creator before rebuilding (Tools/Editor/mh_teren_rebuild_all.ps1).
