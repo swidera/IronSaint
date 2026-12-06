@@ -4,7 +4,7 @@ Env MH_QUALITY = low|medium|high (default medium). Output: /Game/Varrum/Characte
 import os
 import unreal
 
-CH = "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren"
+CH = os.environ.get("MH_CHAR", "/Game/Varrum/Characters/Teren/MetaHuman/MHC_Teren")
 OUT = os.environ.get("MH_OUT", "/Game/Varrum/Characters/Teren/MetaHuman/Built")
 COMMON = "/Game/Varrum/Characters/MetaHumanCommon"
 LOG = "C:/Users/alext/IronSaint/Saved/Logs/mh_teren_build.txt"
@@ -55,3 +55,6 @@ for path in sorted(list(eal.list_assets(OUT, recursive=True, include_folder=Fals
             pass
     log(f"{a.asset_class_path.asset_name}: {path}{extra}")
 log("DONE")
+if os.environ.get("MH_QUIT") == "1":  # full-editor run (run_editor_full.ps1): texture-graph baking needs the real renderer
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    unreal.SystemLibrary.quit_editor()
