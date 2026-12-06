@@ -6,7 +6,7 @@ param([string]$Tag = "v1", [string]$Role = "lighting-env", [int]$Seconds = 70, [
 $ErrorActionPreference = "Stop"
 $Root = "C:\Users\alext\IronSaint"
 $Locks = @("$Root\Saved\Locks\blender.lock", "$Root\Saved\Locks\unreal.lock")
-$Editor = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+$Editor = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
 $ShotDst = "$Root\Art\LookTest\Shots"
 Add-Type -AssemblyName System.Drawing
 Add-Type @"

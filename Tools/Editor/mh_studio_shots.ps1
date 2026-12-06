@@ -1,11 +1,11 @@
-# Varrum: full (rendering) editor run of mh_studio_shots.py under the blender + unreal locks (AgentRules).
+﻿# Varrum: full (rendering) editor run of mh_studio_shots.py under the blender + unreal locks (AgentRules).
 # Usage: powershell -File Tools\Editor\mh_studio_shots.ps1 -Job <abs json> [-TimeoutMin 40]
 param([Parameter(Mandatory = $true)][string]$Job, [string]$Role = "character-art", [int]$TimeoutMin = 40)
 $ErrorActionPreference = "Stop"
 $Root = "C:\Users\alext\IronSaint"
 $env:MH_STUDIO_JOB = $Job
 $Locks = @("$Root\Saved\Locks\blender.lock", "$Root\Saved\Locks\unreal.lock")
-$Editor = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+$Editor = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
 $held = @()
 try {
     foreach ($lock in $Locks) {

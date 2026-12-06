@@ -1,10 +1,10 @@
-# Varrum: run one Python script in the full (rendering, non-commandlet) editor under the blender + unreal locks.
+﻿# Varrum: run one Python script in the full (rendering, non-commandlet) editor under the blender + unreal locks.
 # The script must quit the editor itself (unreal.SystemLibrary.quit_editor()). Usage: run_editor_full.ps1 -Script <abs .py>
 param([Parameter(Mandatory = $true)][string]$Script, [string]$Role = "character-art", [int]$TimeoutMin = 40, [string]$Map = "")
 $ErrorActionPreference = "Stop"
 $Root = "C:\Users\alext\IronSaint"
 $Locks = @("$Root\Saved\Locks\blender.lock", "$Root\Saved\Locks\unreal.lock")
-$Editor = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+$Editor = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
 $held = @()
 try {
     foreach ($lock in $Locks) {

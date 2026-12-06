@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Project = "C:\Users\alext\IronSaint\Varrum.uproject"
 $Lock = "C:\Users\alext\IronSaint\Saved\Locks\unreal.lock"
-$Cmd = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$Cmd = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 
 New-Item -ItemType Directory -Force (Split-Path $Lock) | Out-Null
 $deadline = (Get-Date).AddMinutes($WaitMinutes)

@@ -2,7 +2,7 @@
 param([string]$Quality = "Production", [string]$Map = "L_LookTest_Brannoc", [string]$Role = "lighting-env")
 $ErrorActionPreference = "Stop"
 $Lock = "C:\Users\alext\IronSaint\Saved\Locks\unreal.lock"
-$Cmd = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$Cmd = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 while ($true) {
     try { New-Item -ItemType File -Path $Lock -ErrorAction Stop | Out-Null; Set-Content $Lock "$Role $(Get-Date -Format o)"; break }
     catch { Write-Host "Lock held by: $(Get-Content $Lock). Waiting 60 s..."; Start-Sleep 60 }
