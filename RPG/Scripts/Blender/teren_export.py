@@ -242,6 +242,45 @@ if hc_ob is not None:
         if uvl.name != 'UVMap':
             me.uv_layers.remove(uvl)
 
+# ------------------------------------------------------------------ eyes: bake the lavender hue shift into the iris texture
+eo = bpy.data.objects.get('Teren_Eyes')
+if eo is not None:
+    em = eo.data.materials[0]
+    etx = next(n for n in em.node_tree.nodes if n.type == 'TEX_IMAGE')
+    hs = next((n for n in em.node_tree.nodes if n.type == 'HUE_SAT'), None)
+    W, H = etx.image.size
+    px = np.array(etx.image.pixels[:], dtype=np.float32).reshape(H, W, 4)
+    if hs is not None:
+        rgb = np.clip(px[..., :3], 0, None)
+        mx_, mn_ = rgb.max(-1), rgb.min(-1)
+        d = mx_ - mn_
+        h = np.zeros_like(mx_)
+        nz = d > 1e-6
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        hr = (mx_ == r) & nz; hg = (mx_ == g) & nz & ~hr; hb = nz & ~hr & ~hg
+        h[hr] = ((g - b)[hr] / d[hr]) % 6
+        h[hg] = (b - r)[hg] / d[hg] + 2
+        h[hb] = (r - g)[hb] / d[hb] + 4
+        h = (h / 6 + hs.inputs['Hue'].default_value - 0.5) % 1.0
+        sat = np.where(mx_ > 0, d / np.maximum(mx_, 1e-6), 0) * hs.inputs['Saturation'].default_value
+        sat = np.clip(sat, 0, 1)
+        val = mx_ * hs.inputs['Value'].default_value
+        i = np.floor(h * 6).astype(int) % 6
+        f = h * 6 - np.floor(h * 6)
+        p_, q_, t_ = val * (1 - sat), val * (1 - sat * f), val * (1 - sat * (1 - f))
+        out = np.stack([np.choose(i, [val, q_, p_, p_, t_, val]), np.choose(i, [t_, val, val, q_, p_, p_]),
+                        np.choose(i, [p_, p_, t_, val, val, q_])], -1)
+        px = np.concatenate([np.clip(out, 0, 1), px[..., 3:4]], -1)
+    eimg = bpy.data.images.new('Teren_Eye_BaseColor', W, H, alpha=True)
+    eimg.pixels[:] = px.ravel()
+    eimg.filepath_raw = os.path.join(TEX, 'Teren_Eye_BaseColor.png'); eimg.file_format = 'PNG'
+    eimg.save()
+    gm = game_material('M_Teren_Eye', eimg, rough=0.08)
+    gt = next(n for n in gm.node_tree.nodes if n.type == 'TEX_IMAGE')
+    gm.node_tree.links.new(gt.outputs['Alpha'], gm.node_tree.nodes['Principled BSDF'].inputs['Alpha'])
+    gm.surface_render_method = 'BLENDED'
+    eo.data.materials.clear(); eo.data.materials.append(gm)
+
 # ------------------------------------------------------------------ export
 keep = [arm, body, outfit] + [bpy.data.objects[n] for n in ('Teren_HairCards', 'Teren_Eyes', 'Teren_Eyebrows',
                                                             'Teren_Eyelashes', 'Teren_Teeth') if n in bpy.data.objects]
@@ -262,6 +301,11 @@ bpy.ops.export_scene.gltf(filepath=glb, export_format='GLB', use_selection=True,
                           export_morph=True, export_animations=False, export_apply=False,
                           export_yup=True, export_image_format='AUTO', export_vertex_color='MATERIAL')
 print('GLB', glb, os.path.getsize(glb))
+GODOT_GLB = os.path.abspath(os.path.join(HERE, '..', '..', 'Godot', 'Characters', 'Teren', 'Teren.glb'))
+if os.path.isdir(os.path.dirname(GODOT_GLB)):
+    import shutil
+    shutil.copyfile(glb, GODOT_GLB)
+    print('COPIED to Godot project', GODOT_GLB)
 fbx = os.path.join(EXP, 'Teren_Mixamo.fbx')
 bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, add_leaf_bones=False, path_mode='COPY', embed_textures=True,
                          object_types={'ARMATURE', 'MESH'}, use_armature_deform_only=True, bake_anim=False,
