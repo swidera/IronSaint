@@ -57,13 +57,13 @@ def worn(name, color, rough, metal=0.0, sheen=0.0, scale=35.0, amount=0.18, grai
         b.inputs['Sheen Weight'].default_value = sheen
     return m
 
-M_LINEN = worn('M_Teren_Linen', tuple(O.get('linen', (0.155, 0.12, 0.082))), 0.93, sheen=0.35, scale=60, amount=0.14,
+M_LINEN = worn('M_Teren_Linen', tuple(O.get('linen', (0.125, 0.095, 0.064))), 0.93, sheen=0.35, scale=60, amount=0.14,
                grain=('linen', 900, 0.12))
 M_LEATHER = worn('M_Teren_Leather', tuple(O.get('leather', (0.12, 0.07, 0.042))), 0.5, scale=25, amount=0.25,
                  grain=('leather', 260, 0.45))
 M_DLEATHER = worn('M_Teren_LeatherDark', tuple(O.get('leather_dark', (0.05, 0.034, 0.024))), 0.45, scale=25, amount=0.2,
                   grain=('leather', 260, 0.45))
-M_ARMOR = worn('M_Teren_HardLeather', tuple(O.get('armor', (0.07, 0.042, 0.026))), 0.58, scale=14, amount=0.35,
+M_ARMOR = worn('M_Teren_HardLeather', tuple(O.get('armor', (0.048, 0.029, 0.017))), 0.58, scale=14, amount=0.35,
                grain=('leather', 180, 0.6))
 M_BRONZE = worn('M_Teren_Bronze', tuple(O.get('bronze', (0.30, 0.19, 0.10))), 0.45, metal=1.0, scale=18, amount=0.3,
                 grain=('noise', 90, 0.15))
@@ -239,14 +239,30 @@ for name, a0 in (('Front', 0), ('Back', N // 2)):
 XS = O.get('strap_x', 0.11)
 for sgn in (1, -1):
     xs = XS * sgn
-    sc_ = [p for p in torso_cand if abs(p.x - xs) < 0.015 and p.z > ZT - 0.06]
-    c = Vector((xs, CY, ZT))
-    pr = profile(c, Vector((1, 0, 0)), sc_, 0.015, N=N)
-    if not pr:
-        continue
-    a = pr[1][0]
+    c = Vector((xs, CY, ZT - 0.02))
     arc = range(0, -N // 2 - 1, -1)        # front (0) -> top (-90 deg) -> back (-180 deg)
-    rows = [ring(c - a * 0.024, pr[1], pr[0], O.get('strap_off', 0.01), angs=arc), ring(c + a * 0.024, pr[1], pr[0], O.get('strap_off', 0.01), angs=arc)]
+    rows = []
+    for dx in (-0.024, 0.024):
+        # surface-following (not convex-hull) section at this edge of the strap, so it lies on the shoulder
+        ce = c + Vector((dx, 0, 0))
+        fr = frame(Vector((1, 0, 0)))
+        _, u_, v_ = fr
+        bins = [0.0] * N
+        for p in torso_cand:
+            q = p - ce
+            if abs(q.x) < 0.008 and ZT - 0.08 < p.z < NECK_Z - 0.01:
+                r = math.hypot(q.dot(u_), q.dot(v_))
+                k = int(round(math.atan2(q.dot(v_), q.dot(u_)) / (2 * math.pi) * N)) % N
+                bins[k] = max(bins[k], r)
+        for _ in range(N):                  # fill empty bins from neighbours
+            for k in range(N):
+                if bins[k] == 0.0:
+                    nb = [bins[(k - 1) % N], bins[(k + 1) % N]]
+                    nb = [x for x in nb if x > 0]
+                    if nb:
+                        bins[k] = sum(nb) / len(nb)
+        bins = [(bins[(k - 1) % N] + 2 * bins[k] + bins[(k + 1) % N]) / 4 for k in range(N)]
+        rows.append(ring(ce, fr, bins, O.get('strap_off', 0.007), angs=arc))
     cuirass.append(mesh_from_rings('Teren_Strap', rows, M_ARMOR, closed=False, solid=0.006))
     for k in (N // 8, N // 4, 3 * N // 8):
         p = (rows[0][k] + rows[1][k]) / 2
