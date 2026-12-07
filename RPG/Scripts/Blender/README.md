@@ -41,3 +41,9 @@ Stills are written to `RPG/Art/Characters/Teren/Teren_{Face_Front,Face_34,Body_F
 ## Notes
 - The saved .blend references the skin and eye textures by absolute path in the MPFB user data folder (the textures are not packed in). On another machine, install the packs above and re-run the build rather than opening the .blend directly.
 - Not rigged and not animated yet: Alex approves the look first.
+
+## Jaw sculpt (v30)
+`teren_jaw.py` runs inside `teren_build.py` right after the MakeHuman targets are baked. It moves the
+back of the jaw (the angle below the ear) forward about 1 cm and softens the corner, with a smooth falloff.
+Tune it in `teren_face.json` under `"jaw_sculpt"` (`amount: 0` turns it off). Designed and previewed in the cloud
+(2026-12-06); run `run.sh all v30` on the PC to rebuild Teren_MPFB.blend with it (stubble and textures included).

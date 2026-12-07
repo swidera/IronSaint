@@ -362,5 +362,11 @@
   ],
   "trouser_hem": 0.03,
   "outfit": "gladiator",
-  "iris_hue": 0.62
+  "iris_hue": 0.62,
+  "jaw_sculpt": {
+    "amount": 1.0,
+    "forward": 0.011,
+    "inward": 0.003,
+    "up": 0.002
+  }
 }

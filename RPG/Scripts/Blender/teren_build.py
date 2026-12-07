@@ -88,6 +88,10 @@ if body.data.shape_keys:
     body.shape_key_clear()
     for v, c in zip(body.data.vertices, co):
         v.co = c
+# v30: jaw sculpt pass (back of the jaw forward, smoother angle); settings in teren_face.json "jaw_sculpt"
+_tj = {}
+exec(open(os.path.join(HERE, 'teren_jaw.py'), encoding='utf-8').read(), _tj)
+print('JAW SCULPT verts', _tj['jaw_sculpt'](body, CFG.get('jaw_sculpt')))
 J = {}   # joint centres (helper cubes) for fitting the outfit; helpers are removed below
 for g in body.vertex_groups:
     if g.name.startswith('joint-'):
