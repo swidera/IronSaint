@@ -151,6 +151,11 @@ SKIN_RULES = CFG.get('skin_rules', {
     'Teren_TunicSkirt': {'scale': {b: 0.45 for b in LEGS}},
     'Teren_Pteruges': {'scale': {b: 0.35 for b in LEGS}},
     'Teren_Belt': {'keep': ['Hips', 'Spine']},
+    # arm guard + pauldron: ride the right arm chain only (spine weights made the pauldron flap)
+    'Teren_Manica': {'keep': ['RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'],
+                     # the pauldron (plates over the shoulder) moves as one piece between clavicle and upper arm
+                     'rigid': {'near': 'RightArm', 'radius': 0.13, 'above': -0.05,
+                               'weights': {'RightShoulder': 0.45, 'RightArm': 0.55}}},
 })
 
 
@@ -161,8 +166,20 @@ def _skin_rules(ob):
     keep = set(MXP + b for b in r.get('keep', [])) if r.get('keep') else None
     scale = {MXP + b: f for b, f in r.get('scale', {}).items()}
     gi = {g.index: g for g in ob.vertex_groups}
+    rg = r.get('rigid')
+    if rg:
+        arm_ = bpy.data.objects['Teren_Rig']
+        rc = arm_.matrix_world @ arm_.data.bones[MXP + rg['near']].head_local
+        to_w = ob.matrix_world
     for v in ob.data.vertices:
         ws = {gi[e.group].name: e.weight for e in v.groups}
+        if rg:
+            pw = to_w @ v.co
+            dd = (pw - rc).length
+            if pw.z > rc.z + rg['above'] and dd < rg['radius'] * 1.3:
+                t = min(1.0, max(0.0, (rg['radius'] * 1.3 - dd) / (rg['radius'] * 0.3)))
+                fixed = {MXP + b: w for b, w in rg['weights'].items()}
+                ws = {n: ws.get(n, 0.0) * (1 - t) + fixed.get(n, 0.0) * t for n in set(ws) | set(fixed)}
         if keep is not None:
             ws = {n: w for n, w in ws.items() if n in keep}
         ws = {n: w * scale.get(n, 1.0) for n, w in ws.items()}

@@ -368,5 +368,11 @@
     "forward": 0.011,
     "inward": 0.003,
     "up": 0.002
+  },
+  "outfit_cfg": {
+    "skirt_flare": 0.008,
+    "belt_off": 0.028,
+    "cuirass_taper": 0.0025,
+    "cuirass_flatten": 0.6
   }
 }

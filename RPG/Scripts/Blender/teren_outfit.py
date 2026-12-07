@@ -210,10 +210,28 @@ ZT = NECK_Z - O.get('collar_drop', 0.075)
 C_OFF = O.get('cuirass_off', 0.022)
 cu_rings = []
 NRC = 12
+cu_pr = []
 for i in range(NRC + 1):
     z = (ZB - 0.03) + (ZA - (ZB - 0.03)) * i / NRC
     pr = profile(Vector((0, CY, z)), UP, [p for p in torso_cand if abs(p.x) < O.get('cuirass_w', 0.175)], 0.02, N=N)
-    cu_rings.append(ring(Vector((0, CY, z)), pr[1], pr[0], C_OFF))
+    cu_pr.append((z, pr))
+# a male cuirass falls from the pectoral line instead of tucking in under the pecs (that read as a bust):
+# walking down from the top, the front half may only narrow by 'cuirass_taper' per ring
+CU_TAPER = O.get('cuirass_taper', 0.0025)
+for i in range(NRC - 1, -1, -1):
+    up_rs, rs = cu_pr[i + 1][1][0], cu_pr[i][1][0]
+    for k in range(N):
+        fw = max(0.0, math.cos(2 * math.pi * k / N)) ** 0.5          # 1 at the front, 0 at the sides/back
+        rs[k] = max(rs[k], rs[k] + fw * (up_rs[k] - CU_TAPER - rs[k]))
+for i, (z, pr) in enumerate(cu_pr):
+    rs = list(pr[0])
+    # flatten the chest: the front sector is pulled toward its own smooth average (one broad plate, no twin mounds)
+    fl = O.get('cuirass_flatten', 0.6)
+    sm = [sum(rs[(k + j) % N] for j in range(-8, 9)) / 17 for k in range(N)]
+    for k in range(N):
+        fw = max(0.0, math.cos(2 * math.pi * k / N))
+        rs[k] = max(rs[k] * (1 - fl * fw) + sm[k] * fl * fw, sm[k] * fw * 0.98) if fw > 0 else rs[k]
+    cu_rings.append(ring(Vector((0, CY, z)), pr[1], rs, C_OFF))
 cuirass = [mesh_from_rings('Teren_Cuirass', cu_rings, M_ARMOR, solid=0.006, subd=2)]
 # upper plates (front + back) from under the arms to the collar; arm openings at the sides stay open
 FA = int(N * O.get('plate_front_frac', 0.19))      # half-width of a plate, in angle steps (0.19 -> ~68 deg)
@@ -319,7 +337,7 @@ SK_FR = frame(Vector((0, 0, 1)))
 # ---------------------------------------------------------------- cingulum (belt)
 bw = O.get('belt_w', 0.07)
 pr = profile(Vector((0, CY, ZB)), Vector((0, 0, 1)), torso_cand, bw * 0.6, N=N)
-belt_rs = [r + 0.037 for r in pr[0]]
+belt_rs = [r + O.get('belt_off', 0.028) for r in pr[0]]
 belt = mesh_from_rings('Teren_Belt', [ring(Vector((0, CY, ZB - bw / 2)), pr[1], belt_rs, 0.002),
                                        ring(Vector((0, CY, ZB + bw / 2)), pr[1], belt_rs, 0.0)], M_LEATHER, solid=0.006)
 def on_ring(rs, z, k, off):
