@@ -1,0 +1,239 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.5,
+  "muscle": 1.0,
+  "weight": 0.5,
+  "height": 0.5,
+  "proportions": 1.0,
+  "cupsize": 0.5,
+  "firmness": 0.5,
+  "race": {
+   "caucasian": 0.9,
+   "african": 0.05,
+   "asian": 0.05
+  }
+ },
+ "targets": {
+  "head/head-fat-decr": 0.8,
+  "head/head-square": 0.35,
+  "head/head-scale-horiz-decr": 0.05,
+  "chin/chin-prominent-incr": 0.45,
+  "chin/chin-width-incr": 0.35,
+  "chin/chin-bones-incr": 0.8,
+  "chin/chin-height-incr": 0.1,
+  "chin/chin-cleft-incr": 0.25,
+  "cheek/l-cheek-bones-incr": 0.75,
+  "cheek/r-cheek-bones-incr": 0.75,
+  "cheek/l-cheek-inner-decr": 0.7,
+  "cheek/r-cheek-inner-decr": 0.7,
+  "cheek/l-cheek-volume-decr": 0.6,
+  "cheek/r-cheek-volume-decr": 0.6,
+  "forehead/forehead-nubian-incr": 0.4,
+  "forehead/forehead-trans-forward": 0.2,
+  "eyebrows/eyebrows-trans-forward": 0.7,
+  "eyebrows/eyebrows-trans-down": 0.25,
+  "eyebrows/eyebrows-angle-down": 0.2,
+  "eyes/l-eye-bag-decr": 0.5,
+  "eyes/r-eye-bag-decr": 0.5,
+  "eyes/l-eye-corner1-up": 0.15,
+  "eyes/r-eye-corner1-up": 0.15,
+  "nose/nose-hump-incr": 0.2,
+  "nose/nose-width1-decr": 0.25,
+  "nose/nose-point-width-decr": 0.3,
+  "nose/nose-scale-vert-incr": 0.15,
+  "nose/nose-trans-forward": 0.15,
+  "mouth/mouth-scale-horiz-incr": 0.1,
+  "mouth/mouth-upperlip-volume-incr": 0.2,
+  "mouth/mouth-lowerlip-volume-incr": 0.15,
+  "mouth/mouth-trans-up": 0.1,
+  "expression/units/caucasian/mouth-compression": 0.25,
+  "neck/neck-scale-horiz-incr": 0.8,
+  "neck/measure-neck-circ-incr": 0.5,
+  "eyes/l-eye-scale-incr": 0.15,
+  "eyes/r-eye-scale-incr": 0.15,
+  "eyes/l-eye-height2-incr": 0.15,
+  "eyes/r-eye-height2-incr": 0.15,
+  "mouth/mouth-angles-up": 0.12,
+  "torso/torso-vshape-incr": 0.7,
+  "torso/measure-shoulder-dist-incr": 0.6,
+  "torso/torso-muscle-pectoral-incr": 0.6,
+  "torso/torso-muscle-dorsi-incr": 0.6,
+  "torso/measure-waist-circ-decr": 0.3,
+  "stomach/stomach-tone-incr": 0.5,
+  "arms/l-upperarm-muscle-incr": 0.6,
+  "arms/r-upperarm-muscle-incr": 0.6,
+  "arms/l-upperarm-shoulder-muscle-incr": 0.6,
+  "arms/r-upperarm-shoulder-muscle-incr": 0.6,
+  "arms/l-lowerarm-muscle-incr": 0.4,
+  "arms/r-lowerarm-muscle-incr": 0.4,
+  "legs/l-upperleg-muscle-incr": 0.4,
+  "legs/r-upperleg-muscle-incr": 0.4
+ },
+ "brows": "mindfront_eyebrows_05",
+ "lashes": "mindfront_eyelashes_01",
+ "iris": "blue",
+ "iris_sat": 0.95,
+ "iris_val": 1.1,
+ "skin": {
+  "skin": [
+   "young_caucasian_male",
+   "young_lightskinned_male_diffuse.png"
+  ],
+  "tint": [
+   0.84,
+   0.64,
+   0.5
+  ],
+  "rough": 0.55,
+  "sss": 0.2,
+  "spec": 0.45,
+  "stubble_color": [
+   0.6,
+   0.56,
+   0.56
+  ],
+  "stubble_amount": 0.45,
+  "sat": 0.95
+ },
+ "stubble_strands": {
+  "density": 700000,
+  "len": 0.0008,
+  "radius": 3.5e-05,
+  "color": [
+   0.07,
+   0.05,
+   0.04
+  ]
+ },
+ "hair": {
+  "root_color": [
+   0.01,
+   0.0055,
+   0.003
+  ],
+  "tip_color": [
+   0.016,
+   0.009,
+   0.005
+  ],
+  "rough": 0.6,
+  "brow_color": [
+   0.012,
+   0.007,
+   0.004
+  ],
+  "scalp_color": [
+   0.07,
+   0.048,
+   0.035
+  ],
+  "density": 2200000,
+  "points": 8,
+  "radius": 7e-05,
+  "side_len": 0.02,
+  "top_len": 0.046,
+  "front_gain": 1.0,
+  "crown_gain": 0.75,
+  "top_halfwidth": 0.6,
+  "top_blend": 0.75,
+  "top_low": 0.55,
+  "top_lift": 0.5,
+  "top_inward": 0.55,
+  "top_forward": 0.0,
+  "top_root_lift": 0.004,
+  "side_lift": 0.0028,
+  "side_low": -0.25,
+  "hairline": 1.12,
+  "temple_recede": 0.0,
+  "front_d": 0.4,
+  "crown_d": 1.5,
+  "crown_h": 1.7,
+  "clumps": 5000,
+  "clump_pull": 0.12,
+  "messy": 0.15,
+  "frizz": 0.1,
+  "side_back": 1.2,
+  "var": 0.15,
+  "mode": "strands",
+  "pack": {
+   "name": "cortu_short_messy_hair",
+   "rough": 0.45,
+   "dark": [
+    0.012,
+    0.007,
+    0.004
+   ],
+   "light": [
+    0.09,
+    0.055,
+    0.03
+   ],
+   "lift_low": 1.2,
+   "lift_ramp": 1.0,
+   "lift_half": 0.75,
+   "lift_back": 1.2,
+   "lift": 0.45,
+   "gather": 0.25,
+   "forward": 0.1
+  },
+  "spec": 0.22,
+  "side_fade": 0.55,
+  "ridge": 0.25,
+  "max_fwd": 0.2,
+  "hairline_u": 0.8,
+  "paint_fade": 0.2,
+  "edge_min": 0.4,
+  "edge_fade": 0.4,
+  "top_normal": 0.55,
+  "partial_margin": 0.35
+ },
+ "render": {
+  "bg": [
+   0.2,
+   0.2,
+   0.21
+  ],
+  "world": 0.18,
+  "key": 260,
+  "fill": 20,
+  "rim": 90,
+  "key_dir": [
+   -1.0,
+   -0.8,
+   0.5
+  ],
+  "exposure": 0.0,
+  "face_dist": 1.5,
+  "face_lens": 85,
+  "face_h": 0.35,
+  "body_dist": 5.2,
+  "body_lens": 50,
+  "bg_cam": [
+   0.16,
+   0.16,
+   0.17
+  ],
+  "key_size": 0.45
+ },
+ "beard": {
+  "back_d": 1.25,
+  "mo_half": 0.5,
+  "mo_top": -0.84,
+  "corner_h": -1.0,
+  "side_u": 1.15,
+  "side_h": -0.5,
+  "edge": 0.3,
+  "neck_h": -2.35,
+  "neck_fade": 0.45,
+  "edge_noise": 0.12
+ },
+ "brow_alpha": 2.0,
+ "boots": "shoes03",
+ "trousers": [
+  0.07,
+  0.055,
+  0.045
+ ],
+ "trouser_hem": 0.03
+}
