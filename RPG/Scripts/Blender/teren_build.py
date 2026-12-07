@@ -249,6 +249,11 @@ if 'Teeth' in assets:
 # ------------------------------------------------------------------ regions as vertex attributes
 H = CFG['hair']
 scalp_g = body.vertex_groups.get('scalp')
+def hairline_h(co, u):
+    """hairline height (eye units) with an irregular, feathered edge"""
+    return (H['hairline'] + H['temple_recede'] * min(1.0, abs(u)) ** 2
+            + H.get('hairline_noise', 0.0) * (noise.noise(co * 140.0) + 0.5 * noise.noise(co * 420.0)))
+
 def in_scalp(co, g):
     u, h, d = hc(co)
     if h < H['side_low']:         # below the temple/ear line
@@ -256,7 +261,7 @@ def in_scalp(co, g):
     if g.get('ears', 0) > 0.05:
         return False
     # hairline first (the scalp group dips into the forehead at the mid-line)
-    front = H['hairline'] + H['temple_recede'] * min(1.0, abs(u) / 1.0) ** 2
+    front = hairline_h(co, u)
     if d < H['front_d'] and h < front and abs(u) < H.get('hairline_u', 0.45):
         return False
     if g.get('scalp', 0) > 0.3:
@@ -296,9 +301,9 @@ for v in me.vertices:
     stub_a.data[v.index].value = stubble_w(v.co, g)
     if in_scalp(v.co, g):
         u, h, d = hc(v.co)
-        front = H['hairline'] + H['temple_recede'] * min(1.0, abs(u) / 1.0) ** 2
+        front = hairline_h(v.co, u)
         # paint fades in behind the hairline so the forehead edge stays skin-coloured
-        scalp_a.data[v.index].value = 1.0 if (d > H['front_d'] + 0.2) else max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))
+        scalp_a.data[v.index].value = (1.0 if (d > H['front_d'] + 0.2) else max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))) * max(0.0, min(1.0, (h - H['side_low']) / H.get('nape_fade', 0.7)))
     else:
         scalp_a.data[v.index].value = 0.0
 
@@ -437,7 +442,7 @@ def front_ok(co):
     u, h, d = hc(co)
     if d >= H['front_d'] + 0.3 or abs(u) > H.get('hairline_u', 0.45) + H.get('partial_margin', 0.1):
         return False                     # partial faces only along the front hairline
-    front = H['hairline'] + H['temple_recede'] * min(1.0, abs(u)) ** 2
+    front = hairline_h(co, u)
     return h >= front
 roots = sample_faces(lambda v: 1.0 if scalp_a.data[v.index].value > 0 else 0.0, H['density'] * (0.08 if os.environ.get('TEREN_FAST') else 1.0), partial=front_ok) if H.get('mode', 'strands') in ('strands', 'both') else []
 NP = H['points']
@@ -449,7 +454,7 @@ for co, n in roots:
     if z > 0.3:
         L *= H['front_gain'] + (1 - H['front_gain']) * min(1.0, max(0.0, (d + 0.5) / 2.0)) if d < 1.5 else H['crown_gain']
     if d < H['front_d'] + 0.3:   # shorter hairs right at the front hairline
-        front_ = H['hairline'] + H['temple_recede'] * min(1.0, abs(u)) ** 2
+        front_ = hairline_h(co, u)
         L *= H.get('edge_min', 0.45) + (1 - H.get('edge_min', 0.45)) * min(1.0, max(0.0, (h - front_) / H.get('edge_fade', 0.35)))
     if z > 0.3:   # fauxhawk ridge: tallest along the mid-line
         L *= 1.0 - H.get('ridge', 0.0) * min(1.0, abs(u) / H['top_halfwidth'])
@@ -703,6 +708,8 @@ camera('Cam_Face', head_c, 0, 1.5, R['face_dist'], R['face_lens'])
 render(os.path.join(OUT, 'Teren_Face_Front%s.png' % sfx))
 camera('Cam_Face34', head_c + Vector((0.004, 0, 0)), -35, 3, R['face_dist'], R['face_lens'])
 render(os.path.join(OUT, 'Teren_Face_34%s.png' % sfx))
+camera('Cam_FaceSide', head_c, -90, 1.5, R['face_dist'], R['face_lens'])
+render(os.path.join(OUT, 'Teren_Face_Side%s.png' % sfx))
 if MODE == 'all':
     for o in lt:
         bpy.data.objects.remove(o)

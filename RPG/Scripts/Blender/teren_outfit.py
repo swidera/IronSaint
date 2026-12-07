@@ -246,7 +246,7 @@ for sgn in (1, -1):
         continue
     a = pr[1][0]
     arc = range(0, -N // 2 - 1, -1)        # front (0) -> top (-90 deg) -> back (-180 deg)
-    rows = [ring(c - a * 0.024, pr[1], pr[0], C_OFF + 0.004, angs=arc), ring(c + a * 0.024, pr[1], pr[0], C_OFF + 0.004, angs=arc)]
+    rows = [ring(c - a * 0.024, pr[1], pr[0], O.get('strap_off', 0.01), angs=arc), ring(c + a * 0.024, pr[1], pr[0], O.get('strap_off', 0.01), angs=arc)]
     cuirass.append(mesh_from_rings('Teren_Strap', rows, M_ARMOR, closed=False, solid=0.006))
     for k in (N // 8, N // 4, 3 * N // 8):
         p = (rows[0][k] + rows[1][k]) / 2
@@ -282,7 +282,7 @@ for i in range(NR + 1):
     c = Vector((0, CY, z))
     pr = profile(c, Vector((0, 0, 1)), torso_cand, 0.025, N=N)
     rs = pr[0]
-    rs = [r + 0.02 for r in rs]
+    rs = [r + O.get('skirt_off', 0.009) for r in rs]
     if prev:
         rs = [max(r, p) for r, p in zip(rs, prev)]   # fabric falls straight from the hips
     prev = rs
@@ -291,7 +291,7 @@ for i in range(NR + 1):
     for k in range(N):
         th = 2 * math.pi * k / N
         fold.append(fa * (0.011 * math.sin(13 * th + 1.3 + 0.6 * f) + 0.006 * math.sin(7 * th + 0.4) + 0.004 * math.sin(23 * th + 2.1 - f)))
-    flare = 0.04 * f ** 1.6
+    flare = O.get('skirt_flare', 0.014) * f ** 1.6
     pts = ring(c, pr[1], [r + flare + fd for r, fd in zip(rs, fold)], 0.0)
     if i == NR:   # slightly uneven hem
         pts = [p + Vector((0, 0, 0.008 * noise.noise(p * 25.0))) for p in pts]
@@ -342,7 +342,7 @@ for j in range(n_str):
             k0 = int(math.floor(kk)); t_ = kk - k0
             r0 = skirt_r[i0][k0 % N] * (1 - t_) + skirt_r[i0][(k0 + 1) % N] * t_
             r1 = skirt_r[i0 + 1][k0 % N] * (1 - t_) + skirt_r[i0 + 1][(k0 + 1) % N] * t_
-            r = r0 * (1 - w_) + r1 * w_ + 0.03 * (i0 + w_) / NR ** 1.0 * 0 + 0.03 + 0.04 * ((i0 + w_) / NR) ** 1.6 + 0.008 * f
+            r = r0 * (1 - w_) + r1 * w_ + 0.03 * (i0 + w_) / NR ** 1.0 * 0 + 0.022 + O.get('skirt_flare', 0.014) * ((i0 + w_) / NR) ** 1.6 + 0.004 * f
             th = 2 * math.pi * kk / N
             a, u, v = SK_FR
             row.append(Vector((0, CY, z)) + (u * math.cos(th) + v * math.sin(th)) * r)
