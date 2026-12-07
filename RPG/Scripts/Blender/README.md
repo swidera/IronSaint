@@ -72,3 +72,15 @@ The body in `Teren_MPFB.blend` has two shape keys: `Basis` (what the build gener
 4. The rig is re-fitted every build, and the key exports to glTF/Godot as a blend shape set to 1.
 To drop all hand edits, delete `Teren_ManualFace.json` and remove the `Manual_Face` key from the .blend (or delete the .blend) before rebuilding.
 The offsets are stored per vertex, so they survive any change to `teren_face.json` that doesn't change the body's topology.
+
+## Game export (`teren_export.py`)
+`blender -b RPG/Art/Characters/Teren/Teren_MPFB.blend --python teren_export.py` writes `RPG/Art/Characters/Teren/Export/`:
+`Teren.glb` (for Godot: skinned, Mixamo-named skeleton, Manual_Face blend shape, textures embedded),
+`Teren_Mixamo.fbx` (for the Mixamo upload, textures embedded) and the baked textures in `Export/Textures/`.
+- Body: no subdivision; the procedural skin (skin map, tan, scalp paint, stubble shadow) is baked by Cycles to a 2K colour map.
+- Outfit: modifiers applied without subdivision, joined into one mesh, decimated (`game_export.outfit_ratio` in the json,
+  default 0.45), new UVs, one 2K colour + roughness atlas baked from the procedural materials.
+- Hair cards: one 1K RGBA strand texture plus a per-vertex colour (card tint; alpha = edge, side and root fades).
+- Brows/lashes decimated (`brow_ratio`, `lash_ratio`). Stubble strands are not exported; the stubble shadow is in the skin bake.
+- About 127k triangles in total, fine for one hero character at 1080p on an RTX 5060 Ti.
+  Biggest costs are the MakeHuman brows (many tiny pieces) and the hair cards.
