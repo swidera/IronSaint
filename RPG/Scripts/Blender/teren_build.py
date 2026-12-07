@@ -181,7 +181,7 @@ t.links.new(attr.outputs['Fac'], gmul.inputs[0]); t.links.new(gmr.outputs[0], gm
 t.links.new(gmul.outputs[0], mm.inputs[0])
 t.links.new(mm.outputs[0], mixs.inputs['Factor'])
 t.links.new(tint.outputs[2], mixs.inputs[6])
-attr2 = t.nodes.new('ShaderNodeAttribute'); attr2.attribute_name = 'scalp'
+attr2 = t.nodes.new('ShaderNodeAttribute'); attr2.attribute_name = 'scalp_paint'
 mixh = t.nodes.new('ShaderNodeMix'); mixh.data_type = 'RGBA'
 mixh.inputs[7].default_value = (*CFG['hair']['scalp_color'], 1)
 if CFG['hair'].get('scalp_gamma'):
@@ -301,6 +301,10 @@ def in_scalp(co, g):
         return False
     if g.get('ears', 0) > 0.05:
         return False
+    # sideburns: a solid strip in front of the ear, down to about mid-ear
+    SB = H.get('sideburn')
+    if SB and abs(u) > SB['u'] and SB['d0'] < d < SB['d1'] and SB['low'] < h < SB.get('high', 0.6):
+        return True
     # hairline first (the scalp group dips into the forehead at the mid-line)
     front = hairline_h(co, u)
     if d < H['front_d'] and h < front and abs(u) < H.get('hairline_u', 0.45):
@@ -310,7 +314,7 @@ def in_scalp(co, g):
     if d < H['front_d'] and h < front:
         return False
     # around/behind the ears down to the nape
-    if abs(u) > 1.05 and d < 0.25 and h < 0.55:
+    if abs(u) > 1.05 and d < 0.25 and h < H.get('sideburn_h', 0.55):
         return False     # keep sideburn zone small
     return h > low_h(d) and (d > -0.6 or h > front)
 
@@ -333,7 +337,7 @@ def stubble_w(co, g):
     return w
 
 stub_a = me.attributes.new('stubble', 'FLOAT', 'POINT')
-scalp_a = me.attributes.new('scalp', 'FLOAT', 'POINT')
+scalp_a = me.attributes.new('scalp_paint', 'FLOAT', 'POINT')  # not 'scalp': that name is the MakeHuman vertex group, which shaders would read instead
 head_z = EC.z - 4.0 * IPD
 for v in me.vertices:
     if v.co.z < head_z:
@@ -348,9 +352,24 @@ for v in me.vertices:
         tw = min(1.0, max(0.0, (abs(u) - H.get('hairline_u', 0.45)) / H.get('temple_blend', 0.0001))) if H.get('temple_full') else 0.0
         fr = max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))
         scalp_a.data[v.index].value = (1.0 if (d > H['front_d'] + 0.2) else fr + (1.0 - fr) * tw) * max(0.0, min(1.0, (h - low_h(d)) / H.get('nape_fade', 0.7)))
+        SB = H.get('sideburn')
+        if SB and abs(u) > SB['u'] and SB['d0'] < d < SB['d1'] and SB['low'] < h < SB.get('high', 0.6):
+            # sideburn: solid, softened only at its lower tip and front edge
+            sb = min(1.0, (h - SB['low']) / SB.get('fade', 0.25)) * min(1.0, (d - SB['d0']) / SB.get('front_fade', 0.12))
+            scalp_a.data[v.index].value = max(scalp_a.data[v.index].value, sb)
     else:
         scalp_a.data[v.index].value = 0.0
 
+if os.environ.get('TEREN_BOXDBG'):
+    for v in me.vertices:
+        u_, h_, d_ = hc(v.co)
+        scalp_a.data[v.index].value = 1.0 if (u_ < -0.9 and -0.5 < h_ < 0.3 and 0.6 < d_ < 1.06) else 0.0
+if os.environ.get('TEREN_SCALPDBG'):
+    for v in me.vertices:
+        u_, h_, d_ = hc(v.co)
+        if u_ < -0.9 and -0.9 < h_ < 0.4 and 0.55 < d_ < 1.3:
+            print('SC u%.2f h%.2f d%.2f s%.2f low%.2f front%.2f' % (u_, h_, d_, scalp_a.data[v.index].value, low_h(d_), hairline_h(v.co, u_)), {k: round(x, 2) for k, x in groups(v).items()})
+    raise SystemExit(0)
 if os.environ.get('TEREN_STUBDBG'):
     for v in me.vertices:
         u_, h_, d_ = hc(v.co)
@@ -650,7 +669,7 @@ def extract(name, pred, off, mat, smooth=2, solid=0.0):
     m2 = bpy.data.meshes.new(name)
     bmx.to_mesh(m2); bmx.free()
     for a in list(m2.attributes):
-        if a.name in ('stubble', 'scalp'):
+        if a.name in ('stubble', 'scalp_paint'):
             m2.attributes.remove(a)
     m2.materials.append(mat)
     for p in m2.polygons:

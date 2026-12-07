@@ -227,6 +227,10 @@ verts, faces, uvs, vals, norms, cuvs = [], [], [], [], [], []
 WS = C.get('width_segs', 4)
 for layer, (spacing, wmul) in enumerate(C['layers']):
     roots_ = dart(list(scalp_faces), spacing, rng_)
+    # no cards on the thin lower fringe (sideburns, nape edge): the painted scalp carries it,
+    # tiny cards there read as square tiles
+    roots_ = [(co, n) for co, n in roots_
+              if scalp_at(co) >= C.get('root_min', 0.0) and hc(co)[1] - low_h(hc(co)[2]) >= C.get('root_low', 0.0)]
     for co, n in roots_:
         z = zone(co)
         L = card_len(co, z) * (1.0 + 0.12 * layer)
