@@ -15,15 +15,17 @@ Install these into MPFB's user data folder (MPFB → Apply assets → Load pack 
 | `makehuman_system_assets_cc0.zip` | skin `young_caucasian_male` (`young_lightskinned_male_diffuse.png`), eyes `high-poly` + `materials/blue_eye.png`, teeth `teeth_base` |
 | `eyebrows01_cc0.zip` | `mindfront_eyebrows_05` |
 | `eyelashes01_cc0.zip` | `mindfront_eyelashes_01` |
-| `skins01_cc0.zip`, `hair01_cc0.zip` | installed, not used (the hair is generated strands, not a hair pack) |
+| `skins01_cc0.zip`, `hair01_cc0.zip` | installed, not used (the hair is generated hair cards, not a hair pack) |
 
 The outfit uses no MakeHuman clothes: `teren_outfit.py` models every piece to fit the body. The old trousers and `shoes03` boots return if you remove `"outfit"` from `teren_face.json`.
 
 ## Files
 - `teren_build.py`: the main build. It reads `teren_face.json`, then builds the body, face targets, eyes, brows, lashes, teeth, strand hair, stubble and lights, renders the stills and saves the .blend.
 - `teren_face.json`: every tunable value: body/face targets, skin tint, hair, beard area, lighting and outfit switch.
+- `teren_haircards.py`: game-style hair cards (since v28), run from `teren_build.py` when `hair.mode` is `"cards"`. It generates the strand texture `RPG/Art/Characters/Teren/Textures/Teren_HairCard_RGBA.png` (colour + alpha), lays about 500 curved cards in two layers over the scalp, and fades their borders and the hair edge (second UV `CardUV`, vertex attribute `edge`). The skin under the cards gets a dark, matte, streaked hair base, so gaps still read as hair. `hair.mode` `"strands"` brings back the v27 strand hair.
 - `teren_outfit.py`: the tunic / gladiator outfit (cuirass, shoulder guard, belt, leather strips, linen skirt, arm guard, wrist wraps, sandals), run from `teren_build.py`.
 - `teren_face_v21.json`: settings snapshot from v21, before Alex's v22 changes.
+- `teren_face_v27.json`: settings snapshot from v27 (strand hair, blue eyes), before the v28 hair cards.
 - `run.sh`: runner (`run.sh face|all [tag]`). The Blender path in it is for the Windows PC; change `B=` elsewhere.
 - `probe_mpfb.py`: lists the available MakeHuman targets into `RPG/_Downloads/targets.txt`.
 
@@ -31,7 +33,8 @@ The outfit uses no MakeHuman clothes: `teren_outfit.py` models every piece to fi
 ```
 blender -b --factory-startup --python teren_build.py -- all v25     # all four stills + .blend
 blender -b --factory-startup --python teren_build.py -- face test   # face close-ups only
-TEREN_FAST=1 ...                                                     # 8% hair density, for quick tests
+TEREN_FAST=1 ...                                                     # 8% strand-hair density, for quick tests (strand mode)
+TEREN_CLOSE=1 ...                                                    # two hair close-ups only, for checking cards
 ```
 Stills are written to `RPG/Art/Characters/Teren/Teren_{Face_Front,Face_34,Body_Front,Body_34}_<tag>.png`.
 

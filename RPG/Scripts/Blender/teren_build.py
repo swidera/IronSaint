@@ -170,13 +170,48 @@ attr = t.nodes.new('ShaderNodeAttribute'); attr.attribute_name = 'stubble'
 mixs = t.nodes.new('ShaderNodeMix'); mixs.data_type = 'RGBA'; mixs.blend_type = 'MULTIPLY'
 mixs.inputs[7].default_value = (*S['stubble_color'], 1)
 mm = t.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = S['stubble_amount']
-t.links.new(attr.outputs['Fac'], mm.inputs[0])
+grain = t.nodes.new('ShaderNodeTexNoise'); grain.inputs['Scale'].default_value = S.get('stubble_grain_scale', 900.0)
+grain.inputs['Detail'].default_value = 1.0
+gtc = t.nodes.new('ShaderNodeTexCoord'); t.links.new(gtc.outputs['Object'], grain.inputs['Vector'])
+gmr = t.nodes.new('ShaderNodeMapRange'); gmr.inputs['From Min'].default_value = 0.35; gmr.inputs['From Max'].default_value = 0.65
+gmr.inputs['To Min'].default_value = 1.0 - S.get('stubble_grain', 0.0); gmr.inputs['To Max'].default_value = 1.0
+t.links.new(grain.outputs['Fac'], gmr.inputs['Value'])
+gmul = t.nodes.new('ShaderNodeMath'); gmul.operation = 'MULTIPLY'
+t.links.new(attr.outputs['Fac'], gmul.inputs[0]); t.links.new(gmr.outputs[0], gmul.inputs[1])
+t.links.new(gmul.outputs[0], mm.inputs[0])
 t.links.new(mm.outputs[0], mixs.inputs['Factor'])
 t.links.new(tint.outputs[2], mixs.inputs[6])
 attr2 = t.nodes.new('ShaderNodeAttribute'); attr2.attribute_name = 'scalp'
 mixh = t.nodes.new('ShaderNodeMix'); mixh.data_type = 'RGBA'
 mixh.inputs[7].default_value = (*CFG['hair']['scalp_color'], 1)
-t.links.new(attr2.outputs['Fac'], mixh.inputs['Factor'])
+if CFG['hair'].get('scalp_gamma'):
+    # partly painted vertices still read as hair (solid temples/sideburns), the very edge stays soft
+    sgp = t.nodes.new('ShaderNodeMath'); sgp.operation = 'POWER'; sgp.inputs[1].default_value = CFG['hair']['scalp_gamma']
+    t.links.new(attr2.outputs['Fac'], sgp.inputs[0]); t.links.new(sgp.outputs[0], mixh.inputs['Factor'])
+else:
+    t.links.new(attr2.outputs['Fac'], mixh.inputs['Factor'])
+if CFG['hair'].get('scalp_streaks'):
+    # hair-like base under the cards: fine streaks running down the head, so any gap still reads as hair
+    stc = t.nodes.new('ShaderNodeTexCoord'); smp = t.nodes.new('ShaderNodeMapping')
+    smp.inputs['Scale'].default_value = tuple(CFG['hair']['scalp_streaks'])
+    t.links.new(stc.outputs['Object'], smp.inputs['Vector'])
+    snz = t.nodes.new('ShaderNodeTexNoise'); snz.inputs['Scale'].default_value = 1.0; snz.inputs['Detail'].default_value = 4.0
+    t.links.new(smp.outputs[0], snz.inputs['Vector'])
+    scr = t.nodes.new('ShaderNodeValToRGB')
+    scr.color_ramp.elements[0].position = 0.35; scr.color_ramp.elements[1].position = 0.65
+    scr.color_ramp.elements[0].color = (*CFG['hair']['scalp_color'], 1)
+    scr.color_ramp.elements[1].color = (*CFG['hair'].get('scalp_color2', CFG['hair']['scalp_color']), 1)
+    t.links.new(snz.outputs['Fac'], scr.inputs[0]); t.links.new(scr.outputs[0], mixh.inputs[7])
+    # and matte there, not shiny skin
+    # matte where there is hair or stubble (stubble kills the skin's sheen, so no shiny bald patch on the cheek)
+    smk = t.nodes.new('ShaderNodeMath'); smk.operation = 'MULTIPLY'; smk.inputs[1].default_value = S.get('stubble_matte', 0.0)
+    t.links.new(attr.outputs['Fac'], smk.inputs[0])
+    smx = t.nodes.new('ShaderNodeMath'); smx.operation = 'MAXIMUM'
+    t.links.new(attr2.outputs['Fac'], smx.inputs[0]); t.links.new(smk.outputs[0], smx.inputs[1])
+    srr = t.nodes.new('ShaderNodeMapRange'); srr.inputs['To Min'].default_value = S['rough']; srr.inputs['To Max'].default_value = 0.9
+    t.links.new(smx.outputs[0], srr.inputs['Value']); t.links.new(srr.outputs[0], b.inputs['Roughness'])
+    ssp = t.nodes.new('ShaderNodeMapRange'); ssp.inputs['To Min'].default_value = S['spec']; ssp.inputs['To Max'].default_value = 0.08
+    t.links.new(smx.outputs[0], ssp.inputs['Value']); t.links.new(ssp.outputs[0], b.inputs['Specular IOR Level'])
 t.links.new(mixs.outputs[2], mixh.inputs[6])
 t.links.new(mixh.outputs[2], b.inputs['Base Color'])
 t.links.new(mixh.outputs[2], b.inputs['Subsurface Radius']) if False else None
@@ -195,6 +230,7 @@ if 'Eyes' in assets:
     hsv = et.nodes.new('ShaderNodeHueSaturation')
     hsv.inputs['Saturation'].default_value = CFG.get('iris_sat', 1.15)
     hsv.inputs['Value'].default_value = CFG.get('iris_val', 1.0)
+    hsv.inputs['Hue'].default_value = CFG.get('iris_hue', 0.5)
     et.links.new(etx.outputs['Color'], hsv.inputs['Color'])
     et.links.new(hsv.outputs[0], eb.inputs['Base Color'])
     eb.inputs['Coat Weight'].default_value = 0.6
@@ -308,10 +344,19 @@ for v in me.vertices:
         u, h, d = hc(v.co)
         front = hairline_h(v.co, u)
         # paint fades in behind the hairline so the forehead edge stays skin-coloured
-        scalp_a.data[v.index].value = (1.0 if (d > H['front_d'] + 0.2) else max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))) * max(0.0, min(1.0, (h - low_h(d)) / H.get('nape_fade', 0.7)))
+        # front hairline fade only across the forehead; temples/sideburns get full paint (solid, not speckled)
+        tw = min(1.0, max(0.0, (abs(u) - H.get('hairline_u', 0.45)) / H.get('temple_blend', 0.0001))) if H.get('temple_full') else 0.0
+        fr = max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))
+        scalp_a.data[v.index].value = (1.0 if (d > H['front_d'] + 0.2) else fr + (1.0 - fr) * tw) * max(0.0, min(1.0, (h - low_h(d)) / H.get('nape_fade', 0.7)))
     else:
         scalp_a.data[v.index].value = 0.0
 
+if os.environ.get('TEREN_STUBDBG'):
+    for v in me.vertices:
+        u_, h_, d_ = hc(v.co)
+        if 0.6 < u_ < 1.2 and -1.6 < h_ < -0.6 and d_ < 1.0:
+            print('STUB u%.2f h%.2f d%.2f w%.2f' % (u_, h_, d_, stub_a.data[v.index].value), {k: round(x, 2) for k, x in groups(v).items()})
+    raise SystemExit(0)
 # ------------------------------------------------------------------ strand hair
 bm = bmesh.new(); bm.from_mesh(me); bm.normal_update()
 BVH = BVHTree.FromBMesh(bm)
@@ -559,15 +604,34 @@ if H.get('mode', 'strands') in ('pack', 'both'):
         v.co = mwi @ co
     sol = ph.modifiers.new('Sub', 'SUBSURF'); sol.levels = 1; sol.render_levels = 1
 
+if H.get('mode', 'strands') == 'cards':
+    exec(open(os.path.join(HERE, 'teren_haircards.py'), encoding='utf-8').read())
+
 # stubble strands (very short) on top of the skin tint
 if CFG['stubble_strands']['density'] > 0:
     st = CFG['stubble_strands']
     smat = hair_material('M_Teren_Stubble', tuple(st['color']), tuple(st['color']), 0.55)
-    sroots = sample_faces(lambda v: stub_a.data[v.index].value, st['density'])
+    # even density across the beard (weight saturates fast); the edge fades through length, not sparseness
+    sat_ = st.get('saturate', 1.0)
+    sroots = sample_faces(lambda v: min(1.0, stub_a.data[v.index].value * sat_), st['density'])
+    from mathutils.kdtree import KDTree as _KD
+    skd = _KD(len(me.vertices))
+    for v in me.vertices:
+        skd.insert(v.co, v.index)
+    skd.balance()
     ss = []
     for co, n in sroots:
+        wsum = 0.0; wt_ = 0.0
+        for (_c, vi, dist) in skd.find_n(co, 3):
+            k_ = 1.0 / (dist + 1e-4); wsum += stub_a.data[vi].value * k_; wt_ += k_
+        wl = min(1.0, (wsum / wt_) * st.get('len_sat', 1.0))
+        if wl < st.get('cut', 0.05):
+            continue
+        if 'BVH_S' in globals():
+            # root on the rendered (subdivided) skin: in hollows it sits above the cage and would bury the stubble
+            co, n, _i, _d = BVH_S.find_nearest(co)
         dn = (n * 0.5 + Vector((0, 0, -1)) * 0.5).normalized()
-        L = st['len'] * random.uniform(0.5, 1.0)
+        L = st['len'] * random.uniform(0.6, 1.0) * (0.35 + 0.65 * wl)
         ss.append([co - n * 0.0003, co + dn * L * 0.5 + n * L * 0.2, co + dn * L])
     make_curves('Teren_Stubble', ss, st['radius'], st['radius'] * 0.4, smat)
 
@@ -709,6 +773,12 @@ sfx = ('_' + TAG) if TAG else ''
 head_c = EC + Vector((0, 0.2 * IPD, R_['face_h'] * IPD))
 lt = light_rig(head_c, 1.6, 1.0)
 R = CFG['render']
+if os.environ.get('TEREN_CLOSE'):
+    camera('Cam_Close', head_c + Vector((0.07, 0.03, 0.04)), -80, 10, R['face_dist'] * 0.45, R['face_lens'])
+    render(os.path.join(OUT, 'Teren_Close%s.png' % sfx))
+    camera('Cam_Close2', head_c + Vector((0.0, 0.0, 0.08)), -20, 35, R['face_dist'] * 0.55, R['face_lens'])
+    render(os.path.join(OUT, 'Teren_Close2%s.png' % sfx))
+    raise SystemExit(0)
 camera('Cam_Face', head_c, 0, 1.5, R['face_dist'], R['face_lens'])
 render(os.path.join(OUT, 'Teren_Face_Front%s.png' % sfx))
 camera('Cam_Face34', head_c + Vector((0.004, 0, 0)), -35, 3, R['face_dist'], R['face_lens'])
