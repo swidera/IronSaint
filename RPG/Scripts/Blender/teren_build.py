@@ -6,7 +6,7 @@ simple trousers + boots, and renders three EEVEE stills (no ray tracing).
 Usage:  blender -b --factory-startup --python teren_build.py -- [face|all] [tag]
   face  -> only the two face close-ups (fast iteration)
   all   -> face close-ups + full body + saves the .blend
-No rig, no animation: Alex reviews the face first."""
+'all' also fits and skins the Mixamo-compatible rig (teren_rig.py) and keeps the Manual_Face shape key."""
 import bpy, bmesh, os, sys, math, random, json, importlib, addon_utils
 from mathutils import Vector, Matrix, noise
 from mathutils.bvhtree import BVHTree
@@ -31,6 +31,10 @@ USER_DATA = importlib.import_module(MOD + '.services.locationservice').LocationS
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable(MOD, default_set=True, persistent=False)
 sc = bpy.context.scene
+# rig + manual-face helpers; manual face offsets are read back from the last .blend before anything is built
+exec(open(os.path.join(HERE, 'teren_rig.py'), encoding='utf-8').read())
+MF = manual_face_load()
+RIG_ON = MODE == 'all' and CFG.get('rig', 'mixamo') != 'none'
 
 def asset(kind, folder):
     d = os.path.join(USER_DATA, kind, folder)
@@ -92,6 +96,8 @@ if body.data.shape_keys:
 _tj = {}
 exec(open(os.path.join(HERE, 'teren_jaw.py'), encoding='utf-8').read(), _tj)
 print('JAW SCULPT verts', _tj['jaw_sculpt'](body, CFG.get('jaw_sculpt')))
+manual_face_apply(body, MF)     # hand edits from the Manual_Face shape key (teren_rig.py)
+ARM = add_rig(body) if RIG_ON else None   # fitted to the joint helpers, so before they are masked away
 J = {}   # joint centres (helper cubes) for fitting the outfit; helpers are removed below
 for g in body.vertex_groups:
     if g.name.startswith('joint-'):
@@ -108,6 +114,8 @@ for m in list(body.modifiers):
     if m.type == 'MASK':
         bpy.ops.object.select_all(action='DESELECT')
         body.select_set(True)
+        bpy.context.view_layer.objects.active = body
+        bpy.ops.object.modifier_move_to_index(modifier=m.name, index=0)
         bpy.ops.object.modifier_apply(modifier=m.name)
 # MPFB may parent assets to the body; keep world transforms identity
 for o in [body] + list(assets.values()):
@@ -817,5 +825,8 @@ if MODE == 'all':
     render(os.path.join(OUT, 'Teren_Body_Front%s.png' % sfx))
     camera('Cam_Body34', body_c, -35, 2, R['body_dist'], R['body_lens'])
     render(os.path.join(OUT, 'Teren_Body_34%s.png' % sfx))
+    if ARM is not None:
+        skin_all(body, ARM)
+    manual_face_keys(body, MF)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'Teren_MPFB.blend'))
 print('DONE')
