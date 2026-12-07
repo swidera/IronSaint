@@ -249,6 +249,11 @@ if 'Teeth' in assets:
 # ------------------------------------------------------------------ regions as vertex attributes
 H = CFG['hair']
 scalp_g = body.vertex_groups.get('scalp')
+def low_h(d):
+    """lower hair edge (eye units): ear/temple line at the sides, dropping to a natural nape at the back"""
+    k = min(1.0, max(0.0, (d - H.get('nape_d0', 1.3)) / 0.8))
+    return H['side_low'] + (H.get('nape_low', H['side_low']) - H['side_low']) * k
+
 def hairline_h(co, u):
     """hairline height (eye units) with an irregular, feathered edge"""
     return (H['hairline'] + H['temple_recede'] * min(1.0, abs(u)) ** 2
@@ -256,7 +261,7 @@ def hairline_h(co, u):
 
 def in_scalp(co, g):
     u, h, d = hc(co)
-    if h < H['side_low']:         # below the temple/ear line
+    if h < low_h(d):         # below the temple/ear line
         return False
     if g.get('ears', 0) > 0.05:
         return False
@@ -271,7 +276,7 @@ def in_scalp(co, g):
     # around/behind the ears down to the nape
     if abs(u) > 1.05 and d < 0.25 and h < 0.55:
         return False     # keep sideburn zone small
-    return h > H['side_low'] and (d > -0.6 or h > front)
+    return h > low_h(d) and (d > -0.6 or h > front)
 
 def stubble_w(co, g):
     """beard area in eye units: cheek line from mouth corner up to the sideburn,
@@ -303,7 +308,7 @@ for v in me.vertices:
         u, h, d = hc(v.co)
         front = hairline_h(v.co, u)
         # paint fades in behind the hairline so the forehead edge stays skin-coloured
-        scalp_a.data[v.index].value = (1.0 if (d > H['front_d'] + 0.2) else max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))) * max(0.0, min(1.0, (h - H['side_low']) / H.get('nape_fade', 0.7)))
+        scalp_a.data[v.index].value = (1.0 if (d > H['front_d'] + 0.2) else max(0.02, min(1.0, (h - front) / H.get('paint_fade', 0.5)))) * max(0.0, min(1.0, (h - low_h(d)) / H.get('nape_fade', 0.7)))
     else:
         scalp_a.data[v.index].value = 0.0
 
@@ -459,7 +464,7 @@ for co, n in roots:
     if z > 0.3:   # fauxhawk ridge: tallest along the mid-line
         L *= 1.0 - H.get('ridge', 0.0) * min(1.0, abs(u) / H['top_halfwidth'])
     if z < 0.5:   # sides: taper length toward the lower edge (soft sideburns, no hard block)
-        L *= 0.35 + 0.65 * min(1.0, max(0.0, (h - H['side_low']) / H.get('side_fade', 0.5)))
+        L *= 0.1 + 0.9 * min(1.0, max(0.0, (h - low_h(d)) / H.get('side_fade', 0.5)))
     dir0 = strand_dir(co, n, z)
     cdir = strand_dir(clumps[ci], n, zone(clumps[ci]))
     jitter = clump_rand[ci] * H['messy'] * (0.15 + z)
