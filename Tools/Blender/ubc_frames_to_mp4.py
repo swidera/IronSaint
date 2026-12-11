@@ -17,6 +17,6 @@ sc.render.resolution_percentage = 100
 sc.render.image_settings.media_type = "VIDEO"
 sc.render.image_settings.file_format = "FFMPEG"
 sc.render.ffmpeg.format = "MPEG4"; sc.render.ffmpeg.codec = "H264"
-sc.render.ffmpeg.constant_rate_factor = "HIGH"
+sc.render.ffmpeg.constant_rate_factor = os.environ.get("CRF", "HIGH")
 sc.render.filepath = out
 bpy.ops.render.render(animation=True)
