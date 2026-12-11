@@ -15,9 +15,9 @@ Nothing has been imported into Unreal or Godot yet.
 | Medieval Weapons Pack | Quaternius | https://quaternius.itch.io/lowpoly-medieval-weapons | CC0 1.0 (stated on page; no licence file in zip) | downloaded 2026-12-11 | 24 MB (zip 4 MB) | 24 FBX, 24 OBJ, 24 .blend | `ThirdParty/Quaternius_MedievalWeaponsPack/` |
 | Fantasy UI Borders | Kenney | https://kenney-assets.itch.io/fantasy-ui-borders | CC0 1.0 | v1.0 (created 03-12-2023); downloaded 2026-12-11 | 0.4 MB | 282 PNG, 1 SVG | `ThirdParty/Kenney_FantasyUIBorders/` |
 | Cinzel (variable font) | Natanael Gama / Cinzel Project Authors | https://github.com/google/fonts/tree/main/ofl/cinzel | SIL Open Font Licence 1.1 (`OFL.txt`) | google/fonts main, 2026-12-11 | 0.1 MB | `Cinzel-VariableFont_wght.ttf` | `ThirdParty/Cinzel/` |
-| GDC 2026 Game Audio Bundle | Sonniss | https://gdc.sonniss.com | Sonniss #GameAudioGDC licence v2.0 (royalty-free; no resale/redistribution of the sounds; no AI training) | **not downloaded** – see note | – | – | `ThirdParty/Sonniss_GDC2026_GameAudioBundle/` (licence only) |
+| GDC 2026 Game Audio Bundle | Sonniss | https://gdc.sonniss.com | Sonniss #GameAudioGDC licence v2.0 (royalty-free; no resale/redistribution of the sounds; no AI training) | downloaded 2026-12-11 (5 zips by hand) | repo: 91 picked WAVs, 729 MB; full set 347 WAVs, 7.47 GB, local only | 347 WAV | `ThirdParty/Sonniss_GDC2026_GameAudioBundle/Picked/` (in repo, see PICKED.md); `_Full/` (local, ignored) |
 
 ## Notes
 - Quaternius "Standard" tiers are the free subsets of each pack; Pro/Source tiers (more models, engine projects) are paid and were not bought.
-- Sonniss: the main download server blocks scripted downloads and the Google Drive mirror returned "quota exceeded". The 5 zips (~7.5 GB) need to be saved by hand from https://gdc.sonniss.com (Primary Download links) into `ThirdParty/_zips/`.
+- Sonniss: only the 91 picked sounds are in the repo (free Git LFS quota, and the licence forbids redistributing the raw sounds); the full library is on the PC in `ThirdParty/Sonniss_GDC2026_GameAudioBundle/_Full/`, ignored by git. The download zips were deleted after the push.
 - Not obtained here: Epic's Niagara Examples Pack (Fab, needs your Epic sign-in).

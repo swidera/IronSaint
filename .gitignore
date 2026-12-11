@@ -40,3 +40,5 @@ Art/LookTest/Shots/v*_*.png
 
 # Original downloads of third-party packs (extracted copies are tracked in ThirdParty/)
 ThirdParty/_zips/
+# Full Sonniss audio library stays local (only picked sounds are committed)
+ThirdParty/Sonniss_GDC2026_GameAudioBundle/_Full/
