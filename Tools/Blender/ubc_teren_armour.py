@@ -230,7 +230,21 @@ for nm, az, tgt, dist, res in (("full_front", 0, 0.95, 3.6, (900, 1350)), ("full
     U.studio(target=(0, 0, tgt), dist=dist, lens=60 if "face" in nm else 50, res=res, az=math.radians(az))
     U.render(os.path.join(U.OUT, "_preview", f"{nm}.png"))
 
-# glTF for Unreal (the pack's readme: glTF, not FBX, to keep the scale right)
+# glTF for Unreal (the pack's readme: glTF, not FBX, to keep the scale right).
+# One skinned mesh: apply the shell modifiers, then join every piece into the body.
+parts = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == arm]
+for o in parts:
+    bpy.context.view_layer.objects.active = o
+    for m in list(o.modifiers):
+        if m.type != "ARMATURE":
+            bpy.ops.object.modifier_apply(modifier=m.name)
+bpy.ops.object.select_all(action="DESELECT")
+for o in parts:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = body
+bpy.ops.object.join()
+body.name = "SKM_Teren_UBC"; body.data.name = "SKM_Teren_UBC"
+arm.name = "Teren_UBC"
 for o in bpy.data.objects:
     o.select_set(o == arm or o.parent == arm)
 bpy.context.view_layer.objects.active = arm

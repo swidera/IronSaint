@@ -154,14 +154,16 @@ noise = rng.random((S, S))
 # soften: small blur by averaging shifted copies
 nz = sum(np.roll(np.roll(noise, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9.0
 alpha = np.clip((nz - 0.30) * 3.5, 0, 1) * 0.8
+# opaque (Unreal's glTF material has no opacity): mix the skin's own jaw tone toward dark brown
+skin_tone = np.median(tan[~gray].reshape(-1, 3), axis=0) * 0.92
 st = np.zeros((S, S, 4), np.float32)
-st[..., :3] = np.array((0.03, 0.02, 0.014))
-st[..., 3] = alpha
-stub_img = save_np(st, "T_Teren_Stubble", alpha=True)
+st[..., :3] = skin_tone * (1 - alpha[..., None]) + np.array((0.03, 0.02, 0.014)) * alpha[..., None]
+st[..., 3] = 1.0
+stub_img = save_np(st, "T_Teren_Stubble")
 sm = bpy.data.materials.new("MI_Teren_Stubble"); sm.use_nodes = True
 nt = sm.node_tree; p = nt.nodes["Principled BSDF"]
 t = nt.nodes.new("ShaderNodeTexImage"); t.image = stub_img
-nt.links.new(t.outputs[0], p.inputs["Base Color"]); nt.links.new(t.outputs[1], p.inputs["Alpha"])
+nt.links.new(t.outputs[0], p.inputs["Base Color"])
 p.inputs["Roughness"].default_value = 0.8
 sm.surface_render_method = "DITHERED"
 bd.data.materials[0] = sm

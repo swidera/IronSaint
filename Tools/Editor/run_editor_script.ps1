@@ -9,8 +9,10 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $Project = "C:\Users\alext\IronSaint\Varrum.uproject"
+if ($env:VARRUM_UPROJECT) { $Project = $env:VARRUM_UPROJECT }
 $Lock = "C:\Users\alext\IronSaint\Saved\Locks\unreal.lock"
-$Cmd = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$Cmd = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+if (-not (Test-Path $Cmd)) { $Cmd = "C:\Users\alext\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" }
 
 New-Item -ItemType Directory -Force (Split-Path $Lock) | Out-Null
 $deadline = (Get-Date).AddMinutes($WaitMinutes)
