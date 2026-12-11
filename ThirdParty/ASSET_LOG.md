@@ -1,7 +1,7 @@
 # Third-party asset log
 
-Free packs downloaded 2026-12-11 for *Varren: The Iron Saint*. Not committed to git (`ThirdParty/` is in `.gitignore`).
-Original downloads are kept in `ThirdParty/_zips/`; each pack is extracted into its own folder with a `LICENSE.txt`.
+Free packs downloaded 2026-12-11 for *Varren: The Iron Saint*. Committed to git (binaries via Git LFS); the original zips are not kept.
+Each pack is extracted into its own folder with a `LICENSE.txt`.
 Nothing has been imported into Unreal or Godot yet.
 
 | Pack | Author | Source | Licence | Version / date | Size on disk | Contents | Folder |
