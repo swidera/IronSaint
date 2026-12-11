@@ -1,0 +1,36 @@
+﻿Licence: CC0 1.0 Universal (Public Domain Dedication) - https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://kenney-assets.itch.io/fantasy-ui-borders
+Downloaded: 2026-12-11 (free Standard tier)
+Attribution not required; credit is appreciated.
+
+--- Licence file shipped in the pack (License.txt) ---
+	
+
+	Fantasy UI Borders (1.0)
+
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 03-12-2023
+
+	For the sample image the font 'Aoboshi One' was used, OPL (Open Font License)
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You can use this content for personal, educational, and commercial purposes.
+
+	Support by crediting 'Kenney' or 'www.kenney.nl' (this is not a requirement)
+
+			------------------------------
+
+	â€¢ Website : www.kenney.nl
+	â€¢ Donate  : www.kenney.nl/donate
+
+	â€¢ Patreon : patreon.com/kenney
+	
+	Follow on social media for updates:
+
+	â€¢ Twitter:	twitter.com/KenneyNL
+	â€¢ Instagram: 	instagram.com/kenney_nl
+	â€¢ Mastodon:	mastodon.gamedev.place/@kenney

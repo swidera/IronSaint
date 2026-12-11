@@ -1,0 +1,15 @@
+Sonniss #GameAudioGDC Bundle licence — summary saved 2026-12-11
+Full, governing text: https://sonniss.com/gdc-bundle-license/  (Version 2.0, effective 27 August 2026;
+the version published on the day of download governs — downloaded 2026-12-11, so v2.0 applies)
+
+Key points (paraphrased; read the full text at the URL above):
+- Worldwide, non-exclusive, royalty-free licence; unlimited projects, for life.
+- Personal and commercial use, modification allowed, no attribution required.
+- Sounds may ship inside your own projects (games, films, videos, etc.) and those projects may be sold.
+- You may NOT sell, distribute, publish or sub-license the sound effects themselves (raw, modified or
+  re-designed), e.g. as an asset pack, sample pack or project template. Sharing within your own team is fine.
+- You may NOT use the sounds to train or develop AI technologies.
+- Do not claim authorship of the original recordings.
+- Governed by English law.
+
+Practical rule for this project: keep these files out of any public git repo; only ship them baked into the game build.
