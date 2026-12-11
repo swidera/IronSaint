@@ -21,3 +21,15 @@ Nothing has been imported into Unreal or Godot yet.
 - Quaternius "Standard" tiers are the free subsets of each pack; Pro/Source tiers (more models, engine projects) are paid and were not bought.
 - Sonniss: only the 91 picked sounds are in the repo (free Git LFS quota, and the licence forbids redistributing the raw sounds); the full library is on the PC in `ThirdParty/Sonniss_GDC2026_GameAudioBundle/_Full/`, ignored by git. The download zips were deleted after the push.
 - Not obtained here: Epic's Niagara Examples Pack (Fab, needs your Epic sign-in).
+
+## Footsteps and armour sounds (added 2026-12-11)
+
+| Pack | Author | Source | Licence | Size | Contents | Folder |
+|---|---|---|---|---|---|---|
+| Different steps on wood, stone, leaves, gravel and mud | TinyWorlds | https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud | CC0 | 0.1 MB | 8 OGG: wood ×3, stone, gravel, leaves ×2, mud | `ThirdParty/OGA_TinyWorlds_DifferentSteps/` |
+| Fantozzi's Footsteps (Grass/Sand & Stone) | Fantozzi | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | CC0 | 0.5 MB | stone and sand, left/right ×3 each (12 OGG + same in FLAC) | `ThirdParty/OGA_Fantozzi_Footsteps/` |
+| Footsteps Leather, Cloth, Armor | HaelDB | https://opengameart.org/content/footsteps-leather-cloth-armor | CC0 (dual OGA-BY 3.0 / CC0; used as CC0) | 0.1 MB | 12 OGG: 4 each of cloth, leather, metal armour steps | `ThirdParty/OGA_HaelDB_Footsteps_LeatherClothArmor/` |
+| RPG Sound Pack | artisticdude | https://opengameart.org/content/rpg-sound-pack | CC0 | 15 MB | 192 WAV: chainmail, light armour, cloth, metal, coins, sword unsheathe/swings, spells, UI, creatures, world | `ThirdParty/OGA_artisticdude_RPGSoundPack/` |
+| 42 Snow and Gravel Footsteps | Corsica_S | https://opengameart.org/content/42-snow-and-gravel-footsteps | CC0 | 3.8 MB | 42 FLAC: snow-covered gravel, gravel and ice | `ThirdParty/OGA_CorsicaS_SnowGravelFootsteps/` |
+
+Not obtained: Kenney RPG Audio (CC0; https://kenney.nl/assets/rpg-audio) blocks scripted downloads, so it needs saving by hand ("Continue without donating"). Thowsen Media's Video Game Footstep Sound Pack now costs $2, so it was skipped.
