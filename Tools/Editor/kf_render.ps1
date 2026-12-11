@@ -1,5 +1,7 @@
 # Kest forge: full (rendering) editor run of kf_render.py under the unreal lock, on Varrum_NoCode.uproject
 # (the C++ module DLL is blocked by Windows Smart App Control on this PC). Then picks the stills and joins the clip.
+# Opens L_KestForge directly instead of the startup map (PracticeYard), whose C++-based prototype Blueprints cannot load
+# without the code module and fill the Load Errors log.
 # Usage: powershell -File Tools\Editor\kf_render.ps1 [-Seq "Stills,Clip"] [-TimeoutMin 60]
 param([string]$Seq = "Stills,Clip", [int]$TimeoutMin = 60, [string]$Role = "kest-forge-scene")
 $ErrorActionPreference = "Stop"
@@ -14,7 +16,7 @@ while ($true) {
 }
 try {
     $env:KF_SEQ = $Seq
-    $p = Start-Process $Editor -ArgumentList @($Project, "-ExecCmds=`"py $($Root.Replace('\','/'))/Tools/Editor/kf_render.py`"", "-nosplash", "-nop4", "-windowed", "-ResX=1280", "-ResY=720", "-ini:EditorPerProjectUserSettings:[/Script/UnrealEd.EditorPerformanceSettings]:bThrottleCPUWhenNotForeground=False") -PassThru
+    $p = Start-Process $Editor -ArgumentList @($Project, "/Game/Varrum/Maps/KestForge/L_KestForge", "-ExecCmds=`"py $($Root.Replace('\','/'))/Tools/Editor/kf_render.py`"", "-nosplash", "-nop4", "-windowed", "-ResX=1280", "-ResY=720", "-ini:EditorPerProjectUserSettings:[/Script/UnrealEd.EditorPerformanceSettings]:bThrottleCPUWhenNotForeground=False") -PassThru -WindowStyle Minimized
     $deadline = (Get-Date).AddMinutes($TimeoutMin)
     while (-not $p.HasExited) {
         Start-Sleep 5

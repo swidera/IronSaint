@@ -546,7 +546,7 @@ try:
     # A 0-5 s: wide push in over the wall at dawn, Teren idle at the smithy edge looking out
     # B 5-11 s: he walks out across the yard to the practice dummy, camera tracking beside him
     # C 11-20 s: sword idle, regular combo, heavy combo at the dummy, slow backlit orbit
-    E0 = bl(-2.4, 1.0)
+    E0 = bl(-2.2, 2.8)                          # by the stool; the walk leaves through the open east side, clear of posts and whetstone
     walk_len = (P_DUMMY - E0).length() / 100.0
     walk_f = int(round(walk_len / 0.98 * FPS))
     A_END = 5 * FPS
@@ -573,13 +573,14 @@ try:
     bk = []
     for t, fr in ((0.0, A_END), (0.5, (A_END + B_END) // 2), (1.0, B_END)):
         p = mid(t)
-        bk.append((fr, unreal.Vector(p.x + 260, p.y + 420, 150), unreal.Vector(p.x - 40, p.y, 130)))
+        ox, oy = 260, 420
+        bk.append((fr, unreal.Vector(p.x + ox, p.y + oy, 150), unreal.Vector(p.x - 40, p.y, 130)))
     cam_keys(camB, bk, END)
     camC = camera(seq, "Cam_C_Orbit", 32.0)
     ck = []
     ctr = (P_DUMMY + DUM) * 0.5
     for i, fr in enumerate(range(B_END, END + 1, max(1, (END - B_END) // 6))):
-        ang = math.radians(80 - i * 8)                  # slow orbit in front of him (south-east side), sun as rim
+        ang = math.radians(150 - i * 7)                 # slow orbit from his open side, so the dummy never blocks him
         ck.append((fr, unreal.Vector(ctr.x + 520 * math.cos(ang), ctr.y + 520 * math.sin(ang), 125 + i * 4), unreal.Vector(ctr.x, ctr.y, 115)))
     cam_keys(camC, ck, END)
     cuts(seq, [(camA, 0, A_END), (camB, A_END, B_END), (camC, B_END, END)])
